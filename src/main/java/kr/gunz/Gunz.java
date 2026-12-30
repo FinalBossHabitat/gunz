@@ -257,6 +257,16 @@ public final class Gunz extends JavaPlugin implements Listener {
         m.variant=variants.getOrDefault(p.getUniqueId(),0);
         members.put(p,m);
         if (solo) { start(p,mode); if (game==null) leave(p); return; }
+        if (TeamLobby.enabled(mode)) {
+            var world=Hub.world("tdm");
+            if (world==null || !p.teleport(new Location(world,.5,22,.5,180,0))) {
+                leave(p);
+                p.sendMessage("팀 대기실 이동 실패");
+                return;
+            }
+            p.sendMessage(TeamLobby.guide(mode==Rules.Mode.BOSS));
+            return;
+        }
         if (members.size()==2) countdown=200;
         announce(mode+(mode!=Rules.Mode.BR?" #"+arenaId:"")+" · "+members.size()+"명 · "+
             (members.size()<2?"한 명 더 필요합니다":"곧 시작합니다"));
@@ -271,7 +281,8 @@ public final class Gunz extends JavaPlugin implements Listener {
         final double health;
         final int food, slot;
         final float saturation;
-        boolean red, dead;
+        boolean red, dead, spectator;
+        TeamLobby.Side side=TeamLobby.Side.NONE;
         long shield;
         final Combat.Recoil recoil=new Combat.Recoil();
         final Combat.Injury injury=new Combat.Injury();
@@ -453,12 +464,34 @@ public final class Gunz extends JavaPlugin implements Listener {
         } else s.sendMessage("/gunz menu · practice · join tdm|br · leave · stop");
         return true;
     }
+    private boolean teamsReady(Rules.Mode mode) {
+        int red=0,blue=0;
+        for (var e:members.entrySet()) {
+            var p=e.getKey();
+            var m=e.getValue();
+            boolean boss=mode==Rules.Mode.BOSS;
+            m.side=p.getWorld()==Hub.world("tdm")?TeamLobby.select(m.side,p.getBoundingBox()):TeamLobby.Side.NONE;
+            if (m.side==TeamLobby.Side.RED) red++;
+            if (m.side==TeamLobby.Side.BLUE) blue++;
+            if (tick%20==0) {
+                TeamLobby.floor(p,boss);
+                p.sendActionBar(TeamLobby.label(m.side,boss)+" §f· "+TeamLobby.guide(boss));
+            }
+        }
+        return TeamLobby.ready(mode,red,blue);
+    }
     private void start(CommandSender s, Rules.Mode mode) {
         List<Player> players=new ArrayList<>(members.keySet());
         if (players.size()<(practice?1:2) || players.stream().anyMatch(p -> !empty(p) || p.isDead())) {
             s.sendMessage("빈 인벤토리의 참가자가 2명 이상 필요합니다."); return;
         }
+        boolean teamLobby=TeamLobby.enabled(mode) && players.size()>1;
+        if (teamLobby && !teamsReady(mode)) {
+            s.sendMessage(TeamLobby.guide(mode==Rules.Mode.BOSS));return;
+        }
         Collections.shuffle(players);
+        // A random Red candidate becomes the boss. Remaining Red and Blue become hunters.
+        if (mode==Rules.Mode.BOSS) players.sort(Comparator.comparing(p->members.get(p).side!=TeamLobby.Side.RED));
         if (!practice && Hub.world(mode==Rules.Mode.BR?"br":"tdm")==null) {
             s.sendMessage("전장 차원을 불러오지 못했습니다."); return;
         }
@@ -488,7 +521,15 @@ public final class Gunz extends JavaPlugin implements Listener {
         if (!practice && !br()) board=new MatchBoard(bossMode());
         for (int i=0;i<players.size();i++) {
             Player p=players.get(i); Member m=members.get(p);
-            m.red=game.redTeam(i);
+            m.red=teamLobby && !bossMode()?m.side==TeamLobby.Side.RED:game.redTeam(i);
+            if (teamLobby && m.side==TeamLobby.Side.NONE) {
+                m.dead=m.spectator=true;
+                p.closeInventory();
+                p.setGameMode(GameMode.SPECTATOR);
+                if (!p.teleport(redBase)) {stop("관전 이동 실패");return;}
+                p.sendMessage("§7CCTV 관전 · /gunz leave");
+                continue;
+            }
             TAGS.forEach(p::removeScoreboardTag); p.addScoreboardTag("gz_play");
             if (board!=null) {
                 p.addScoreboardTag(bossMode()?(m.red?"gz_boss":"gz_hunter"):(m.red?"gz_red":"gz_blue"));
@@ -656,9 +697,11 @@ public final class Gunz extends JavaPlugin implements Listener {
         p.setFallDistance(0); p.teleport(m.home);
         if (game!=null && !practice && !br()) syncFov(p,1);
     }
-    private void stop(String result) {
+    private void stop(String result) {stop(result,null);}
+    private void stop(String result,String winner) {
+        String title=winner==null?null:game.resultFunction(winner);
         if (game!=null && !practice) {
-            fn("end");
+            if (title==null) fn("end");
             if (bossMode()) result+=" · 보스 체력 "+game.bossScore()+" · 헌터 생명 "+game.blue;
             else if (!br()) result+=" · RED / BLUE "+game.red+" : "+game.blue;
         }
@@ -670,11 +713,15 @@ public final class Gunz extends JavaPlugin implements Listener {
             for (Player p:members.keySet()) results.put(p.getUniqueId(),List.copyOf(summary));
             rows.forEach(this::announce);
         }
-        for (Player p:new ArrayList<>(members.keySet())) leave(p);
+        for (Player p:new ArrayList<>(members.keySet())) {
+            leave(p);
+            if (title!=null && p.isOnline())
+                functions.execute("execute as "+p.getUniqueId()+" at @s run function gunz:tdm/result/"+title);
+        }
         game=null;bossBar=null;board=null;
     }
     private List<String> standings() {
-        return members.entrySet().stream().sorted(Comparator.<Map.Entry<Player,Member>>comparingInt(e->e.getValue().kills)
+        return members.entrySet().stream().filter(e->!e.getValue().spectator).sorted(Comparator.<Map.Entry<Player,Member>>comparingInt(e->e.getValue().kills)
             .thenComparingDouble(e->e.getValue().dealt).reversed()).map(e->{
                 var m=e.getValue();
                 String team=br()?"":bossMode()?(m.red?"§d보스 ":"§b헌터 "):(m.red?"§cRED ":"§9BLUE ");
@@ -684,12 +731,12 @@ public final class Gunz extends JavaPlugin implements Listener {
     private void check() {
         if (game==null || practice) return;
         int r=0,b=0; String last="";
-        for (var e:members.entrySet()) if (game.countsForTeam(e.getValue().dead)) {
+        for (var e:members.entrySet()) if (!e.getValue().spectator && game.countsForTeam(e.getValue().dead)) {
             if (e.getValue().red) r++; else b++;
             last=e.getKey().getName();
         }
         String end=game.end(r,b);
-        if (end!=null) stop("결과 · "+(end.equals("생존")?last+" 최후 생존":end));
+        if (end!=null) stop("결과 · "+(end.equals("생존")?last+" 최후 생존":end),end);
     }
     private void clearEffects(Player p,Member m) {
         m.armor.hp=0;
@@ -860,6 +907,10 @@ public final class Gunz extends JavaPlugin implements Listener {
         }
         if (!bullets.isEmpty()) bullets.removeIf(b->!b.advance());
         if (game==null) {
+            if (TeamLobby.enabled(waiting)) {
+                if (!teamsReady(waiting)) {countdown=0;return;}
+                if (countdown==0) countdown=200;
+            }
             if (members.size()>=2 && waiting!=null && countdown>0) {
                 if (countdown%20==0) announce((countdown/20)+"초 뒤 시작");
                 if (--countdown==0) {
@@ -871,6 +922,7 @@ public final class Gunz extends JavaPlugin implements Listener {
         }
         if (!br() && !practice) for (var e:members.entrySet()) {
             Player p=e.getKey();Member m=e.getValue();
+            if (m.spectator) continue;
             if (board!=null && tick%5==0) board.update(p,m.kills,displayHealth(p,m));
             if (!m.dead) {
                 if (tick%60==0) refreshJump(p,m);
@@ -918,6 +970,7 @@ public final class Gunz extends JavaPlugin implements Listener {
             if (tick%4!=0) continue;
             String hud=practice?"§e훈련 §f"+hits+" / "+shots+"발 · "+(shots==0?0:100*hits/shots)+"%"+(range==null?"":range.hud(tick)):br()?(p.getScoreboardTags().contains("gz_out")?"§c위험 ":"")+"BR · 반경 "+game.radius()+"m · 중심 "+center.getBlockX()+", "+center.getBlockZ()+" · "+(600-game.seconds)+"초":
                 bossMode()?(m.red?"§d보스":"§b헌터")+" §f· 헌터 생명 "+game.blue+" · D/T "+game.damagePerTicket():
+                game.mode==Rules.Mode.TIMED?game.timedHud():
                 (m.red?"§cRED":"§9BLUE")+" §f"+game.red+" : "+game.blue+(game.mode==Rules.Mode.LIVES?" · 남은 생명":" · "+game.remainingSeconds()+"초");
             if (!practice && !br()) hud+=" · "+m.kills+"킬 "+m.deaths+"데스";
             if (br() && !m.gun.aiming) hud+=supplies.hint(p.getX(),p.getY(),p.getZ());

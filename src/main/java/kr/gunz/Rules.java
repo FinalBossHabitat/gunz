@@ -53,6 +53,12 @@ final class Rules {
         if (bossPoints<1e-8) bossPoints=0;
         return bossPoints==0;
     }
+    String timedHud() {
+        int left=remainingSeconds();
+        String color=left<=3?"§c":left<=10?"§e":"§f";
+        return "§x§F§F§0§0§0§0Red §x§F§F§A§B§8§7§l"+red+"§f | "+color+"§l"+
+            left/60+(left%60<10?":0":":")+left%60+"§f | §x§6§B§A§6§F§F§l"+blue+"§x§0§0§0§0§F§F Blue§f";
+    }
     int remainingSeconds() {return Math.max(0,(mode==Mode.TIMED?settings.duration():300)-seconds);}
     int finalSeconds() {return mode==Mode.TIMED && remainingSeconds()<=10 ? remainingSeconds() : 0;}
     boolean redTeam(int index) {return mode==Mode.BOSS?index==0:index%2==0;}
@@ -83,6 +89,18 @@ final class Rules {
         };
     }
     int radius() { return Math.max(2, 800 - Math.max(0,seconds-45)*798/510); }
+    String resultFunction(String winner) {
+        if (mode==Mode.BR || mode==Mode.TDM) return null;
+        String name=switch(winner) {
+            case "RED" -> "red";
+            case "BLUE" -> "blue";
+            case "보스" -> "boss";
+            case "헌터" -> "hunter";
+            case "무승부" -> "draw";
+            default -> throw new IllegalArgumentException(winner);
+        };
+        return name+" {red:"+red+",blue:"+blue+"}";
+    }
     String end(int reds, int blues) {
         if (mode == Mode.BR) {
             if (reds + blues <= 1) return reds + blues == 0 ? "무승부" : "생존";
@@ -96,7 +114,10 @@ final class Rules {
         if (reds == 0 || blues == 0) return reds == blues ? "무승부" : reds > 0 ? "RED" : "BLUE";
         if (mode==Mode.LIVES) {
             if (red>0 && blue>0) return null;
-        } else if (remainingSeconds()>0 && (mode==Mode.TIMED || (red<20 && blue<20))) return null;
+        } else if (mode==Mode.TIMED) {
+            // play_tdm_time ends on minute underflow, one decrement after 0:00.
+            if (seconds<=settings.duration()) return null;
+        } else if (remainingSeconds()>0 && red<20 && blue<20) return null;
         return red == blue ? "무승부" : red > blue ? "RED" : "BLUE";
     }
     enum Kit {

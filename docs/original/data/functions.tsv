@@ -1,0 +1,427 @@
+함수	행	원본 명령
+battle_blue	2	execute as @p[distance=..3] at @s[scores={Map=1}] run tp @s 12 25 -153 facing 11 25 -153
+battle_blue	3	execute as @p[distance=..3] at @s[scores={Map=2}] run tp @s 193 33 -139 facing 192 33 -140
+battle_blue	4	execute as @p[distance=..3] at @s[scores={Map=3}] run tp @s 79 27 -506 facing 80 27 -507
+battle_blue	5	execute as @p[distance=..3] at @s[scores={Map=4}] run tp @s -25 38 224 facing -25 38 225
+battle_blue	6	execute as @p[distance=..3] at @s[scores={Map=5}] run tp @s -209 28 63 facing -210 28 63
+battle_blue	7	execute as @p[distance=..3] at @s[scores={Map=6}] run tp @s 307 24 112 facing 306 24 113
+battle_blue	8	execute as @p[distance=..3] at @s[scores={Map=7}] run tp @s 243 25 703 facing 242 25 703
+battle_blue	9	execute as @p[distance=..3] at @s[scores={Map=8}] run tp @s 228 23 -31 facing 227 23 -30
+battle_blue	10	execute as @p[distance=..3] at @s[scores={Map=9}] run tp @s 37 29 -378 facing 36 29 -380
+battle_blue	11	execute as @p[distance=..3] at @s[scores={Map=10}] run tp @s -455 29 645 facing -455 29 644
+battle_blue	12	execute as @p[distance=..3] at @s[scores={Map=11}] run tp @s -515 64 186 facing -514 64 186
+battle_blue	13	execute as @p[distance=..3] at @s[scores={Map=12}] run tp @s -576 75 8 facing -577 75 8
+battle_blue	14	execute as @p[distance=..3] at @s[scores={Map=13}] run tp @s -668 21 -2 facing -667 21 -3
+battle_blue	15	execute as @p[distance=..3] at @s[scores={Map=14}] run tp @s -370 136 -162 facing -370 136 -163
+battle_blue	16	execute as @p[distance=..3] at @s[scores={Map=15}] run tp @s -1022 25 487 facing -1021 25 488
+battle_blue	17	execute as @p[distance=..3] at @s[scores={Map=16}] run tp @s -312 35 16 facing -312 35 15
+battle_blue	18	execute as @p[distance=..3] at @s[scores={Map=17}] run tp @s 307 24 29 facing 307 24 28
+battle_blue	19	execute as @p[distance=..3] at @s[scores={Map=18}] run tp @s 20 26 -141 facing 21 26 -141
+battle_blue	20	execute as @p[distance=..3] at @s[scores={Map=19}] run tp @s -776 75 2 facing -776 75 1
+battle_blue	21	execute as @p[distance=..3] at @s[scores={Map=20}] run tp @s 352 25 39 facing 352 25 38
+battle_blue	22	execute as @p[distance=..3] at @s[scores={Map=21}] run tp @s -381 197 25 facing -380 197 25
+battle_blue	23	execute as @p[distance=..3] at @s[scores={Map=22}] run tp @s -289 36 337 facing -288 36 337
+battle_blue	24	execute as @p[distance=..3] at @s[scores={Map=23}] run tp @s -676 91 1130 facing -676 91 1131
+battle_blue	25	execute as @p[distance=..3] at @s[scores={Map=24}] run tp @s 457 19 360 facing 456 19 359
+battle_blue	26	execute as @p[distance=..3] at @s[scores={Map=25}] run tp @s 9 36 -192 facing 9 36 -193
+battle_blue	27	execute as @p[distance=..3] at @s[scores={Map=26}] run tp @s -637 13 319 facing -637 13 320
+battle_blue	28	execute as @p[distance=..3] at @s[scores={Map=27}] run tp @s 120 35 343 facing 121 35 345
+battle_blue	29	execute as @p[distance=..3] at @s[scores={Map=28}] run tp @s -318 131 -296 facing -317 131 -295
+battle_blue	30	execute as @p[distance=..3] at @s[scores={Map=29}] run tp @s -1107 14 406 facing -1106 14 406
+battle_blue	31	execute as @p[distance=..3] at @s[scores={Map=30}] run tp @s 104 45 -375 facing 106 45 -376
+battle_blue	33	function gunz:jobcharacter
+battle_red	2	execute as @p[distance=..3] at @s[scores={Map=1}] run tp @s -92 27 -188 facing -91 27 -188
+battle_red	3	execute as @p[distance=..3] at @s[scores={Map=2}] run tp @s 129 21 -173 facing 130 21 -173
+battle_red	4	execute as @p[distance=..3] at @s[scores={Map=3}] run tp @s 171 27 -563 facing 170 27 -562
+battle_red	5	execute as @p[distance=..3] at @s[scores={Map=4}] run tp @s -97 44 181 facing -97 44 182
+battle_red	6	execute as @p[distance=..3] at @s[scores={Map=5}] run tp @s -280 28 34 facing -279 28 34
+battle_red	7	execute as @p[distance=..3] at @s[scores={Map=6}] run tp @s 168 26 161 facing 169 26 160
+battle_red	8	execute as @p[distance=..3] at @s[scores={Map=7}] run tp @s 165 23 757 facing 166 23 757
+battle_red	9	execute as @p[distance=..3] at @s[scores={Map=8}] run tp @s 174 27 31 facing 175 27 31
+battle_red	10	execute as @p[distance=..3] at @s[scores={Map=9}] run tp @s -40 29 -470 facing -39 29 -468
+battle_red	11	execute as @p[distance=..3] at @s[scores={Map=10}] run tp @s -455 26 508 facing -456 26 508
+battle_red	12	execute as @p[distance=..3] at @s[scores={Map=11}] run tp @s -454 64 216 facing -455 64 216
+battle_red	13	execute as @p[distance=..3] at @s[scores={Map=12}] run tp @s -663 68 -88 facing -662 68 -88
+battle_red	14	execute as @p[distance=..3] at @s[scores={Map=13}] run tp @s -594 17 -6 facing -595 17 -6
+battle_red	15	execute as @p[distance=..3] at @s[scores={Map=14}] run tp @s -370 136 -355 facing -370 136 -354
+battle_red	16	execute as @p[distance=..3] at @s[scores={Map=15}] run tp @s -947 26 560 facing -948 26 559
+battle_red	17	execute as @p[distance=..3] at @s[scores={Map=16}] run tp @s -486 35 -8 facing -486 35 -7
+battle_red	18	execute as @p[distance=..3] at @s[scores={Map=17}] run tp @s 247 26 -46 facing 248 26 -46
+battle_red	19	execute as @p[distance=..3] at @s[scores={Map=18}] run tp @s 115 21 -173 facing 114 21 -173
+battle_red	20	execute as @p[distance=..3] at @s[scores={Map=19}] run tp @s -697 75 -29 facing -697 75 -28
+battle_red	21	execute as @p[distance=..3] at @s[scores={Map=20}] run tp @s 392 25 -46 facing 391 25 -45
+battle_red	22	execute as @p[distance=..3] at @s[scores={Map=21}] run tp @s -244 198 24 facing -245 198 24
+battle_red	23	execute as @p[distance=..3] at @s[scores={Map=22}] run tp @s -271 40 424 facing -271 40 423
+battle_red	24	execute as @p[distance=..3] at @s[scores={Map=23}] run tp @s -832 91 1137 facing -832 91 1136
+battle_red	25	execute as @p[distance=..3] at @s[scores={Map=24}] run tp @s 347 19 242 facing 348 19 243
+battle_red	26	execute as @p[distance=..3] at @s[scores={Map=25}] run tp @s -119 31 -305 facing -118 31 -305
+battle_red	27	execute as @p[distance=..3] at @s[scores={Map=26}] run tp @s -646 24 421 facing -646 24 420
+battle_red	28	execute as @p[distance=..3] at @s[scores={Map=27}] run tp @s 190 35 505 facing 189 35 503
+battle_red	29	execute as @p[distance=..3] at @s[scores={Map=28}] run tp @s -236 131 -115 facing -236 131 -116
+battle_red	30	execute as @p[distance=..3] at @s[scores={Map=29}] run tp @s -929 14 406 facing -930 14 406
+battle_red	31	execute as @p[distance=..3] at @s[scores={Map=30}] run tp @s 174 45 -477 facing 173 45 -476
+battle_red	33	function gunz:jobcharacter
+boss_start	1	function gunz:game_reset
+boss_start	4	team join Boss @r[sort=random,limit=1,team=Red]
+boss_start	5	team join Hunter @a[team=Red]
+boss_start	6	team join Hunter @a[team=Blue]
+boss_start	9	execute store result score max bosshp run scoreboard players get boss bosshp
+boss_start	12	scoreboard players set Boss Teamlife 1
+boss_start	15	spawnpoint @a[team=Boss] -29 2 50
+boss_start	16	tp @a[team=Boss] -29 2 34 facing -29 2 33
+boss_start	17	spawnpoint @a[team=Hunter] 29 2 50
+boss_start	18	tp @a[team=Hunter] 29 2 34 facing 29 2 33
+changejob	1	tag @s remove 1
+changejob	2	tag @s remove 2
+changejob	3	tag @s remove 3
+changejob	4	tag @s remove 4
+changejob	5	tag @s remove 5
+changejob	6	tag @s remove 6
+changejob	7	tag @s remove 7
+changejob	8	tag @s remove 8
+changejob	9	attribute @s minecraft:generic.movement_speed base set 0.14
+changejob	10	attribute @s[team=!Boss] minecraft:generic.max_health base set 100
+changejob	11	attribute @s[team=Boss] minecraft:generic.knockback_resistance base set 10
+changejob	12	attribute @s[team=Boss] minecraft:generic.max_health base set 500
+changejob	13	clear @s
+changejob	14	effect clear @s
+game_reset	2	function gunz:resetjob
+game_reset	5	scoreboard objectives remove Dmg
+game_reset	6	scoreboard objectives remove damage
+game_reset	7	scoreboard objectives remove Death
+game_reset	8	scoreboard objectives remove death
+game_reset	9	scoreboard objectives remove Kill
+game_reset	10	scoreboard objectives remove kill
+game_reset	11	scoreboard objectives remove heal
+game_reset	12	scoreboard objectives remove Respawn_s
+game_reset	13	scoreboard objectives remove Respawn_t
+game_reset	14	scoreboard objectives remove Rgn
+game_reset	15	scoreboard objectives remove Rgn_s
+game_reset	16	scoreboard objectives remove HP
+game_reset	17	scoreboard objectives remove HP1t
+game_reset	18	scoreboard objectives remove HP-1t
+game_reset	20	bossbar remove boss
+game_reset	21	scoreboard objectives remove boss1t
+game_reset	22	scoreboard objectives remove bossglow
+game_reset	25	scoreboard objectives add Dmg dummy
+game_reset	26	scoreboard objectives add damage dummy
+game_reset	27	scoreboard objectives add Death deathCount
+game_reset	28	scoreboard objectives add death deathCount
+game_reset	29	scoreboard objectives add Kill playerKillCount
+game_reset	30	scoreboard objectives add kill playerKillCount
+game_reset	31	scoreboard objectives add heal dummy
+game_reset	32	scoreboard objectives add Respawn_s dummy
+game_reset	33	scoreboard objectives add Respawn_t dummy
+game_reset	34	scoreboard objectives add Rgn dummy
+game_reset	35	scoreboard objectives add Rgn_s dummy
+game_reset	36	scoreboard objectives add HP health
+game_reset	37	scoreboard objectives add HP1t dummy
+game_reset	39	"bossbar add boss """""
+game_reset	40	bossbar set boss color red
+game_reset	41	scoreboard objectives add boss1t dummy
+game_reset	42	scoreboard objectives add bossglow dummy
+game_reset	45	scoreboard players set @a Dmg 0
+game_reset	46	scoreboard players set @a damage 0
+game_reset	47	scoreboard players set @a Death 0
+game_reset	48	scoreboard players set @a death 0
+game_reset	49	scoreboard players set @a Kill 0
+game_reset	50	scoreboard players set @a kill 0
+game_reset	51	scoreboard players set @a heal 0
+game_reset	52	scoreboard players set @a Respawn_s 0
+game_reset	53	scoreboard players set @a Respawn_t 0
+game_reset	54	scoreboard players set @a Rgn 0
+game_reset	56	execute as @a at @s run damage @s 2
+game_reset	57	scoreboard players set @a HP1t 0
+game_reset	59	scoreboard players set @a boss1t 0
+game_reset	60	scoreboard players set @a bossglow 0
+game_reset	63	scoreboard objectives add Teamlife dummy
+game_reset	64	scoreboard objectives add TotalKill dummy
+game_reset	67	scoreboard objectives add GameTime_m dummy
+game_reset	68	scoreboard objectives add GameTime_s dummy
+game_reset	69	scoreboard objectives add GameTime_t dummy
+game_reset	72	scoreboard objectives add bosshp dummy
+game_reset	75	scoreboard objectives setdisplay sidebar
+game_reset	76	scoreboard objectives setdisplay below_name HP
+game_reset	79	gamemode adventure @a[team=!CCTV]
+invcon	4	"item replace entity @a[gamemode=!creative,team=!Boss] container.3 with barrier{display:{Name:'{""text"":""Unable to use"",""color"":""#FF2B87"",""bold"":true,""italic"":false}'}}"
+invcon	5	"item replace entity @a[gamemode=!creative] container.4 with barrier{display:{Name:'{""text"":""Unable to use"",""color"":""#FF2B87"",""bold"":true,""italic"":false}'}}"
+invcon	6	"item replace entity @a[gamemode=!creative] container.5 with barrier{display:{Name:'{""text"":""Unable to use"",""color"":""#FF2B87"",""bold"":true,""italic"":false}'}}"
+invcon	7	"item replace entity @a[gamemode=!creative] container.6 with barrier{display:{Name:'{""text"":""Unable to use"",""color"":""#FF2B87"",""bold"":true,""italic"":false}'}}"
+invcon	8	"item replace entity @a[gamemode=!creative] container.7 with barrier{display:{Name:'{""text"":""Unable to use"",""color"":""#FF2B87"",""bold"":true,""italic"":false}'}}"
+invcon	9	"item replace entity @a[gamemode=!creative] container.8 with barrier{display:{Name:'{""text"":""Unable to use"",""color"":""#FF2B87"",""bold"":true,""italic"":false}'}}"
+invcon	12	"kill @e[type=item,nbt={Item:{id:""minecraft:crossbow""}}]"
+invcon	13	"kill @e[type=item,nbt={Item:{id:""minecraft:barrier""}}]"
+jobcharacter	2	execute as @a[tag=1,team=!Boss] run attribute @s minecraft:generic.max_health base set 100
+jobcharacter	3	execute as @a[tag=1,team=!Boss] run attribute @s minecraft:generic.movement_speed base set 0.15
+jobcharacter	4	execute as @a[tag=1,team=Boss] run attribute @s minecraft:generic.movement_speed base set 0.1725
+jobcharacter	6	"execute as @a[tag=1,team=Red] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:1,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Red Assault Man Helmet"",""italic"":false,""color"":""red""}'}}"
+jobcharacter	7	"execute as @a[tag=1,team=Blue] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:101,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Blue Assault Man Helmet"",""italic"":false,""color"":""blue""}'}}"
+jobcharacter	8	"execute as @a[tag=1,team=Hunter] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:201,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Hunter Assault Man Helmet"",""italic"":false,""color"":""yellow""}'}}"
+jobcharacter	9	"execute as @a[tag=1,team=Boss] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:301,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Boss Assault Man Helmet"",""italic"":false,""color"":""light_purple""}'}}"
+jobcharacter	13	execute as @a[tag=2,team=!Boss] run attribute @s minecraft:generic.max_health base set 80
+jobcharacter	14	execute as @a[tag=2,team=!Boss] run attribute @s minecraft:generic.movement_speed base set 0.15
+jobcharacter	15	execute as @a[tag=2,team=Boss] run attribute @s minecraft:generic.movement_speed base set 0.1725
+jobcharacter	17	"execute as @a[tag=2,team=Red] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:3,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Red Sniper Hat"",""italic"":false,""color"":""red""}'}}"
+jobcharacter	18	"execute as @a[tag=2,team=Blue] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:103,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Blue Sniper Hat"",""italic"":false,""color"":""blue""}'}}"
+jobcharacter	19	"execute as @a[tag=2,team=Hunter] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:203,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Hunter Sniper Hat"",""italic"":false,""color"":""yellow""}'}}"
+jobcharacter	20	"execute as @a[tag=2,team=Boss] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:303,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Boss Sniper Hat"",""italic"":false,""color"":""light_purple""}'}}"
+jobcharacter	23	execute as @a[tag=3,team=!Boss] run attribute @s minecraft:generic.max_health base set 140
+jobcharacter	24	execute as @a[tag=3,team=!Boss] run attribute @s minecraft:generic.movement_speed base set 0.12
+jobcharacter	25	execute as @a[tag=3,team=Boss] run attribute @s minecraft:generic.movement_speed base set 0.138
+jobcharacter	27	"execute as @a[tag=3,team=Red] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:4,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Red Heavy Faceguard Helmet"",""italic"":false,""color"":""red""}'}}"
+jobcharacter	28	"execute as @a[tag=3,team=Blue] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:104,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Blue Heavy Faceguard Helmet"",""italic"":false,""color"":""blue""}'}}"
+jobcharacter	29	"execute as @a[tag=3,team=Hunter] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:204,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Hunter Heavy Faceguard Helmet"",""italic"":false,""color"":""yellow""}'}}"
+jobcharacter	30	"execute as @a[tag=3,team=Boss] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:304,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Boss Heavy Faceguard Helmet"",""italic"":false,""color"":""light_purple""}'}}"
+jobcharacter	33	execute as @a[tag=4,team=!Boss] run attribute @s minecraft:generic.max_health base set 120
+jobcharacter	34	execute as @a[tag=4,team=!Boss] run attribute @s minecraft:generic.movement_speed base set 0.135
+jobcharacter	35	execute as @a[tag=4,team=Boss] run attribute @s minecraft:generic.movement_speed base set 0.15525
+jobcharacter	37	"execute as @a[tag=4,team=Red] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:5,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Red Grenedier Faceguard Helmet"",""italic"":false,""color"":""red""}'}}"
+jobcharacter	38	"execute as @a[tag=4,team=Blue] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:105,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Blue Grenedier Faceguard Helmet"",""italic"":false,""color"":""blue""}'}}"
+jobcharacter	39	"execute as @a[tag=4,team=Hunter] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:205,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Hunter Grenedier Faceguard Helmet"",""italic"":false,""color"":""yellow""}'}}"
+jobcharacter	40	"execute as @a[tag=4,team=Boss] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:305,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Boss Grenedier Faceguard Helmet"",""italic"":false,""color"":""light_purple""}'}}"
+jobcharacter	43	execute as @a[tag=5,team=!Boss] run attribute @s minecraft:generic.max_health base set 100
+jobcharacter	44	execute as @a[tag=5,team=!Boss] run attribute @s minecraft:generic.movement_speed base set 0.15
+jobcharacter	45	execute as @a[tag=5,team=Boss] run attribute @s minecraft:generic.movement_speed base set 0.1725
+jobcharacter	47	"execute as @a[tag=5,team=Red] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:6,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Red Frontier Helmet"",""italic"":false,""color"":""red""}'}}"
+jobcharacter	48	"execute as @a[tag=5,team=Blue] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:106,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Blue Frontier Helmet"",""italic"":false,""color"":""blue""}'}}"
+jobcharacter	49	"execute as @a[tag=5,team=Hunter] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:206,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Hunter Frontier Helmet"",""italic"":false,""color"":""yellow""}'}}"
+jobcharacter	50	"execute as @a[tag=5,team=Boss] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:306,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Boss Frontier Helmet"",""italic"":false,""color"":""light_purple""}'}}"
+jobcharacter	53	execute as @a[tag=6,team=!Boss] run attribute @s minecraft:generic.max_health base set 80
+jobcharacter	54	execute as @a[tag=6,team=!Boss] run attribute @s minecraft:generic.movement_speed base set 0.165
+jobcharacter	55	execute as @a[tag=6,team=Boss] run attribute @s minecraft:generic.movement_speed base set 0.18975
+jobcharacter	57	"execute as @a[tag=6,team=Red] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:7,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Red Agent Tactical Headset"",""italic"":false,""color"":""red""}'}}"
+jobcharacter	58	"execute as @a[tag=6,team=Blue] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:107,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Blue Agent Tactical Headset"",""italic"":false,""color"":""blue""}'}}"
+jobcharacter	59	"execute as @a[tag=6,team=Hunter] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:207,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Hunter Agent Tactical Headset"",""italic"":false,""color"":""yellow""}'}}"
+jobcharacter	60	"execute as @a[tag=6,team=Boss] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:307,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Boss Agent Tactical Headset"",""italic"":false,""color"":""light_purple""}'}}"
+jobcharacter	63	execute as @a[tag=7,team=!Boss] run attribute @s minecraft:generic.max_health base set 90
+jobcharacter	64	execute as @a[tag=7,team=!Boss] run attribute @s minecraft:generic.movement_speed base set 0.165
+jobcharacter	65	execute as @a[tag=7,team=Boss] run attribute @s minecraft:generic.movement_speed base set 0.18975
+jobcharacter	67	"execute as @a[tag=7,team=Red] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:8,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Red Medic Helmet"",""italic"":false,""color"":""red""}'}}"
+jobcharacter	68	"execute as @a[tag=7,team=Blue] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:108,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Blue Medic Helmet"",""italic"":false,""color"":""blue""}'}}"
+jobcharacter	69	"execute as @a[tag=7,team=Hunter] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:208,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Hunter Medic Helmet"",""italic"":false,""color"":""yellow""}'}}"
+jobcharacter	70	"execute as @a[tag=7,team=Boss] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:308,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Boss Medic Helmet?"",""italic"":false,""color"":""light_purple""}'}}"
+jobcharacter	73	execute as @a[tag=8,team=!Boss] run attribute @s minecraft:generic.max_health base set 90
+jobcharacter	74	execute as @a[tag=8,team=!Boss] run attribute @s minecraft:generic.movement_speed base set 0.18
+jobcharacter	75	execute as @a[tag=8,team=Boss] run attribute @s minecraft:generic.movement_speed base set 0.207
+jobcharacter	77	"execute as @a[tag=8,team=Red] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:10,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Red Assassin Ushanka"",""italic"":false,""color"":""red""}'}}"
+jobcharacter	78	"execute as @a[tag=8,team=Blue] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:110,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Blue Assassin Ushanka"",""italic"":false,""color"":""blue""}'}}"
+jobcharacter	79	"execute as @a[tag=8,team=Hunter] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:210,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Hunter Assassin Ushanka"",""italic"":false,""color"":""yellow""}'}}"
+jobcharacter	80	"execute as @a[tag=8,team=Boss] run item replace entity @s armor.head with minecraft:bowl{CustomModelData:310,HideFlags:1,Enchantments:[{id:""binding_curse"",lvl:1b}],display:{Name:'{""text"":""Boss Assassin Ushanka"",""italic"":false,""color"":""light_purple""}'}}"
+play_boss	2	team join CCTV @a[team=]
+play_boss	4	gamemode spectator @a[team=CCTV]
+play_boss	7	scoreboard players reset @a[team=CCTV] HP
+play_boss	8	scoreboard objectives setdisplay sidebar.team.dark_gray HP
+play_boss	9	scoreboard objectives setdisplay below_name HP
+play_boss	12	execute as @a[team=Boss,scores={Death=1..}] at @s run scoreboard players remove Boss Teamlife 1
+play_boss	13	execute as @a[team=Hunter,scores={Death=1..}] at @s run scoreboard players remove Hunter Teamlife 1
+play_boss	14	execute as @a[scores={Death=1..}] at @s run scoreboard players set @s Dmg 0
+play_boss	17	execute as @a[scores={Death=1..}] at @s run scoreboard players set @s Respawn_s 5
+play_boss	18	execute as @a[scores={Death=1..}] at @s run scoreboard players set @s Respawn_t 20
+play_boss	19	execute as @a[scores={Death=1..}] at @s run scoreboard players set @s Rgn 0
+play_boss	20	execute as @a[scores={Respawn_s=1..}] at @s run scoreboard players remove @s Respawn_t 1
+play_boss	21	execute as @a[scores={Respawn_t=..0,Respawn_s=1..}] at @s run scoreboard players remove @s Respawn_s 1
+play_boss	22	execute as @a[scores={Respawn_t=..0,Respawn_s=1..}] at @s run scoreboard players set @s Respawn_t 20
+play_boss	23	execute as @a[scores={Respawn_s=1..}] run title @s times 0 10 0
+play_boss	24	"execute as @a[scores={Respawn_s=1..}] run title @s subtitle {""score"":{""name"":""@s"",""objective"":""Respawn_s""},""bold"":""true"",""color"":""white""}"
+play_boss	25	"execute as @a[scores={Respawn_s=1..}] run title @s title {""text"":""Respawn in"",""bold"":""true"",""color"":""red""}"
+play_boss	28	execute as @a[scores={Death=1..}] at @s run scoreboard players reset @s Death
+play_boss	31	execute as @a at @s run scoreboard players operation @s Rgn_s = @s Rgn
+play_boss	32	scoreboard players set 20 Rgn_s 20
+play_boss	33	execute as @a at @s run scoreboard players operation @s Rgn_s /= 20 Rgn_s
+play_boss	35	execute store result score dpt Teamlife run scoreboard players get boss bosshp
+play_boss	36	scoreboard players operation dpt Teamlife /= Hunter Teamlife
+play_boss	38	"execute as @a[scores={Rgn=..-1},team=!Boss] at @s run title @s actionbar [{""text"":""❤ "",""color"":""red""},{""score"":{""name"":""@s"",""objective"":""HP""},""color"":""red""},{""text"":""/"",""color"":""red""},{""score"":{""name"":""@s"",""objective"":""maxhp""},""color"":""red""},{""text"":"" ❤ "",""color"":""white""},{""score"":{""name"":""@s"",""objective"":""Rgn_s""},""color"":""white""},{""text"":"" Hunter "",""color"":""#FFFF00""},{""score"":{""name"":""Hunter"",""objective"":""Teamlife""},""color"":""#FFD429"",""bold"":true},{""text"":"" D/T "",""color"":""light_purple""},{""score"":{""name"":""dpt"",""objective"":""Teamlife""},""color"":""dark_purple"",""bold"":true}]"
+play_boss	39	"execute as @a[scores={Rgn=0},team=!Boss] at @s run title @s actionbar [{""text"":""❤ "",""color"":""red""},{""score"":{""name"":""@s"",""objective"":""HP""},""color"":""red""},{""text"":""/"",""color"":""red""},{""score"":{""name"":""@s"",""objective"":""maxhp""},""color"":""red""},{""text"":"" Hunter "",""color"":""#FFFF00""},{""score"":{""name"":""Hunter"",""objective"":""Teamlife""},""color"":""#FFD429"",""bold"":true},{""text"":"" D/T "",""color"":""light_purple""},{""score"":{""name"":""dpt"",""objective"":""Teamlife""},""color"":""dark_purple"",""bold"":true}]"
+play_boss	40	"execute as @a[scores={Rgn=1..},team=!Boss] at @s run title @s actionbar [{""text"":""❤ "",""color"":""red""},{""score"":{""name"":""@s"",""objective"":""HP""},""color"":""red""},{""text"":""/"",""color"":""red""},{""score"":{""name"":""@s"",""objective"":""maxhp""},""color"":""red""},{""text"":"" ⏳ "",""color"":""gray""},{""score"":{""name"":""@s"",""objective"":""Rgn_s""},""color"":""gray""},{""text"":"" Hunter "",""color"":""#FFFF00""},{""score"":{""name"":""Hunter"",""objective"":""Teamlife""},""color"":""#FFD429"",""bold"":true},{""text"":"" D/T "",""color"":""light_purple""},{""score"":{""name"":""dpt"",""objective"":""Teamlife""},""color"":""dark_purple"",""bold"":true}]"
+play_boss	41	"execute as @a[team=Boss] at @s run title @s actionbar [{""text"":""❤ "",""color"":""light_purple""},{""score"":{""name"":""boss"",""objective"":""bosshp""},""color"":""light_purple""},{""text"":""/"",""color"":""light_purple""},{""score"":{""name"":""max"",""objective"":""bosshp""},""color"":""light_purple""},{""text"":"" Hunter "",""color"":""#FFFF00""},{""score"":{""name"":""Hunter"",""objective"":""Teamlife""},""color"":""#FFD429"",""bold"":true},{""text"":"" D/T "",""color"":""light_purple""},{""score"":{""name"":""dpt"",""objective"":""Teamlife""},""color"":""dark_purple"",""bold"":true}]"
+play_boss	44	bossbar set minecraft:boss visible true
+play_boss	45	bossbar set minecraft:boss players @a
+play_boss	47	"bossbar set minecraft:boss name [{""selector"":""@r[team=Boss]"",""bold"":true,""color"":""white""},{""text"":"" : "",""bold"":true},{""score"":{""name"":""boss"",""objective"":""bosshp""}},{""text"":"" / ""},{""score"":{""name"":""max"",""objective"":""bosshp""}}]"
+play_boss	50	execute as @a[team=Boss] at @s run scoreboard players set @s Rgn -999999
+play_boss	53	effect give @a[team=Boss,scores={bossglow=0}] minecraft:glowing infinite 0 true
+play_boss	54	execute as @a[team=Boss,scores={bossglow=1..}] at @s run scoreboard players remove @s bossglow 1
+play_boss	56	setblock -8 2 -32 minecraft:redstone_block destroy
+play_boss	59	execute if score boss bosshp matches ..0 run kill @a[team=Boss]
+play_boss	60	scoreboard players set Game Teamlife 1
+play_boss	61	execute if score Boss Teamlife matches ..0 run scoreboard players set Game Teamlife 0
+play_boss	62	execute if score Hunter Teamlife matches ..0 run scoreboard players set Game Teamlife 0
+play_boss	64	execute if score Game Teamlife matches ..0 run title @a times 0 200 10
+play_boss	65	"execute if score Hunter Teamlife matches ..0 run title @a title [{""text"":""보스"",""color"":""#FF00FF"",""bold"":true},{""text"":""의 승리!"",""color"":""white""}]"
+play_boss	66	"execute if score Boss Teamlife matches ..0 run title @a title [{""text"":""헌터"",""color"":""#FFFF00"",""bold"":true},{""text"":""의 승리!"",""color"":""white""}]"
+play_boss	68	execute if score Hunter Teamlife matches ..0 run setblock -8 7 -32 minecraft:redstone_block destroy
+play_boss	69	execute if score Boss Teamlife matches ..0 run setblock -8 6 -32 minecraft:redstone_block destroy
+play_boss	71	"execute if score Game Teamlife matches ..0 run title @a subtitle [{""text"":""Boss "",""color"":""#FF00FF""},{""score"":{""name"":""Boss"",""objective"":""Teamlife""},""color"":""#C130FF"",""bold"":true},{""text"":"" | "",""color"":""white""},{""score"":{""name"":""Hunter"",""objective"":""Teamlife""},""color"":""#FFFF00"",""bold"":true},{""text"":"" Hunter"",""color"":""#FFD429""}]"
+play_boss	73	"execute if score Game Teamlife matches ..0 run tellraw @a [{""text"":""킬"",""color"":""green"",""bold"":true},{""text"":"" | "",""color"":""white"",""bold"":false},{""text"":""데스"",""color"":""dark_red""},{""text"":"" | "",""color"":""white"",""bold"":false},{""text"":""입힌 피해량"",""color"":""dark_purple""},{""text"":"" | "",""color"":""white"",""bold"":false},{""text"":""어시스트"",""color"":""yellow""}]"
+play_boss	74	"execute if score Game Teamlife matches ..0 as @a[team=Boss] run tellraw @a [{""selector"":""@s"",""color"":""purple""},{""text"":"" - "",""color"":""white""},{""score"":{""name"":""@s"",""objective"":""kill""},""color"":""green""},{""text"":"" | "",""color"":""white"",""bold"":false},{""score"":{""name"":""@s"",""objective"":""death""},""color"":""dark_red""},{""text"":"" | "",""color"":""white"",""bold"":false},{""score"":{""name"":""@s"",""objective"":""damage""},""color"":""dark_purple""},{""text"":"" | "",""color"":""white"",""bold"":false},{""score"":{""name"":""@s"",""objective"":""heal""},""color"":""yellow""}]"
+play_boss	75	"execute if score Game Teamlife matches ..0 as @a[team=Hunter] run tellraw @a [{""selector"":""@s"",""color"":""yellow""},{""text"":"" - "",""color"":""white""},{""score"":{""name"":""@s"",""objective"":""kill""},""color"":""green""},{""text"":"" | "",""color"":""white"",""bold"":false},{""score"":{""name"":""@s"",""objective"":""death""},""color"":""dark_red""},{""text"":"" | "",""color"":""white"",""bold"":false},{""score"":{""name"":""@s"",""objective"":""damage""},""color"":""dark_purple""},{""text"":"" | "",""color"":""white"",""bold"":false},{""score"":{""name"":""@s"",""objective"":""heal""},""color"":""yellow""}]"
+play_boss	77	execute if score Game Teamlife matches ..0 run setblock -10 1 -18 minecraft:redstone_block destroy
+play_tdm	2	team join CCTV @a[team=]
+play_tdm	4	gamemode spectator @a[team=CCTV]
+play_tdm	7	scoreboard players reset @a[team=CCTV] HP
+play_tdm	8	scoreboard objectives setdisplay sidebar.team.dark_gray HP
+play_tdm	9	scoreboard objectives setdisplay below_name HP
+play_tdm	12	execute as @a[team=Red,scores={Death=1..}] at @s run scoreboard players remove Red Teamlife 1
+play_tdm	13	execute as @a[team=Blue,scores={Death=1..}] at @s run scoreboard players remove Blue Teamlife 1
+play_tdm	14	execute as @a[scores={Death=1..}] at @s run scoreboard players set @s Dmg 0
+play_tdm	17	execute as @a[scores={Death=1..}] at @s run scoreboard players set @s Respawn_s 5
+play_tdm	18	execute as @a[scores={Death=1..}] at @s run scoreboard players set @s Respawn_t 20
+play_tdm	19	execute as @a[scores={Death=1..}] at @s run scoreboard players set @s Rgn 0
+play_tdm	20	execute as @a[scores={Respawn_s=1..}] at @s run scoreboard players remove @s Respawn_t 1
+play_tdm	21	execute as @a[scores={Respawn_t=..0,Respawn_s=1..}] at @s run scoreboard players remove @s Respawn_s 1
+play_tdm	22	execute as @a[scores={Respawn_t=..0,Respawn_s=1..}] at @s run scoreboard players set @s Respawn_t 20
+play_tdm	23	execute as @a[scores={Respawn_s=1..}] run title @s times 0 10 0
+play_tdm	24	"execute as @a[scores={Respawn_s=1..}] run title @s subtitle {""score"":{""name"":""@s"",""objective"":""Respawn_s""},""bold"":""true"",""color"":""white""}"
+play_tdm	25	"execute as @a[scores={Respawn_s=1..}] run title @s title {""text"":""Respawn in"",""bold"":""true"",""color"":""red""}"
+play_tdm	28	execute as @a[scores={Death=1..}] at @s run scoreboard players reset @s Death
+play_tdm	31	execute as @a at @s run scoreboard players operation @s Rgn_s = @s Rgn
+play_tdm	32	scoreboard players set 20 Rgn_s 20
+play_tdm	33	execute as @a at @s run scoreboard players operation @s Rgn_s /= 20 Rgn_s
+play_tdm	35	"execute as @a[scores={Rgn=..-1},team=!Boss] at @s run title @s actionbar [{""text"":""❤ "",""color"":""red""},{""score"":{""name"":""@s"",""objective"":""HP""},""color"":""red""},{""text"":""/"",""color"":""red""},{""score"":{""name"":""@s"",""objective"":""maxhp""},""color"":""red""},{""text"":"" ❤ "",""color"":""white""},{""score"":{""name"":""@s"",""objective"":""Rgn_s""},""color"":""white""},{""text"":"" Red "",""color"":""#FF0000""},{""score"":{""name"":""Red"",""objective"":""Teamlife""},""color"":""#FFAB87"",""bold"":true},{""text"":"" | "",""color"":""white""},{""score"":{""name"":""Blue"",""objective"":""Teamlife""},""color"":""#6BA6FF"",""bold"":true},{""text"":"" Blue"",""color"":""#0000FF""}]"
+play_tdm	36	"execute as @a[scores={Rgn=0},team=!Boss] at @s run title @s actionbar [{""text"":""❤ "",""color"":""red""},{""score"":{""name"":""@s"",""objective"":""HP""},""color"":""red""},{""text"":""/"",""color"":""red""},{""score"":{""name"":""@s"",""objective"":""maxhp""},""color"":""red""},{""text"":"" Red "",""color"":""#FF0000""},{""score"":{""name"":""Red"",""objective"":""Teamlife""},""color"":""#FFAB87"",""bold"":true},{""text"":"" | "",""color"":""white""},{""score"":{""name"":""Blue"",""objective"":""Teamlife""},""color"":""#6BA6FF"",""bold"":true},{""text"":"" Blue"",""color"":""#0000FF""}]"
+play_tdm	37	"execute as @a[scores={Rgn=1..},team=!Boss] at @s run title @s actionbar [{""text"":""❤ "",""color"":""red""},{""score"":{""name"":""@s"",""objective"":""HP""},""color"":""red""},{""text"":""/"",""color"":""red""},{""score"":{""name"":""@s"",""objective"":""maxhp""},""color"":""red""},{""text"":"" ⏳ "",""color"":""gray""},{""score"":{""name"":""@s"",""objective"":""Rgn_s""},""color"":""gray""},{""text"":"" Red "",""color"":""#FF0000""},{""score"":{""name"":""Red"",""objective"":""Teamlife""},""color"":""#FFAB87"",""bold"":true},{""text"":"" | "",""color"":""white""},{""score"":{""name"":""Blue"",""objective"":""Teamlife""},""color"":""#6BA6FF"",""bold"":true},{""text"":"" Blue"",""color"":""#0000FF""}]"
+play_tdm	40	scoreboard players set Game Teamlife 1
+play_tdm	41	execute if score Red Teamlife matches ..0 run scoreboard players set Game Teamlife 0
+play_tdm	42	execute if score Blue Teamlife matches ..0 run scoreboard players set Game Teamlife 0
+play_tdm	44	execute if score Game Teamlife matches ..0 run title @a times 0 200 10
+play_tdm	45	"execute if score Red Teamlife matches ..0 run title @a title [{""text"":""블루팀"",""color"":""blue"",""bold"":true},{""text"":""의 승리!"",""color"":""white""}]"
+play_tdm	46	"execute if score Blue Teamlife matches ..0 run title @a title [{""text"":""레드팀"",""color"":""red"",""bold"":true},{""text"":""의 승리!"",""color"":""white""}]"
+play_tdm	47	"execute if score Game Teamlife matches ..0 run title @a subtitle [{""text"":""Red "",""color"":""#FF0000""},{""score"":{""name"":""Red"",""objective"":""Teamlife""},""color"":""#FFAB87"",""bold"":true},{""text"":"" | "",""color"":""white""},{""score"":{""name"":""Blue"",""objective"":""Teamlife""},""color"":""#6BA6FF"",""bold"":true},{""text"":"" Blue"",""color"":""#0000FF""}]"
+play_tdm	49	execute if score Red Teamlife matches ..0 run setblock -8 4 -32 minecraft:redstone_block destroy
+play_tdm	50	execute if score Blue Teamlife matches ..0 run setblock -8 5 -32 minecraft:redstone_block destroy
+play_tdm	52	"execute if score Game Teamlife matches ..0 run tellraw @a [{""text"":""▶ "",""color"":""white""},{""text"":""킬"",""color"":""green"",""bold"":true},{""text"":"" | "",""color"":""white"",""bold"":false},{""text"":""데스"",""color"":""dark_red"",""bold"":true},{""text"":"" | "",""color"":""white"",""bold"":false},{""text"":""피해량"",""color"":""dark_purple"",""bold"":true},{""text"":"" | "",""color"":""white"",""bold"":false},{""text"":""어시스트"",""color"":""yellow"",""bold"":true}]"
+play_tdm	53	"execute if score Game Teamlife matches ..0 as @a[team=Red] run tellraw @a [{""text"":""▶ "",""color"":""white""},{""selector"":""@s"",""color"":""red""},{""text"":"" - "",""color"":""white""},{""score"":{""name"":""@s"",""objective"":""kill""},""color"":""green""},{""text"":"" | "",""color"":""white"",""bold"":false},{""score"":{""name"":""@s"",""objective"":""death""},""color"":""dark_red""},{""text"":"" | "",""color"":""white"",""bold"":false},{""score"":{""name"":""@s"",""objective"":""damage""},""color"":""dark_purple""},{""text"":"" | "",""color"":""white"",""bold"":false},{""score"":{""name"":""@s"",""objective"":""heal""},""color"":""yellow""}]"
+play_tdm	54	"execute if score Game Teamlife matches ..0 as @a[team=Blue] run tellraw @a [{""text"":""▶ "",""color"":""white""},{""selector"":""@s"",""color"":""blue""},{""text"":"" - "",""color"":""white""},{""score"":{""name"":""@s"",""objective"":""kill""},""color"":""green""},{""text"":"" | "",""color"":""white"",""bold"":false},{""score"":{""name"":""@s"",""objective"":""death""},""color"":""dark_red""},{""text"":"" | "",""color"":""white"",""bold"":false},{""score"":{""name"":""@s"",""objective"":""damage""},""color"":""dark_purple""},{""text"":"" | "",""color"":""white"",""bold"":false},{""score"":{""name"":""@s"",""objective"":""heal""},""color"":""yellow""}]"
+play_tdm	56	execute if score Game Teamlife matches ..0 run setblock -10 1 -18 minecraft:redstone_block destroy
+play_tdm_time	2	team join CCTV @a[team=]
+play_tdm_time	4	gamemode spectator @a[team=CCTV]
+play_tdm_time	7	scoreboard players reset @a[team=CCTV] HP
+play_tdm_time	8	scoreboard objectives setdisplay sidebar.team.dark_gray HP
+play_tdm_time	9	scoreboard objectives setdisplay below_name HP
+play_tdm_time	12	execute as @a[team=Red,scores={Death=1..}] at @s run scoreboard players add Blue TotalKill 1
+play_tdm_time	13	execute as @a[team=Blue,scores={Death=1..}] at @s run scoreboard players add Red TotalKill 1
+play_tdm_time	14	execute as @a[scores={Death=1..}] at @s run scoreboard players set @s Dmg 0
+play_tdm_time	17	execute as @a[scores={Death=1..}] at @s run scoreboard players set @s Respawn_s 5
+play_tdm_time	18	execute as @a[scores={Death=1..}] at @s run scoreboard players set @s Respawn_t 20
+play_tdm_time	19	execute as @a[scores={Death=1..}] at @s run scoreboard players set @s Rgn 0
+play_tdm_time	20	execute as @a[scores={Respawn_s=1..}] at @s run scoreboard players remove @s Respawn_t 1
+play_tdm_time	21	execute as @a[scores={Respawn_t=..0,Respawn_s=1..}] at @s run scoreboard players remove @s Respawn_s 1
+play_tdm_time	22	execute as @a[scores={Respawn_t=..0,Respawn_s=1..}] at @s run scoreboard players set @s Respawn_t 20
+play_tdm_time	23	execute as @a[scores={Respawn_s=1..}] run title @s times 0 10 0
+play_tdm_time	24	"execute as @a[scores={Respawn_s=1..}] run title @s subtitle {""score"":{""name"":""@s"",""objective"":""Respawn_s""},""bold"":""true"",""color"":""white""}"
+play_tdm_time	25	"execute as @a[scores={Respawn_s=1..}] run title @s title {""text"":""Respawn in"",""bold"":""true"",""color"":""red""}"
+play_tdm_time	28	execute as @a[scores={Death=1..}] at @s run scoreboard players reset @s Death
+play_tdm_time	31	scoreboard players remove Game GameTime_t 1
+play_tdm_time	32	execute if score Game GameTime_t matches ..0 run scoreboard players remove Game GameTime_s 1
+play_tdm_time	33	execute if score Game GameTime_t matches ..0 if score Game GameTime_m matches ..0 if score Game GameTime_s matches ..10 as @a at @s run playsound minecraft:block.note_block.pling master @a ~ ~ ~ 1 1
+play_tdm_time	34	execute if score Game GameTime_t matches ..0 if score Game GameTime_m matches ..0 if score Game GameTime_s matches ..3 as @a at @s run playsound minecraft:block.note_block.snare master @a ~ ~ ~ 1 1
+play_tdm_time	35	execute if score Game GameTime_t matches ..0 run scoreboard players set Game GameTime_t 20
+play_tdm_time	36	execute if score Game GameTime_s matches ..-1 run scoreboard players remove Game GameTime_m 1
+play_tdm_time	37	execute if score Game GameTime_s matches ..-1 run scoreboard players set Game GameTime_s 59
+play_tdm_time	40	"execute if score Game GameTime_s matches ..9 run title @a actionbar [{""text"":""Red "",""color"":""#FF0000""},{""score"":{""name"":""Red"",""objective"":""TotalKill""},""color"":""#FFAB87"",""bold"":true},{""text"":"" | "",""color"":""white""},{""score"":{""name"":""Game"",""objective"":""GameTime_m""},""color"":""white"",""bold"":true},{""text"":"":0"",""color"":""white"",""bold"":true},{""score"":{""name"":""Game"",""objective"":""GameTime_s""},""color"":""white"",""bold"":true},{""text"":"" | "",""color"":""white""},{""score"":{""name"":""Blue"",""objective"":""TotalKill""},""color"":""#6BA6FF"",""bold"":true},{""text"":"" Blue"",""color"":""#0000FF""}]"
+play_tdm_time	41	"execute unless score Game GameTime_s matches ..9 run title @a actionbar [{""text"":""Red "",""color"":""#FF0000""},{""score"":{""name"":""Red"",""objective"":""TotalKill""},""color"":""#FFAB87"",""bold"":true},{""text"":"" | "",""color"":""white""},{""score"":{""name"":""Game"",""objective"":""GameTime_m""},""color"":""white"",""bold"":true},{""text"":"":"",""color"":""white"",""bold"":true},{""score"":{""name"":""Game"",""objective"":""GameTime_s""},""color"":""white"",""bold"":true},{""text"":"" | "",""color"":""white""},{""score"":{""name"":""Blue"",""objective"":""TotalKill""},""color"":""#6BA6FF"",""bold"":true},{""text"":"" Blue"",""color"":""#0000FF""}]"
+play_tdm_time	43	"execute if score Game GameTime_m matches ..0 if score Game GameTime_s matches ..3 run title @a actionbar [{""text"":""Red "",""color"":""#FF0000""},{""score"":{""name"":""Red"",""objective"":""TotalKill""},""color"":""#FFAB87"",""bold"":true},{""text"":"" | "",""color"":""white""},{""score"":{""name"":""Game"",""objective"":""GameTime_m""},""color"":""red"",""bold"":true},{""text"":"":0"",""color"":""red"",""bold"":true},{""score"":{""name"":""Game"",""objective"":""GameTime_s""},""color"":""red"",""bold"":true},{""text"":"" | "",""color"":""white""},{""score"":{""name"":""Blue"",""objective"":""TotalKill""},""color"":""#6BA6FF"",""bold"":true},{""text"":"" Blue"",""color"":""#0000FF""}]"
+play_tdm_time	44	"execute if score Game GameTime_m matches ..0 if score Game GameTime_s matches 4..9 run title @a actionbar [{""text"":""Red "",""color"":""#FF0000""},{""score"":{""name"":""Red"",""objective"":""TotalKill""},""color"":""#FFAB87"",""bold"":true},{""text"":"" | "",""color"":""white""},{""score"":{""name"":""Game"",""objective"":""GameTime_m""},""color"":""yellow"",""bold"":true},{""text"":"":0"",""color"":""yellow"",""bold"":true},{""score"":{""name"":""Game"",""objective"":""GameTime_s""},""color"":""yellow"",""bold"":true},{""text"":"" | "",""color"":""white""},{""score"":{""name"":""Blue"",""objective"":""TotalKill""},""color"":""#6BA6FF"",""bold"":true},{""text"":"" Blue"",""color"":""#0000FF""}]"
+play_tdm_time	45	"execute if score Game GameTime_m matches ..0 if score Game GameTime_s matches 10 run title @a actionbar [{""text"":""Red "",""color"":""#FF0000""},{""score"":{""name"":""Red"",""objective"":""TotalKill""},""color"":""#FFAB87"",""bold"":true},{""text"":"" | "",""color"":""white""},{""score"":{""name"":""Game"",""objective"":""GameTime_m""},""color"":""yellow"",""bold"":true},{""text"":"":"",""color"":""yellow"",""bold"":true},{""score"":{""name"":""Game"",""objective"":""GameTime_s""},""color"":""yellow"",""bold"":true},{""text"":"" | "",""color"":""white""},{""score"":{""name"":""Blue"",""objective"":""TotalKill""},""color"":""#6BA6FF"",""bold"":true},{""text"":"" Blue"",""color"":""#0000FF""}]"
+play_tdm_time	48	scoreboard players set Game Teamlife 1
+play_tdm_time	49	execute if score Game GameTime_m matches ..-1 run scoreboard players set Game Teamlife 0
+play_tdm_time	51	execute if score Game Teamlife matches ..0 run title @a times 0 200 10
+play_tdm_time	52	"execute if score Game Teamlife matches ..0 if score Red TotalKill < Blue TotalKill run title @a title [{""text"":""블루팀"",""color"":""blue"",""bold"":true},{""text"":""의 승리!"",""color"":""white""}]"
+play_tdm_time	53	"execute if score Game Teamlife matches ..0 if score Red TotalKill > Blue TotalKill run title @a title [{""text"":""레드팀"",""color"":""red"",""bold"":true},{""text"":""의 승리!"",""color"":""white""}]"
+play_tdm_time	54	"execute if score Game Teamlife matches ..0 if score Red TotalKill = Blue TotalKill run title @a title [{""text"":""무승부!"",""color"":""white""}]"
+play_tdm_time	55	"execute if score Game Teamlife matches ..0 run title @a subtitle [{""text"":""Red "",""color"":""#FF0000""},{""score"":{""name"":""Red"",""objective"":""TotalKill""},""color"":""#FFAB87"",""bold"":true},{""text"":"" | "",""color"":""white""},{""score"":{""name"":""Blue"",""objective"":""TotalKill""},""color"":""#6BA6FF"",""bold"":true},{""text"":"" Blue"",""color"":""#0000FF""}]"
+play_tdm_time	58	execute if score Game Teamlife matches ..0 if score Red TotalKill < Blue TotalKill run setblock -8 4 -32 minecraft:redstone_block destroy
+play_tdm_time	59	execute if score Game Teamlife matches ..0 if score Red TotalKill > Blue TotalKill run setblock -8 5 -32 minecraft:redstone_block destroy
+play_tdm_time	60	execute if score Game Teamlife matches ..0 if score Red TotalKill = Blue TotalKill run setblock -8 3 -32 minecraft:redstone_block destroy
+play_tdm_time	62	"execute if score Game Teamlife matches ..0 run tellraw @a [{""text"":""▶ "",""color"":""white""},{""text"":""킬"",""color"":""green"",""bold"":true},{""text"":"" | "",""color"":""white"",""bold"":false},{""text"":""데스"",""color"":""dark_red"",""bold"":true},{""text"":"" | "",""color"":""white"",""bold"":false},{""text"":""피해량"",""color"":""dark_purple"",""bold"":true},{""text"":"" | "",""color"":""white"",""bold"":false},{""text"":""어시스트"",""color"":""yellow"",""bold"":true}]"
+play_tdm_time	63	"execute if score Game Teamlife matches ..0 as @a[team=Red] run tellraw @a [{""text"":""▶ "",""color"":""white""},{""selector"":""@s"",""color"":""red""},{""text"":"" - "",""color"":""white""},{""score"":{""name"":""@s"",""objective"":""kill""},""color"":""green""},{""text"":"" | "",""color"":""white"",""bold"":false},{""score"":{""name"":""@s"",""objective"":""death""},""color"":""dark_red""},{""text"":"" | "",""color"":""white"",""bold"":false},{""score"":{""name"":""@s"",""objective"":""damage""},""color"":""dark_purple""},{""text"":"" | "",""color"":""white"",""bold"":false},{""score"":{""name"":""@s"",""objective"":""heal""},""color"":""yellow""}]"
+play_tdm_time	64	"execute if score Game Teamlife matches ..0 as @a[team=Blue] run tellraw @a [{""text"":""▶ "",""color"":""white""},{""selector"":""@s"",""color"":""blue""},{""text"":"" - "",""color"":""white""},{""score"":{""name"":""@s"",""objective"":""kill""},""color"":""green""},{""text"":"" | "",""color"":""white"",""bold"":false},{""score"":{""name"":""@s"",""objective"":""death""},""color"":""dark_red""},{""text"":"" | "",""color"":""white"",""bold"":false},{""score"":{""name"":""@s"",""objective"":""damage""},""color"":""dark_purple""},{""text"":"" | "",""color"":""white"",""bold"":false},{""score"":{""name"":""@s"",""objective"":""heal""},""color"":""yellow""}]"
+play_tdm_time	66	execute if score Game Teamlife matches ..0 run setblock -10 1 -18 minecraft:redstone_block destroy
+potion	4	effect give @a[scores={Food=20..}] regeneration infinite 5
+potion	5	effect give @a[scores={Rgn=..0}] saturation infinite 0
+potion	8	execute as @a[scores={Food=..5}] at @s run effect give @s saturation 1 0
+potion	11	execute as @a[tag=!8] at @s run effect give @s jump_boost infinite 0
+potion	12	execute as @a[tag=8] at @s run effect give @s jump_boost infinite 1
+potion	15	execute as @a at @s run scoreboard players operation @s HP1t -= @s HP
+potion	16	execute as @a at @s run scoreboard players operation @s Dmg = @s HP1t
+potion	17	execute as @a at @s run scoreboard players operation @s HP1t = @s HP
+potion	19	execute as @a[team=!Boss,scores={Rgn=..-1}] at @s run scoreboard players set @s Rgn 0
+potion	20	execute as @a[scores={Dmg=..-1}] at @s run scoreboard players set @s Dmg 0
+potion	23	execute as @a[scores={Dmg=2..}] at @s run scoreboard players add @s Rgn 20
+potion	24	execute as @a[scores={Dmg=10..}] at @s run scoreboard players add @s Rgn 28
+potion	25	execute as @a[scores={Dmg=20..}] at @s run scoreboard players add @s Rgn 36
+potion	26	execute as @a[scores={Dmg=40..}] at @s run scoreboard players add @s Rgn 44
+potion	27	execute as @a[scores={Dmg=60..}] at @s run scoreboard players add @s Rgn 52
+potion	28	execute as @a[scores={Dmg=80..}] at @s run scoreboard players add @s Rgn 60
+potion	29	execute as @a[scores={Dmg=100..}] at @s run scoreboard players add @s Rgn 68
+potion	32	execute if score boss bosshp matches ..0 store result score boss bosshp run scoreboard players get max bosshp
+potion	33	execute store result bossbar minecraft:boss max run scoreboard players get max bosshp
+potion	34	execute store result bossbar minecraft:boss value run scoreboard players get boss bosshp
+potion	35	execute if score boss bosshp > max bosshp run scoreboard players operation boss bosshp = max bosshp
+potion	38	execute as @a at @s run scoreboard players operation @s Rgn_s = @s Rgn
+potion	39	scoreboard players set 20 Rgn_s 20
+potion	40	execute as @a at @s run scoreboard players operation @s Rgn_s /= 20 Rgn_s
+potion	43	scoreboard players operation boss bosshp -= @a[team=Boss,scores={Dmg=1..}] Dmg
+potion	46	execute as @a[scores={Dmg=1..}] at @s run effect clear @s saturation
+potion	47	effect give @a[scores={Dmg=1..},team=Boss] minecraft:instant_health infinite 90 true
+potion	48	effect clear @a[scores={Dmg=0},team=Boss] minecraft:instant_health
+potion	49	effect give @a[team=Boss] minecraft:saturation infinite 0 true
+potion	50	execute as @a at @s unless score @s Dmg matches 0 run scoreboard players set @s Dmg 0
+potion	53	execute as @a[scores={Rgn=1..}] at @s run effect clear @s regeneration
+potion	54	execute as @a[scores={Rgn=1..}] at @s run effect give @s hunger infinite 35
+potion	57	execute as @a[scores={Rgn=1..}] at @s run scoreboard players remove @s Rgn 1
+potion	58	execute as @a[scores={Rgn=..0}] at @s run effect clear @s hunger
+potion	61	execute as @a[team=Boss] at @s run scoreboard players set @s Rgn -999999
+randomeffect	1	"execute as @a[tag=randomeffect] at @s run summon minecraft:area_effect_cloud ~ ~ ~ {Duration:1,Tags:[""randomeffect"",""1"",]}"
+randomeffect	2	"execute as @a[tag=randomeffect] at @s run summon minecraft:area_effect_cloud ~ ~ ~ {Duration:1,Tags:[""randomeffect"",""2"",]}"
+randomeffect	3	"execute as @a[tag=randomeffect] at @s run summon minecraft:area_effect_cloud ~ ~ ~ {Duration:1,Tags:[""randomeffect"",""3"",]}"
+randomeffect	4	"execute as @a[tag=randomeffect] at @s run summon minecraft:area_effect_cloud ~ ~ ~ {Duration:1,Tags:[""randomeffect"",""4"",]}"
+randomeffect	5	"execute as @a[tag=randomeffect] at @s run summon minecraft:area_effect_cloud ~ ~ ~ {Duration:1,Tags:[""randomeffect"",""5"",]}"
+randomeffect	6	"execute as @a[tag=randomeffect] at @s run summon minecraft:area_effect_cloud ~ ~ ~ {Duration:1,Tags:[""randomeffect"",""6"",]}"
+randomeffect	7	"execute as @a[tag=randomeffect] at @s run summon minecraft:area_effect_cloud ~ ~ ~ {Duration:1,Tags:[""randomeffect"",""7"",]}"
+randomeffect	9	execute as @a[tag=randomeffect] at @s run kill @e[type=minecraft:area_effect_cloud,tag=randomeffect,limit=6,sort=random]
+randomeffect	12	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=1] at @s run effect give @p[tag=randomeffect,distance=..1] minecraft:slowness 5 1
+randomeffect	13	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=1] at @s at @p[tag=randomeffect,distance=..1] run particle minecraft:snowflake ^ ^1.3 ^1 0 0 0 0.25 30
+randomeffect	14	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=1] at @s run playsound minecraft:entity.player.hurt_freeze master @a ~ ~ ~ 1 0.5
+randomeffect	16	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=2] at @s run effect give @p[tag=randomeffect,distance=..1] minecraft:glowing 5 0
+randomeffect	17	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=2] at @s at @p[tag=randomeffect,distance=..1] run particle minecraft:end_rod ^ ^1.3 ^1 0 0 0 0.08 30
+randomeffect	18	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=2] at @s run playsound minecraft:entity.enderman.teleport master @a ~ ~ ~ 1 1.1
+randomeffect	20	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=3] at @s run tp @p[tag=randomeffect,distance=..1] ^ ^ ^ facing ^ ^1 ^1
+randomeffect	21	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=3] at @s run effect give @p[tag=randomeffect,distance=..1] minecraft:slowness 2 99
+randomeffect	22	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=3] at @s run effect give @p[tag=randomeffect,distance=..1] minecraft:blindness 1 0
+randomeffect	23	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=3] at @s run particle minecraft:electric_spark ~ ~ ~ 0 0 0 1 30
+randomeffect	24	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=3] at @s run particle minecraft:flash ~ ~ ~ 0 0 0 0 1
+randomeffect	25	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=3] at @s run playsound minecraft:launch record @a ~ ~ ~ 1 2
+randomeffect	27	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=4] at @s run effect give @p[tag=randomeffect,distance=..1] minecraft:instant_damage 20 0
+randomeffect	28	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=4] at @s run particle minecraft:damage_indicator ~ ~ ~ 0 0 0 0.5 20
+randomeffect	29	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=4] at @s run playsound minecraft:block.glass.break master @a ~ ~ ~ 1 1
+randomeffect	31	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=5] at @s run effect give @p[tag=randomeffect,distance=..1] minecraft:instant_health 1 3
+randomeffect	32	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=5] at @s run particle minecraft:happy_villager ~ ~1 ~ 0.5 0.5 0.5 1 25
+randomeffect	33	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=5] at @s run playsound minecraft:item.totem.use master @a ~ ~ ~ 1 1.5
+randomeffect	35	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=6] at @s run effect give @p[tag=randomeffect,distance=..1] minecraft:hero_of_the_village 10 0
+randomeffect	36	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=6] at @s run particle minecraft:heart ~ ~1 ~ 0.5 0.5 0.5 1 25
+randomeffect	37	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=6] at @s run playsound minecraft:entity.cat.ambient master @a ~ ~ ~ 1 1.5
+randomeffect	39	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=7] at @s run particle minecraft:crit ~ ~1 ~ 0.3 0.3 0.3 1 20
+randomeffect	40	execute as @e[type=minecraft:area_effect_cloud,tag=randomeffect,tag=7] at @s run particle minecraft:angry_villager ~ ~ ~ 0.5 0.5 0.5 1 10
+randomeffect	43	tag @a remove randomeffect
+randomeffect	46	execute as @a at @s if predicate gunz:herovillage run particle minecraft:heart ~ ~ ~ 0 0 0 1 1
+ready_boss	2	fill -7 20 -7 -3 20 7 minecraft:magenta_stained_glass
+ready_boss	3	fill 7 20 -7 3 20 7 minecraft:yellow_stained_glass
+ready_tdm	2	fill -7 20 -7 -3 20 7 minecraft:red_stained_glass
+ready_tdm	3	fill 7 20 -7 3 20 7 minecraft:blue_stained_glass
+resetjob	2	tag @a remove 1
+resetjob	3	tag @a remove 2
+resetjob	4	tag @a remove 3
+resetjob	5	tag @a remove 4
+resetjob	6	tag @a remove 5
+resetjob	7	tag @a remove 6
+resetjob	8	tag @a remove 7
+resetjob	9	tag @a remove 8
+resetjob	10	tag @a remove Boss
+resetjob	13	attribute @s minecraft:generic.movement_speed base set 0.15
+resetjob	14	attribute @s minecraft:generic.max_health base set 100
+resetjob	15	scoreboard players set @s Rgn 20
+tdmstart	1	function gunz:game_reset
+tdmstart	4	spawnpoint @a[team=Red] -8 2 50
+tdmstart	5	tp @a[team=Red] -9 2 34 facing -9 2 33
+tdmstart	6	spawnpoint @a[team=Blue] 8 2 50
+tdmstart	7	tp @a[team=Blue] 9 2 34 facing 9 2 33

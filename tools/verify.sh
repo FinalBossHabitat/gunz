@@ -14,7 +14,7 @@ check_step() {
 }
 check_step python3 tools/pack.py
 check_step bash tools/compile.sh
-for test in check tdm_fixtures worlds world_settings installer; do
+for test in check tdm_fixtures tdm_parity worlds world_settings installer; do
     check_step python3 "tests/$test.py"
 done
 check_step bash tools/client.sh

@@ -28,6 +28,15 @@ public class RulesTest {
         check(route.getLast().equals(goal) && route.contains(new BotRoute.Cell(3,1,2)));
         check(BotRoute.find(new BotRoute.Cell(0,1,0),goal,(x,y,z)->false).isEmpty());
         System.out.println("TDM protected rooms, timed gates, bot route around cover OK");
+        var none=TeamLobby.Side.NONE;
+        var redSide=TeamLobby.select(none,new org.bukkit.util.BoundingBox(-4,21,0,-3,23,1));
+        check(redSide==TeamLobby.Side.RED);
+        check(TeamLobby.select(redSide,new org.bukkit.util.BoundingBox(-1.9,21,0,-1.3,23,1))==redSide);
+        check(TeamLobby.select(redSide,new org.bukkit.util.BoundingBox(0,21,0,.6,23,1))==none);
+        check(TeamLobby.select(none,new org.bukkit.util.BoundingBox(7,21,0,7.6,23,1))==TeamLobby.Side.BLUE);
+        check(!TeamLobby.ready(Rules.Mode.BOSS,0,2) && TeamLobby.ready(Rules.Mode.BOSS,2,0));
+        check(!TeamLobby.ready(Rules.Mode.TIMED,2,0) && TeamLobby.ready(Rules.Mode.LIVES,1,1));
+        check(!TeamLobby.enabled(Rules.Mode.BR) && !TeamLobby.enabled(Rules.Mode.TDM));
         var defaults=Rules.Settings.DEFAULT;
         var custom=defaults.adjust(Rules.Settings.LIVES,true).adjust(Rules.Settings.TIME,false)
             .adjust(Rules.Settings.BOSS,false).adjust(Rules.Settings.HUNTERS,true);
@@ -56,7 +65,10 @@ public class RulesTest {
         overtime.seconds=300;
         check(overtime.finalSeconds()==10 && overtime.end(1,1)==null);
         overtime.seconds=310;
-        check(overtime.finalSeconds()==0 && "무승부".equals(overtime.end(1,1)));
+        check(overtime.finalSeconds()==0 && overtime.end(1,1)==null);
+        overtime.seconds++;
+        check("무승부".equals(overtime.end(1,1)));
+        check(overtime.resultFunction(overtime.end(1,1)).equals("draw {red:0,blue:0}"));
         var mixed=new Rules(Rules.Mode.TDM,low);
         mixed.seconds=10;
         check(mixed.remainingSeconds()==290 && mixed.end(1,1)==null);
@@ -75,7 +87,14 @@ public class RulesTest {
         timed.seconds=289;check(timed.finalSeconds()==0);
         timed.seconds++;check(timed.finalSeconds()==10);
         timed.seconds=299;check(timed.finalSeconds()==1 && timed.end(1,1)==null);
-        timed.seconds=300;check(timed.finalSeconds()==0);check("RED".equals(timed.end(1,1)));
+        timed.seconds=300;check(timed.finalSeconds()==0 && timed.end(1,1)==null);
+        check(timed.timedHud().contains("§c§l0:00"));
+        timed.seconds=236;check(timed.timedHud().contains("§f§l1:04"));
+        timed.seconds=290;check(timed.timedHud().contains("§e§l0:10"));
+        timed.seconds=300;
+        timed.recordDeath(false);
+        timed.seconds++;check("RED".equals(timed.end(1,1)));
+        check(timed.resultFunction("RED").equals("red {red:25,blue:0}"));
         var b = new Rules(Rules.Mode.BR);
         check(b.radius()==800 && b.end(2,1)==null);
         b.seconds=555; check(b.radius()==2 && b.end(1,0).equals("생존"));

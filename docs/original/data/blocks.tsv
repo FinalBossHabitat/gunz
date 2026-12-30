@@ -1,0 +1,568 @@
+X	Y	Z	블록 및 방향	자동	저장 전원	원본 명령
+-1107	12	406	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..30] minecraft:glowing 1 0
+-929	12	406	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..30] minecraft:glowing 1 0
+-832	89	1137	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..25] minecraft:glowing 1 0 true
+-776	73	2	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..20] minecraft:glowing 1 0
+-753	71	-11	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[distance=..2.4] minecraft:levitation 1 5
+-753	71	-10	repeating_command_block[conditional=false,facing=north]	1	0	effect give @a[distance=..2.4] minecraft:levitation 1 7 true
+-697	73	-29	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..20] minecraft:glowing 1 0
+-676	88	1130	repeating_command_block[conditional=false,facing=up]	1	0	scoreboard players add @a[team=Boss,distance=..25] boss_taken 30
+-676	89	1130	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..25] minecraft:glowing 1 0 false
+-668	19	-2	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..25] minecraft:glowing 1 0 true
+-663	66	-88	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..30] minecraft:glowing 1 0
+-662	74	-7	command_block[conditional=false,facing=north]	0	1	fill 81 63 -232 70 63 -222 minecraft:redstone_lamp replace minecraft:shroomlight
+-661	74	-8	command_block[conditional=false,facing=up]	0	0	fill 81 63 -232 70 63 -222 minecraft:shroomlight replace minecraft:redstone_lamp
+-646	22	421	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..20] minecraft:glowing 1 0
+-637	11	319	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..30] minecraft:glowing 1 0
+-615	72	-45	repeating_command_block[conditional=false,facing=up]	1	0	execute as @e[type=minecraft:armor_stand,limit=1,sort=nearest,tag=g_head] at @s run tp @s ~ ~ ~ facing entity @p[distance=..8]
+-612	11	-6	repeating_command_block[conditional=false,facing=up]	1	0	particle minecraft:ash ~2 ~12 ~ 8 0.5 10 0 50 force @a
+-594	15	-6	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..20] minecraft:glowing 1 0 true
+-576	72	8	repeating_command_block[conditional=false,facing=up]	1	0	scoreboard players add @a[team=Boss,distance=..30] boss_taken 30
+-576	73	8	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..30] minecraft:glowing 1 0
+-515	62	186	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..10] minecraft:glowing 1 0 true
+-486	33	-8	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..30] minecraft:glowing 1 0
+-455	24	508	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..20] minecraft:glowing 1 0 true
+-455	27	645	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..20] minecraft:glowing 1 0 true
+-454	62	216	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..10] minecraft:glowing 1 0 true
+-389	196	10	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned -387 194.5 13 if entity @a[distance=..1.5]
+-387	187	13	repeating_command_block[conditional=false,facing=north]	1	0	effect give @a[distance=..2.4] minecraft:levitation 1 12
+-387	196	8	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned ~ ~ ~4 if entity @a[tag=sneak,distance=..2,gamemode=!spectator,nbt={OnGround:1b}]
+-381	194	25	repeating_command_block[conditional=false,facing=up]	1	0	scoreboard players add @a[team=Boss,distance=..25] boss_taken 30
+-381	195	25	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..25] minecraft:glowing 1 0
+-379	187	31	repeating_command_block[conditional=false,facing=north]	1	0	effect give @a[distance=..2.4] minecraft:levitation 1 12
+-378	196	35	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned ~-1 ~ ~-3 if entity @a[tag=sneak,distance=..2,gamemode=!spectator,nbt={OnGround:1b}]
+-377	136	-301	chain_command_block[conditional=false,facing=west]	1	0	execute as @a[x=-374,y=135,z=-300,dx=1,dy=3,dz=-2] at @s run tp @s ~ ~-2 ~
+-377	136	-216	chain_command_block[conditional=false,facing=west]	1	0	execute as @a[x=-374,y=135,z=-215,dx=1,dy=3,dz=-2] at @s run tp @s ~ ~-2 ~
+-377	166	-301	chain_command_block[conditional=false,facing=west]	1	0	execute as @a[x=-372,y=165,z=-300,dx=-2,dy=3,dz=-2] at @s run tp @s ~ ~-2 ~
+-377	166	-216	chain_command_block[conditional=false,facing=west]	1	0	execute as @a[x=-372,y=165,z=-215,dx=-2,dy=3,dz=-2] at @s run tp @s ~ ~-2 ~
+-376	106	-301	command_block[conditional=false,facing=east]	0	0	execute as @a[x=-374,y=105,z=-300,dx=1,dy=3,dz=-2] at @s run effect give @s minecraft:levitation 3 11 true
+-376	106	-216	command_block[conditional=false,facing=east]	0	0	execute as @a[x=-374,y=105,z=-215,dx=1,dy=3,dz=-2] at @s run effect give @s minecraft:levitation 3 11 true
+-376	136	-301	command_block[conditional=false,facing=west]	0	0	execute as @a[x=-374,y=135,z=-300,dx=1,dy=3,dz=-2] at @s run effect give @s minecraft:levitation 3 244 true
+-376	136	-216	command_block[conditional=false,facing=west]	0	0	execute as @a[x=-374,y=135,z=-215,dx=1,dy=3,dz=-2] at @s run effect give @s minecraft:levitation 3 244 true
+-376	137	-301	command_block[conditional=false,facing=east]	0	0	execute as @a[x=-374,y=135,z=-300,dx=1,dy=3,dz=-2] at @s run effect give @s minecraft:levitation 3 11 true
+-376	137	-216	command_block[conditional=false,facing=east]	0	0	execute as @a[x=-374,y=135,z=-215,dx=1,dy=3,dz=-2] at @s run effect give @s minecraft:levitation 3 11 true
+-376	166	-301	command_block[conditional=false,facing=west]	0	0	execute as @a[x=-374,y=165,z=-300,dx=1,dy=3,dz=-2] at @s run effect give @s minecraft:levitation 3 244 true
+-376	166	-216	command_block[conditional=false,facing=west]	0	0	execute as @a[x=-374,y=165,z=-215,dx=1,dy=3,dz=-2] at @s run effect give @s minecraft:levitation 3 244 true
+-376	196	33	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned -379 194.5 31 if entity @a[distance=..1.5]
+-374	206	1	repeating_command_block[conditional=false,facing=east]	1	0	scoreboard players add tdmskeld timer 1
+-374	206	3	command_block[conditional=false,facing=east]	0	0	kill @e[type=minecraft:block_display,tag=skeld_door]
+-374	206	6	command_block[conditional=false,facing=east]	0	0	execute as @e[type=minecraft:block_display,tag=skeld_door,tag=left] at @s run data merge entity @s {transformation:{translation:[-2.5f,0f,-0.25f],scale:[2.5f,4f,0.5f]}}
+-373	206	1	chain_command_block[conditional=false,facing=east]	1	0	execute if score tdmskeld timer matches 0 run setblock -370 206 9 minecraft:redstone_block
+-373	206	3	chain_command_block[conditional=false,facing=east]	1	0	"summon minecraft:block_display -329.5 197.0 5.5 {block_state:{Name:""minecraft:prismarine""},Rotation:[270f,0f],Tags:[""skeld_door"",""group_1"",""left""]}"
+-373	206	6	chain_command_block[conditional=false,facing=east]	1	0	execute as @e[type=minecraft:block_display,tag=skeld_door,tag=right] at @s run data merge entity @s {transformation:{translation:[0f,0f,-0.25f],scale:[2.5f,4f,0.5f]}}
+-372	206	1	chain_command_block[conditional=false,facing=east]	1	0	execute if score tdmskeld timer matches 1200 run setblock -368 206 9 minecraft:redstone_block
+-372	206	3	chain_command_block[conditional=false,facing=east]	1	0	"summon minecraft:block_display -329.5 197.0 5.5 {block_state:{Name:""minecraft:prismarine""},Rotation:[270f,0f],Tags:[""skeld_door"",""group_1"",""right""]}"
+-371	206	1	chain_command_block[conditional=false,facing=east]	1	0	execute if score tdmskeld timer matches 2400 run setblock -366 206 9 minecraft:redstone_block
+-371	206	3	chain_command_block[conditional=false,facing=east]	1	0	"summon minecraft:block_display -293.5 197.0 4.5 {block_state:{Name:""minecraft:prismarine""},Rotation:[90f,0f],Tags:[""skeld_door"",""group_2"",""left""]}"
+-370	134	-355	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..40] minecraft:glowing 1 0 true
+-370	134	-162	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..40] minecraft:glowing 1 0 true
+-370	206	1	chain_command_block[conditional=false,facing=east]	1	0	execute if score tdmskeld timer matches 3600.. run scoreboard players set tdmskeld timer 0
+-370	206	3	chain_command_block[conditional=false,facing=east]	1	0	"summon minecraft:block_display -293.5 197.0 4.5 {block_state:{Name:""minecraft:prismarine""},Rotation:[90f,0f],Tags:[""skeld_door"",""group_2"",""right""]}"
+-370	206	10	command_block[conditional=false,facing=south]	0	0	execute as @e[tag=group_1,type=minecraft:block_display,tag=skeld_door,tag=left] at @s run data merge entity @s {transformation:{translation:[-5f,0f,-0.25f],scale:[2.5f,4f,0.5f]},interpolation_duration:20,start_interpolation:-1L}
+-370	206	11	chain_command_block[conditional=false,facing=south]	1	0	execute as @e[tag=group_1,type=minecraft:block_display,tag=skeld_door,tag=right] at @s run data merge entity @s {transformation:{translation:[2.5f,0f,-0.25f],scale:[2.5f,4f,0.5f]},interpolation_duration:20,start_interpolation:-1L}
+-370	206	12	chain_command_block[conditional=false,facing=south]	1	0	execute as @e[tag=!group_1,type=minecraft:block_display,tag=skeld_door,tag=left] at @s run data merge entity @s {transformation:{translation:[-2.5f,0f,-0.25f],scale:[2.5f,4f,0.5f]},interpolation_duration:20,start_interpolation:-1L}
+-370	206	13	chain_command_block[conditional=false,facing=south]	1	0	execute as @e[tag=!group_1,type=minecraft:block_display,tag=skeld_door,tag=right] at @s run data merge entity @s {transformation:{translation:[0f,0f,-0.25f],scale:[2.5f,4f,0.5f]},interpolation_duration:20,start_interpolation:-1L}
+-370	207	9	command_block[conditional=false,facing=up]	0	0	setblock ~ ~-1 ~ minecraft:air
+-369	206	3	chain_command_block[conditional=false,facing=east]	1	0	"summon minecraft:block_display -310.5 197.0 22.5 {block_state:{Name:""minecraft:prismarine""},Rotation:[180f,0f],Tags:[""skeld_door"",""group_3"",""left""]}"
+-368	206	3	chain_command_block[conditional=false,facing=east]	1	0	"summon minecraft:block_display -310.5 197.0 22.5 {block_state:{Name:""minecraft:prismarine""},Rotation:[180f,0f],Tags:[""skeld_door"",""group_3"",""right""]}"
+-368	206	10	command_block[conditional=false,facing=south]	0	0	execute as @e[tag=group_2,type=minecraft:block_display,tag=skeld_door,tag=left] at @s run data merge entity @s {transformation:{translation:[-5f,0f,-0.25f],scale:[2.5f,4f,0.5f]},interpolation_duration:20,start_interpolation:-1L}
+-368	206	11	chain_command_block[conditional=false,facing=south]	1	0	execute as @e[tag=group_2,type=minecraft:block_display,tag=skeld_door,tag=right] at @s run data merge entity @s {transformation:{translation:[2.5f,0f,-0.25f],scale:[2.5f,4f,0.5f]},interpolation_duration:20,start_interpolation:-1L}
+-368	206	12	chain_command_block[conditional=false,facing=south]	1	0	execute as @e[tag=!group_2,type=minecraft:block_display,tag=skeld_door,tag=left] at @s run data merge entity @s {transformation:{translation:[-2.5f,0f,-0.25f],scale:[2.5f,4f,0.5f]},interpolation_duration:20,start_interpolation:-1L}
+-368	206	13	chain_command_block[conditional=false,facing=south]	1	0	execute as @e[tag=!group_2,type=minecraft:block_display,tag=skeld_door,tag=right] at @s run data merge entity @s {transformation:{translation:[0f,0f,-0.25f],scale:[2.5f,4f,0.5f]},interpolation_duration:20,start_interpolation:-1L}
+-368	207	9	command_block[conditional=false,facing=up]	0	0	setblock ~ ~-1 ~ minecraft:air
+-366	206	10	command_block[conditional=false,facing=south]	0	0	execute as @e[tag=group_3,type=minecraft:block_display,tag=skeld_door,tag=left] at @s run data merge entity @s {transformation:{translation:[-5f,0f,-0.25f],scale:[2.5f,4f,0.5f]},interpolation_duration:20,start_interpolation:-1L}
+-366	206	11	chain_command_block[conditional=false,facing=south]	1	0	execute as @e[tag=group_3,type=minecraft:block_display,tag=skeld_door,tag=right] at @s run data merge entity @s {transformation:{translation:[2.5f,0f,-0.25f],scale:[2.5f,4f,0.5f]},interpolation_duration:20,start_interpolation:-1L}
+-366	206	12	chain_command_block[conditional=false,facing=south]	1	0	execute as @e[tag=!group_3,type=minecraft:block_display,tag=skeld_door,tag=left] at @s run data merge entity @s {transformation:{translation:[-2.5f,0f,-0.25f],scale:[2.5f,4f,0.5f]},interpolation_duration:20,start_interpolation:-1L}
+-366	206	13	chain_command_block[conditional=false,facing=south]	1	0	execute as @e[tag=!group_3,type=minecraft:block_display,tag=skeld_door,tag=right] at @s run data merge entity @s {transformation:{translation:[0f,0f,-0.25f],scale:[2.5f,4f,0.5f]},interpolation_duration:20,start_interpolation:-1L}
+-366	207	9	command_block[conditional=false,facing=up]	0	0	setblock ~ ~-1 ~ minecraft:air
+-361	187	-2	repeating_command_block[conditional=false,facing=west]	1	0	effect give @a[distance=..2.4] minecraft:levitation 1 12
+-361	187	52	repeating_command_block[conditional=false,facing=east]	1	0	effect give @a[distance=..2.4] minecraft:levitation 1 12
+-361	196	-7	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned ~ ~ ~4 if entity @a[tag=sneak,distance=..2,gamemode=!spectator,nbt={OnGround:1b}]
+-361	196	57	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned ~ ~ ~-4 if entity @a[tag=sneak,distance=..2,gamemode=!spectator,nbt={OnGround:1b}]
+-359	196	-5	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned -361 194.5 -2 if entity @a[distance=..1.5]
+-359	196	55	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned -361 194.5 52 if entity @a[distance=..1.5]
+-352	196	33	repeating_command_block[conditional=false,facing=east]	1	0	execute positioned ~2 ~-3 ~-2 if entity @a[distance=..1.5]
+-350	187	30	repeating_command_block[conditional=false,facing=south]	1	0	effect give @a[distance=..2.4] minecraft:levitation 1 12
+-350	196	35	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned ~ ~ ~-4 if entity @a[tag=sneak,distance=..2,gamemode=!spectator,nbt={OnGround:1b}]
+-347	196	20	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned -344 194.5 22 if entity @a[distance=..1.5]
+-347	196	24	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned ~2 ~ ~-2 if entity @a[tag=sneak,distance=..2,gamemode=!spectator]
+-345	196	34	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned ~4 ~ ~ if entity @a[tag=sneak,distance=..2,gamemode=!spectator,nbt={OnGround:1b}]
+-344	187	22	repeating_command_block[conditional=false,facing=down]	1	0	effect give @a[distance=..2.4] minecraft:levitation 1 12
+-343	196	36	repeating_command_block[conditional=false,facing=west]	1	0	execute positioned -340 194.5 34 if entity @a[distance=..1.5]
+-340	187	34	repeating_command_block[conditional=false,facing=south]	1	0	effect give @a[distance=..2.4] minecraft:levitation 1 12
+-339	178	25	repeating_command_block[conditional=false,facing=up]	1	0	execute as @a[x=-388,y=189,z=-6,dx=200,dy=2,dz=80,gamemode=!spectator] at @s run effect give @s minecraft:speed 1 4
+-339	179	25	chain_command_block[conditional=false,facing=north]	1	0	execute if entity @a[x=-388,y=189,z=-6,dx=200,dy=2,dz=80,gamemode=!spectator,team=Boss] run scoreboard players remove boss bosshp 1
+-318	128	-296	repeating_command_block[conditional=false,facing=up]	1	0	scoreboard players add @a[team=Boss,distance=..35] boss_taken 30
+-318	129	-296	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..35] minecraft:glowing 1 0
+-317	187	20	repeating_command_block[conditional=false,facing=west]	1	0	effect give @a[distance=..2.4] minecraft:levitation 1 12
+-317	196	25	repeating_command_block[conditional=false,facing=east]	1	0	execute positioned ~ ~ ~-4 if entity @a[tag=sneak,distance=..2,gamemode=!spectator,nbt={OnGround:1b}]
+-315	196	23	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned -317 194.5 20 if entity @a[distance=..1.5]
+-312	32	16	repeating_command_block[conditional=false,facing=up]	1	0	scoreboard players add @a[team=Boss,distance=..30] boss_taken 30
+-312	33	16	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..30] minecraft:glowing 1 0
+-304	196	40	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned ~4 ~ ~ if entity @a[tag=sneak,distance=..2,gamemode=!spectator,nbt={OnGround:1b}]
+-302	196	38	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned -299 194.5 40 if entity @a[distance=..1.5]
+-299	187	40	repeating_command_block[conditional=false,facing=south]	1	0	effect give @a[distance=..2.4] minecraft:levitation 1 12
+-289	34	337	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..25] minecraft:glowing 1 0
+-280	26	34	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..25] minecraft:glowing 1 0
+-277	196	28	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned ~4 ~ ~ if entity @a[tag=sneak,distance=..2,gamemode=!spectator,nbt={OnGround:1b}]
+-275	196	30	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned -272 194.5 28 if entity @a[distance=..1.5]
+-274	196	-8	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned -272 194.5 -5 if entity @a[distance=..1.5]
+-272	187	-5	repeating_command_block[conditional=false,facing=north]	1	0	effect give @a[distance=..2.4] minecraft:levitation 1 12
+-272	187	28	repeating_command_block[conditional=false,facing=south]	1	0	effect give @a[distance=..2.4] minecraft:levitation 1 12
+-272	196	-10	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned ~ ~ ~4 if entity @a[tag=sneak,distance=..2,gamemode=!spectator,nbt={OnGround:1b}]
+-271	38	424	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..25] minecraft:glowing 1 0 false
+-271	187	56	repeating_command_block[conditional=false,facing=south]	1	0	effect give @a[distance=..2.4] minecraft:levitation 1 12
+-271	196	61	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned ~ ~ ~-4 if entity @a[tag=sneak,distance=..2,gamemode=!spectator,nbt={OnGround:1b}]
+-269	196	59	repeating_command_block[conditional=false,facing=east]	1	0	execute positioned -271 194.5 56 if entity @a[distance=..1.5]
+-252	196	18	repeating_command_block[conditional=false,facing=west]	1	0	execute positioned ~4 ~ ~ if entity @a[tag=sneak,distance=..2,gamemode=!spectator,nbt={OnGround:1b}]
+-252	196	30	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned ~4 ~ ~ if entity @a[tag=sneak,distance=..2,gamemode=!spectator,nbt={OnGround:1b}]
+-250	196	20	repeating_command_block[conditional=false,facing=west]	1	0	execute positioned -247 194.5 18 if entity @a[distance=..1.5]
+-250	196	28	repeating_command_block[conditional=false,facing=up]	1	0	execute positioned -247 194.5 30 if entity @a[distance=..1.5]
+-247	187	18	repeating_command_block[conditional=false,facing=east]	1	0	effect give @a[distance=..2.4] minecraft:levitation 1 12
+-247	187	30	repeating_command_block[conditional=false,facing=north]	1	0	effect give @a[distance=..2.4] minecraft:levitation 1 12
+-244	196	24	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..25] minecraft:glowing 1 0
+-237	2	-218	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[distance=..10] minecraft:levitation 7 75
+-237	148	-218	repeating_command_block[conditional=false,facing=up]	1	0	effect give @p[distance=..4,team=Boss] minecraft:levitation 7 128
+-236	129	-115	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..35] minecraft:glowing 1 0
+-209	26	63	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..25] minecraft:glowing 1 0
+-97	42	181	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..25] minecraft:glowing 1 0 true
+-92	25	-188	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..25] minecraft:glowing 1 0
+-71	25	182	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[distance=..2.4] minecraft:levitation 1 27
+-61	25	232	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[distance=..2.4] minecraft:levitation 1 22
+-40	27	-470	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..20] minecraft:glowing 1 0
+-36	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_red
+-36	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 1
+-34	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_red
+-34	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 2
+-32	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_red
+-32	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 3
+-30	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_red
+-30	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 4
+-29	-1	34	repeating_command_block[conditional=false,facing=up]	0	0	execute as @a[x=-29,y=1,z=34,dy=1,gamemode=!spectator] at @s run function gunz:changejob
+-29	-1	39	repeating_command_block[conditional=false,facing=up]	0	0	execute as @a[x=-29,y=1,z=39,dx=0,dy=0,dz=0,scores={Respawn_s=0},gamemode=!spectator] at @s run tp @s -29 1 34 facing -29 1 33
+-28	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_red
+-28	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 5
+-26	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_red
+-26	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 6
+-25	-1	397	repeating_command_block[conditional=false,facing=down]	1	0	effect give @a[dx=2,dy=1,dz=2] minecraft:levitation 1 8
+-25	36	224	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..25] minecraft:glowing 1 0 true
+-24	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_red
+-24	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 7
+-22	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_red
+-22	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 8
+-18	4	15	chain_command_block[conditional=false,facing=up]	1	0	"data modify block 0 24 -7 front_text.messages[3] set value '{""clickEvent"":{""action"":""run_command"",""value"":""setblock -13 1 16 minecraft:redstone_block""},""text"":"""",""color"":""white"",""bold"":true}'"
+-16	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_red
+-16	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 1
+-16	1	-32	repeating_command_block[conditional=false,facing=up]	1	0	advancement grant @a only minecraft:bwe/root
+-16	1	-27	command_block[conditional=false,facing=up]	0	0	function gunz:ready_boss
+-16	1	-24	command_block[conditional=false,facing=up]	0	0	function gunz:ready_tdm
+-16	1	-21	repeating_command_block[conditional=false,facing=up]	0	0	scoreboard players set Red Teamlife 15
+-16	1	-19	repeating_command_block[conditional=false,facing=up]	0	0	execute as @a run attribute @s minecraft:generic.attack_damage base set -50
+-16	1	-7	command_block[conditional=false,facing=south]	0	1	fill -1 21 -7 1 23 -7 minecraft:cherry_wall_sign[facing=south]{is_waxed:1b}
+-16	1	-6	chain_command_block[conditional=false,facing=south]	1	0	"data modify block -1 21 -7 front_text.messages[1] set value '{""clickEvent"":{""action"":""run_command"",""value"":""setblock 8 1 -20 redstone_block""},""text"":""Ticket TDM 플레이"",""color"":""red"",""bold"":true}'"
+-16	1	-5	chain_command_block[conditional=false,facing=south]	1	0	"data modify block -1 21 -7 front_text.messages[3] set value '{""clickEvent"":{""action"":""run_command"",""value"":""tellraw @a [{\\""selector\\"":\\""@s\\"",\\""color\\"":\\""gray\\""},{\\""text\\"":\\""이(가) Ticket TDM을 시작했습니다!\\""}]""},""text"":"""",""color"":""red"",""bold"":true}'"
+-16	1	-4	chain_command_block[conditional=false,facing=south]	1	0	"data modify block 0 21 -7 front_text.messages[1] set value '{""clickEvent"":{""action"":""run_command"",""value"":""setblock 6 1 -18 minecraft:redstone_block""},""text"":""Time TDM 플레이"",""color"":""blue"",""bold"":true}'"
+-16	1	-3	chain_command_block[conditional=false,facing=south]	1	0	"data modify block 0 21 -7 front_text.messages[3] set value '{""clickEvent"":{""action"":""run_command"",""value"":""tellraw @a [{\\""selector\\"":\\""@s\\"",\\""color\\"":\\""blue\\""},{\\""text\\"":\\""이(가) Time TDM을 시작했습니다!\\""}]""},""text"":"""",""color"":""red"",""bold"":true}'"
+-16	1	-2	chain_command_block[conditional=false,facing=south]	1	0	"data modify block 1 21 -7 front_text.messages[1] set value '{""clickEvent"":{""action"":""run_command"",""value"":""setblock 10 1 -20 redstone_block""},""text"":""Boss 플레이"",""color"":""light_purple"",""bold"":true}'"
+-16	1	-1	chain_command_block[conditional=false,facing=south]	1	0	"data modify block 1 21 -7 front_text.messages[3] set value '{""clickEvent"":{""action"":""run_command"",""value"":""tellraw @a [{\\""selector\\"":\\""@s\\"",\\""color\\"":\\""light_purple\\""},{\\""text\\"":\\""이(가) Boss Hunt를 시작했습니다!\\""}]""},""text"":"""",""color"":""red"",""bold"":true}'"
+-16	1	0	chain_command_block[conditional=false,facing=south]	1	0	"data modify block 0 22 -7 front_text.messages[1] set value '{""clickEvent"":{""action"":""run_command"",""value"":""setblock 1 1 -23 minecraft:redstone_block""},""text"":""맵 랜덤 리롤"",""bold"":true,""color"":""white""}'"
+-16	1	1	chain_command_block[conditional=false,facing=south]	1	0	"data modify block -1 22 -7 front_text.messages[1] set value '{""clickEvent"":{""action"":""run_command"",""value"":""setblock -16 1 -20 minecraft:redstone_block""},""text"":""자동 리셋"",""bold"":true,""color"":""white""}'"
+-16	1	2	chain_command_block[conditional=false,facing=south]	1	0	"data modify block 1 22 -7 front_text.messages[3] set value '{""clickEvent"":{""action"":""run_command"",""value"":""tellraw @a [{\\""selector\\"":\\""@s\\"",\\""color\\"":\\""gray\\""},{\\""text\\"":\\""이(가) 게임을 강제 종료했습니다!\\""}]""},""text"":"""",""color"":""red"",""bold"":true}'"
+-16	1	3	chain_command_block[conditional=false,facing=south]	1	0	"data modify block 1 22 -7 front_text.messages[1] set value '{""clickEvent"":{""action"":""run_command"",""value"":""setblock -8 1 -20 redstone_block""},""text"":""강제 종료"",""bold"":true,""color"":""white""}'"
+-16	1	4	chain_command_block[conditional=false,facing=south]	1	0	"data modify block -1 22 -7 front_text.messages[2] set value '{""text"":""게임을 안 하는 중"",""bold"":true,""color"":""white""}'"
+-16	1	5	chain_command_block[conditional=false,facing=south]	1	0	"data modify block -1 23 -7 front_text.messages[0] set value '{""clickEvent"":{""action"":""run_command"",""value"":""execute if score @s[team=Red] amogus_sneak matches 0 run scoreboard players add Red Teamlife 1""},""text"":"""",""color"":""white"",""bold"":true}'"
+-16	1	6	chain_command_block[conditional=false,facing=south]	1	0	"data modify block -1 23 -7 front_text.messages[1] set value '{""clickEvent"":{""action"":""run_command"",""value"":""execute if score @s[team=Blue] amogus_sneak matches 0 run scoreboard players add Blue Teamlife 1""},""text"":""TDM Ticket ±"",""color"":""white"",""bold"":true}'"
+-16	1	7	chain_command_block[conditional=false,facing=south]	1	0	"data modify block -1 23 -7 front_text.messages[2] set value '{""clickEvent"":{""action"":""run_command"",""value"":""execute if score @s[team=Red] amogus_sneak matches 1.. run scoreboard players remove Red Teamlife 1""},""text"":"""",""color"":""white"",""bold"":true}'"
+-16	1	8	chain_command_block[conditional=false,facing=south]	1	0	"data modify block 0 23 -7 front_text.messages[0] set value '{""clickEvent"":{""action"":""run_command"",""value"":""execute if score @s[team=Red] amogus_sneak matches 0 run scoreboard players add boss bosshp 1000""},""text"":"""",""color"":""white"",""bold"":true}'"
+-16	1	9	chain_command_block[conditional=false,facing=south]	1	0	"data modify block 0 23 -7 front_text.messages[1] set value '{""clickEvent"":{""action"":""run_command"",""value"":""execute if score @s[team=Red] amogus_sneak matches 1.. run scoreboard players remove boss bosshp 1000""},""text"":""Boss Health ±"",""color"":""white"",""bold"":true}'"
+-16	1	10	chain_command_block[conditional=false,facing=south]	1	0	"data modify block 0 23 -7 front_text.messages[2] set value '{""clickEvent"":{""action"":""run_command"",""value"":""execute if score @s[team=Blue] amogus_sneak matches 0 run scoreboard players add Hunter Teamlife 1""},""text"":""Hunter Ticket ±"",""color"":""white"",""bold"":true}'"
+-16	1	11	chain_command_block[conditional=false,facing=south]	1	0	"data modify block 1 23 -7 front_text.messages[1] set value '{""clickEvent"":{""action"":""run_command"",""value"":""execute if score @s amogus_sneak matches 0 run scoreboard players add Game GameTime_s 10""},""text"":""TDM Time ±"",""color"":""white"",""bold"":true}'"
+-16	1	12	chain_command_block[conditional=false,facing=south]	1	0	"data modify block 1 23 -7 front_text.messages[2] set value '{""clickEvent"":{""action"":""run_command"",""value"":""execute if score @s amogus_sneak matches 1.. run scoreboard players remove Game GameTime_s 10""},""text"":"""",""color"":""white"",""bold"":true}'"
+-16	1	13	chain_command_block[conditional=false,facing=south]	1	0	"data modify block 0 24 -7 front_text.messages[1] set value '{""clickEvent"":{""action"":""run_command"",""value"":""execute if score @s amogus_sneak matches 0 run scoreboard players add Map Map 1""},""text"":""맵 지정"",""color"":""white"",""bold"":true}'"
+-16	1	14	chain_command_block[conditional=false,facing=south]	1	0	"data modify block 0 24 -7 front_text.messages[3] set value '{""clickEvent"":{""action"":""run_command"",""value"":""setblock -13 1 16 minecraft:redstone_block""},""text"":"""",""color"":""white"",""bold"":true}'"
+-16	1	15	chain_command_block[conditional=false,facing=south]	1	0	"data modify block 0 24 -7 front_text.messages[2] set value '{""clickEvent"":{""action"":""run_command"",""value"":""execute if score @s amogus_sneak matches 1.. run scoreboard players remove Map Map 1""},""text"":"""",""color"":""white"",""bold"":true}'"
+-16	2	-32	chain_command_block[conditional=false,facing=up]	1	0	function gunz:potion
+-16	2	-27	chain_command_block[conditional=false,facing=up]	1	0	"data modify block 0 25 -7 front_text.messages[1] set value '{""clickEvent"":{""action"":""run_command"",""value"":""setblock -16 1 -25 redstone_block""},""text"":""대기실 색상 바꾸기"",""color"":""white"",""bold"":true}'"
+-16	2	-24	chain_command_block[conditional=false,facing=up]	1	0	"data modify block 0 25 -7 front_text.messages[1] set value '{""clickEvent"":{""action"":""run_command"",""value"":""setblock -16 1 -26 redstone_block""},""text"":""대기실 색상 바꾸기"",""color"":""white"",""bold"":true}'"
+-16	2	-21	chain_command_block[conditional=false,facing=up]	1	0	scoreboard players set Blue Teamlife 15
+-16	2	-19	chain_command_block[conditional=false,facing=up]	1	0	execute as @a run attribute @s minecraft:generic.attack_speed base set 50
+-16	3	-27	chain_command_block[conditional=false,facing=up]	1	0	setblock -16 1 -26 air
+-16	3	-24	chain_command_block[conditional=false,facing=up]	1	0	setblock -16 1 -25 air
+-16	3	-21	chain_command_block[conditional=false,facing=up]	1	0	scoreboard players set Hunter Teamlife 30
+-16	3	-19	chain_command_block[conditional=false,facing=up]	1	0	attribute @s minecraft:generic.knockback_resistance base set 0.8
+-16	4	-32	repeating_command_block[conditional=false,facing=south]	0	1	execute as @a at @s positioned ~ -190 ~ run damage @s[distance=..64] 999 minecraft:out_of_world
+-16	4	-21	chain_command_block[conditional=false,facing=up]	1	0	scoreboard players set boss bosshp 10000
+-16	4	-19	chain_command_block[conditional=false,facing=up]	1	0	function gunz:resetjob
+-16	5	-21	chain_command_block[conditional=false,facing=up]	1	0	scoreboard players set Game GameTime_m 5
+-16	5	-19	chain_command_block[conditional=false,facing=up]	1	0	team leave @a
+-16	6	-21	chain_command_block[conditional=false,facing=up]	1	0	scoreboard players set Game GameTime_s 0
+-16	6	-19	chain_command_block[conditional=false,facing=east]	1	0	spawnpoint @a 0 21 0 180
+-16	7	-25	chain_command_block[conditional=false,facing=north]	1	0	time set day
+-16	7	-24	chain_command_block[conditional=false,facing=north]	1	0	bossbar set minecraft:boss visible false
+-16	7	-23	chain_command_block[conditional=false,facing=north]	1	0	bossbar set minecraft:map visible false
+-16	7	-22	chain_command_block[conditional=false,facing=north]	1	0	scoreboard players set Blue TotalKill 0
+-16	7	-21	chain_command_block[conditional=false,facing=north]	1	0	scoreboard players set Red TotalKill 0
+-16	7	16	command_block[conditional=false,facing=east]	0	0	"data merge block ~ ~-1 ~ {Text1:'{""clickEvent"":{""action"":""run_command"",""value"":""scoreboard players set @s Map 3""},""text"":""3번의 무언가"",""color"":""white"",""bold"":true}',Text2:'{""clickEvent"":{""action"":""run_command"",""value"":""function gunz:battle_blue""},""text"":""워프하기"",""color"":""white"",""bold"":true}'}"
+-15	1	-19	chain_command_block[conditional=false,facing=down]	1	0	setblock 6 1 -18 minecraft:diamond_block
+-15	2	-19	chain_command_block[conditional=false,facing=down]	1	0	setblock -16 1 -20 minecraft:air
+-15	3	-19	chain_command_block[conditional=false,facing=down]	1	0	tag @a remove spawned
+-15	4	-19	chain_command_block[conditional=false,facing=down]	1	0	tag @a remove start
+-15	5	-19	chain_command_block[conditional=false,facing=down]	1	0	execute as @a run attribute @s minecraft:generic.movement_speed base set 0.15
+-15	6	-19	chain_command_block[conditional=false,facing=down]	1	0	execute as @a run attribute @s minecraft:generic.max_health base set 100
+-14	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_red
+-14	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 2
+-14	1	-32	repeating_command_block[conditional=false,facing=up]	0	0	scoreboard objectives add taken minecraft.custom:minecraft.damage_taken
+-14	1	-19	repeating_command_block[conditional=false,facing=up]	0	0	function gunz:invcon
+-14	1	-13	repeating_command_block[conditional=false,facing=south]	0	0	execute store result score max bosshp run scoreboard players get 1 bosshp
+-14	2	-32	chain_command_block[conditional=false,facing=up]	1	0	scoreboard players set 10 taken 10
+-14	2	-19	chain_command_block[conditional=false,facing=up]	1	0	function gunz:play_boss
+-14	2	-13	chain_command_block[conditional=false,facing=up]	1	0	execute if score Hunter Teamlife matches ..0 run scoreboard players set Hunter Teamlife 1
+-14	3	-32	chain_command_block[conditional=false,facing=up]	1	0	execute as @a[scores={taken=1..}] run scoreboard players operation @s taken /= 10 taken
+-14	3	-13	chain_command_block[conditional=false,facing=up]	1	0	execute if score 1 bosshp matches ..0 run scoreboard players set 1 bosshp 10000
+-14	4	-32	chain_command_block[conditional=false,facing=up]	1	0	"execute as @a[tag=damage,scores={taken=1..}] at @s run tellraw @s [{""score"":{""name"":""@s"",""objective"":""taken""},""color"":""red""},{""text"":"" Damage"",""color"":""red""}]"
+-14	5	-32	chain_command_block[conditional=false,facing=up]	1	0	scoreboard players reset @a taken
+-13	0	16	command_block[conditional=false,facing=up]	0	0	setblock ~ ~1 ~ minecraft:air
+-13	1	8	command_block[conditional=false,facing=north]	0	1	"setblock 0 23 -7 minecraft:cherry_wall_sign[facing=south]{is_waxed:1b,front_text:{color:""black"",messages:['{""clickEvent"":{""action"":""run_command"",""value"":""execute if score @s[team=Red] amogus_sneak matches 0 run scoreboard players add 1 bosshp 10000""},""text"":"""",""color"":""white"",""bold"":true}','{""clickEvent"":{""action"":""run_command"",""value"":""execute if score @s[team=Red] amogus_sneak matches 1.. run scoreboard players remove 1 bosshp 10000""},""text"":""Boss Health ±"",""color"":""white"",""bold"":true}','{""clickEvent"":{""action"":""run_command"",""value"":""execute if score @s[team=Blue] amogus_sneak matches 0 run scoreboard players add Hunter Teamlife 1""},""text"":""Hunter Ticket ±"",""color"":""white"",""bold"":true}','']}}"
+-13	1	10	command_block[conditional=false,facing=up]	0	0	setblock 0 23 -7 air
+-12	-1	39	repeating_command_block[conditional=false,facing=up]	0	0	execute as @e[x=-12,y=1,z=39,dx=0,dy=2,dz=0,scores={Respawn_s=0},gamemode=!spectator] at @s run function gunz:battle_red
+-12	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_red
+-12	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 3
+-12	1	-32	repeating_command_block[conditional=false,facing=up]	1	0	scoreboard objectives add amogus_sneak minecraft.custom:minecraft.sneak_time
+-12	1	-19	repeating_command_block[conditional=false,facing=up]	0	0	function gunz:invcon
+-12	1	-13	repeating_command_block[conditional=false,facing=south]	0	1	execute if score Red Teamlife matches ..0 run scoreboard players set Red Teamlife 1
+-12	1	-7	command_block[conditional=false,facing=south]	0	0	setblock -1 21 -7 minecraft:cherry_wall_sign[facing=south]
+-12	1	16	command_block[conditional=false,facing=up]	0	0	fill 2 4 -31 16 4 -30 air
+-12	2	-32	chain_command_block[conditional=false,facing=up]	1	0	tag @a remove sneak
+-12	2	-19	chain_command_block[conditional=false,facing=up]	1	0	function gunz:play_tdm
+-12	2	-13	chain_command_block[conditional=false,facing=up]	1	1	execute if score Blue Teamlife matches ..0 run scoreboard players set Blue Teamlife 1
+-12	2	16	chain_command_block[conditional=false,facing=up]	1	0	execute as @e[tag=Map] at @s if score @s Map = Map Map run setblock ~ ~2 ~ minecraft:redstone_block replace
+-12	3	-32	chain_command_block[conditional=false,facing=up]	1	0	tag @a[scores={amogus_sneak=1..}] add sneak
+-12	4	-32	chain_command_block[conditional=false,facing=up]	1	0	scoreboard players set @a amogus_sneak 0
+-11	1	5	command_block[conditional=false,facing=up]	0	0	"setblock ~ ~1 ~ minecraft:cherry_wall_sign[facing=south]{is_waxed:1b,front_text:{message:['{""clickEvent"":{""action"":""run_command"",""value"":""execute if score @s[team=Red] amogus_sneak matches 0 run scoreboard players add 1 bosshp 10000""},""text"":"""",""color"":""white"",""bold"":true}','{""clickEvent"":{""action"":""run_command"",""value"":""execute if score @s[team=Red] amogus_sneak matches 1.. run scoreboard players remove 1 bosshp 10000""},""text"":""Boss Health ±"",""color"":""white"",""bold"":true}','{""clickEvent"":{""action"":""run_command"",""value"":""execute if score @s[team=Blue] amogus_sneak matches 0 run scoreboard players add Hunter Teamlife 1""},""text"":""Hunter Ticket ±"",""color"":""white"",""bold"":true}','{""text"":""""}']}}"
+-11	5	-19	chain_command_block[conditional=false,facing=down]	1	0	setblock -6 1 -18 minecraft:white_concrete destroy
+-11	6	-19	chain_command_block[conditional=false,facing=down]	1	0	setblock -9 0 -19 minecraft:redstone_block destroy
+-11	7	-19	chain_command_block[conditional=false,facing=down]	1	0	time set day
+-10	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_red
+-10	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 4
+-10	1	-19	command_block[conditional=false,facing=up]	0	1	fill -12 1 -18 -14 1 -18 minecraft:white_concrete destroy
+-10	1	-3	command_block[conditional=false,facing=up]	0	0	"/setblock -7 1 -2 minecraft:dark_oak_sign[rotation=15,waterlogged=false]{back_text:{color:""black"",has_glowing_text:0b,messages:['{""text"":""""}','{""text"":""""}','{""text"":""""}','{""text"":""""}']},front_text:{color:""black"",has_glowing_text:0b,messages:['{""bold"":true,""color"":""white"",""clickEvent"":{""action"":""run_command"",""value"":""scoreboard players set @s Map 6""},""text"":""6번의 무언가""}','{""bold"":true,""color"":""white"",""clickEvent"":{""action"":""run_command"",""value"":""function gunz:battle_blue""},""text"":""텔포하기""}','{""text"":""""}','{""text"":""""}']},is_waxed:0b}"
+-10	2	-19	chain_command_block[conditional=false,facing=up]	1	0	setblock -6 1 -18 minecraft:white_concrete destroy
+-10	3	-19	chain_command_block[conditional=false,facing=up]	1	0	tag @a remove start
+-10	4	-19	chain_command_block[conditional=false,facing=up]	1	0	tag @a remove spawned
+-10	5	-19	chain_command_block[conditional=false,facing=up]	1	0	bossbar set minecraft:map visible false
+-10	6	-19	chain_command_block[conditional=false,facing=up]	1	0	bossbar set minecraft:boss visible false
+-10	7	-19	chain_command_block[conditional=false,facing=west]	1	0	team leave @a
+-9	-1	34	repeating_command_block[conditional=false,facing=up]	0	0	execute as @a[x=-9,y=1,z=34,dy=1,gamemode=!spectator] at @s run function gunz:changejob
+-9	1	-19	command_block[conditional=false,facing=up]	0	1	tp @a 0 21 0 facing 0 21 -1
+-9	2	-19	chain_command_block[conditional=false,facing=up]	1	0	spawnpoint @a 0 21 0 180
+-9	3	-19	chain_command_block[conditional=false,facing=up]	1	0	gamemode adventure @a
+-9	4	-32	command_block[conditional=false,facing=south]	0	1	gameover blue
+-9	4	-19	chain_command_block[conditional=false,facing=up]	1	0	clear @a
+-9	5	-32	command_block[conditional=false,facing=south]	0	1	gameover red
+-9	5	-19	chain_command_block[conditional=false,facing=up]	1	0	effect clear @a
+-9	6	-32	command_block[conditional=false,facing=south]	0	1	gameover hunter
+-9	6	-19	chain_command_block[conditional=false,facing=up]	1	0	function gunz:game_reset
+-9	7	-32	command_block[conditional=false,facing=south]	0	1	gameover boss
+-9	7	-19	chain_command_block[conditional=false,facing=up]	1	0	function gunz:resetjob
+-9	8	-19	chain_command_block[conditional=false,facing=north]	1	0	gamemode adventure @a
+-8	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_red
+-8	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 5
+-8	1	-19	command_block[conditional=false,facing=up]	0	0	title @a times 5 100 10
+-8	2	-19	chain_command_block[conditional=false,facing=up]	1	0	"title @a subtitle ""경기 무효"""
+-8	3	-19	chain_command_block[conditional=false,facing=up]	1	0	"title @a title [{""text"":""강제종료!"",""color"":""white"",""bold"":true}]"
+-8	4	-19	chain_command_block[conditional=false,facing=up]	1	0	setblock -10 1 -18 minecraft:redstone_block destroy
+-8	5	-19	chain_command_block[conditional=false,facing=up]	1	0	setblock -8 1 -20 air
+-6	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_red
+-6	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 6
+-6	1	-19	repeating_command_block[conditional=false,facing=up]	0	0	function gunz:invcon
+-6	1	-13	repeating_command_block[conditional=false,facing=up]	0	1	execute if score Game GameTime_s matches ..0 run scoreboard players remove Game GameTime_m 1
+-6	2	-19	chain_command_block[conditional=false,facing=up]	1	0	function gunz:play_tdm_time
+-6	2	-13	chain_command_block[conditional=false,facing=up]	1	1	execute if score Game GameTime_s matches ..0 run scoreboard players add Game GameTime_s 60
+-6	3	-13	chain_command_block[conditional=false,facing=up]	1	0	execute if score Game GameTime_s matches 60.. run scoreboard players add Game GameTime_m 1
+-6	4	-13	chain_command_block[conditional=false,facing=up]	1	0	execute if score Game GameTime_s matches 60.. run scoreboard players remove Game GameTime_s 60
+-5	1	-30	repeating_command_block[conditional=false,facing=up]	1	0	execute unless block -14 1 -18 minecraft:redstone_block
+-5	1	-28	repeating_command_block[conditional=false,facing=up]	1	0	execute unless block -6 1 -18 minecraft:redstone_block
+-5	1	-26	repeating_command_block[conditional=false,facing=up]	1	0	execute unless block -12 1 -18 minecraft:redstone_block
+-4	-1	39	repeating_command_block[conditional=false,facing=up]	0	0	execute as @a[x=-4,y=1,z=39,dx=0,dy=0,dz=0,scores={Respawn_s=0},gamemode=!spectator] at @s run tp @s -9 1 34 facing -9 1 33
+-4	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_red
+-4	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 7
+-2	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_red
+-2	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 8
+-1	1	-32	repeating_command_block[conditional=false,facing=up]	0	1	team join Red @a[x=-7,y=20,z=-7,dx=4,dy=20,dz=18,gamemode=!spectator,team=!CCTV]
+-1	2	-32	chain_command_block[conditional=false,facing=up]	1	1	team join Blue @a[x=7,y=20,z=-7,dx=-4,dy=18,dz=16,gamemode=!spectator,team=!CCTV]
+-1	3	-32	chain_command_block[conditional=false,facing=up]	1	0	team leave @a[x=-1,y=20,z=-3,dx=1,dy=18,dz=16,gamemode=!spectator]
+-1	4	-32	chain_command_block[conditional=false,facing=up]	1	0	execute as @e[type=minecraft:marker,tag=Map] store result score @s Map run data get entity @s Tags[0]
+-1	5	-32	chain_command_block[conditional=false,facing=up]	1	0	execute if score Map Map matches ..0 run scoreboard players set Map Map 30
+-1	6	-32	chain_command_block[conditional=false,facing=up]	1	0	execute if score Map Map matches 31.. run scoreboard players set Map Map 1
+-1	7	-32	chain_command_block[conditional=false,facing=south]	1	0	execute store result bossbar minecraft:map value run scoreboard players get Map Map
+-1	7	-31	chain_command_block[conditional=false,facing=south]	1	0	execute as @a store result score @s Map run scoreboard players get Map Map
+0	2	49	repeating_command_block[conditional=false,facing=up]	1	0	execute as @a[x=-41,y=0,z=24,dx=82,dy=10,dz=0.5,gamemode=!spectator] at @s run tp @s ~ ~1.1 ~-2.5
+0	2	51	repeating_command_block[conditional=false,facing=up]	1	0	execute as @a[x=-41,y=0,z=57,dx=82,dy=10,dz=-40] at @s run effect give @s minecraft:resistance 5 5
+0	3	51	chain_command_block[conditional=false,facing=up]	1	0	execute as @a[x=-41,y=0,z=57,dx=82,dy=10,dz=-40] at @s run scoreboard players set @s Rgn 0
+1	1	-31	chain_command_block[conditional=false,facing=east]	1	0	kill @e[type=minecraft:marker,tag=Sky]
+1	1	-30	chain_command_block[conditional=false,facing=north]	1	0	kill @e[type=minecraft:marker,tag=Time]
+1	1	-29	command_block[conditional=false,facing=north]	0	1	kill @e[type=minecraft:marker,tag=Map]
+1	1	-22	command_block[conditional=false,facing=up]	0	0	setblock 1 1 -28 minecraft:redstone_block destroy
+1	2	-22	chain_command_block[conditional=false,facing=up]	1	0	bossbar set minecraft:map visible true
+1	3	-22	chain_command_block[conditional=false,facing=up]	1	0	bossbar set minecraft:map players @a
+1	4	-22	chain_command_block[conditional=false,facing=up]	1	0	setblock 1 1 -23 minecraft:air
+2	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_blue
+2	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 1
+2	1	-31	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""1""]}"
+2	1	-30	chain_command_block[conditional=false,facing=south]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""111111111111111111111111111111""]}"
+2	5	-31	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 1
+2	5	-30	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 30
+2	5	-29	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 31
+2	6	-31	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<1 국경 Border>""}"
+2	6	-30	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<30 카퍼필드 Copper Field>""}"
+3	1	-31	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""11""]}"
+3	1	-30	chain_command_block[conditional=false,facing=west]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""11111111111111111111111111111""]}"
+3	5	-31	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 2
+3	5	-30	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 29
+3	5	-29	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 32
+3	6	-31	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<2 알무즈 Almuj>""}"
+3	6	-30	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<29 Metro>""}"
+4	-1	39	repeating_command_block[conditional=false,facing=up]	0	0	execute as @a[x=4,y=1,z=39,dx=0,dy=0,dz=0,scores={Respawn_s=0},gamemode=!spectator] at @s run tp @s 9 1 34 facing 9 1 33
+4	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_blue
+4	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 2
+4	1	-31	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""111""]}"
+4	1	-30	chain_command_block[conditional=false,facing=west]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""1111111111111111111111111111""]}"
+4	1	-19	command_block[conditional=false,facing=up]	0	0	bossbar set minecraft:map visible false
+4	2	-19	chain_command_block[conditional=false,facing=up]	1	0	bossbar set minecraft:boss visible false
+4	5	-31	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 3
+4	5	-30	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 28
+4	5	-29	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 33
+4	6	-31	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<3 니만 철길 Nyman Rail>""}"
+4	6	-30	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<28 시간공장 Time Factory>""}"
+5	1	-31	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""1111""]}"
+5	1	-30	chain_command_block[conditional=false,facing=west]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""111111111111111111111111111""]}"
+5	1	-26	repeating_command_block[conditional=false,facing=up]	0	0	execute as @e[type=minecraft:marker] at @s run particle minecraft:dust 1 0 0 3 ~ ~ ~ 0 0 0 0 1
+5	5	-31	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 4
+5	5	-30	command_block[conditional=false,facing=up]	0	1	scoreboard players set Map Map 27
+5	5	-29	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 34
+5	6	-31	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<4 방치된 성 Neglected Castle>""}"
+5	6	-30	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<27 포슈 언덕 Foch Hill>""}"
+6	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_blue
+6	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 3
+6	1	-31	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""11111""]}"
+6	1	-30	chain_command_block[conditional=false,facing=west]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""11111111111111111111111111""]}"
+6	1	-19	command_block[conditional=false,facing=up]	0	0	function gunz:game_reset
+6	2	-19	chain_command_block[conditional=false,facing=up]	1	0	spawnpoint @a[team=Red] -8 2 50
+6	3	-19	chain_command_block[conditional=false,facing=up]	1	0	tp @a[team=Red] -4 2 34
+6	4	-19	chain_command_block[conditional=false,facing=up]	1	0	spawnpoint @a[team=Blue] 8 2 50
+6	5	-31	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 5
+6	5	-30	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 26
+6	5	-29	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 35
+6	5	-19	chain_command_block[conditional=false,facing=up]	1	0	tp @a[team=Blue] 4 2 34
+6	6	-31	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<5 하수구 Sewer>""}"
+6	6	-30	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<26 광산 Mine>""}"
+6	6	-19	chain_command_block[conditional=false,facing=up]	1	0	setblock -6 1 -18 minecraft:redstone_block
+6	7	-19	chain_command_block[conditional=false,facing=up]	1	0	setblock 8 1 -20 air
+7	-2	418	repeating_command_block[conditional=false,facing=down]	1	0	effect give @a[dx=2,dy=1,dz=2] minecraft:levitation 1 8
+7	1	-31	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""111111""]}"
+7	5	-31	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 6
+7	5	-30	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 25
+7	5	-29	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 36
+7	6	-31	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<6 부르크 대형 Burg Large>""}"
+8	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_blue
+8	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 4
+8	1	-31	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""1111111""]}"
+8	1	-30	chain_command_block[conditional=false,facing=west]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""11111111111111111111111""]}"
+8	1	-29	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Time""]}"
+8	1	-19	command_block[conditional=false,facing=up]	0	0	function gunz:tdmstart
+8	2	-19	chain_command_block[conditional=false,facing=up]	1	0	setblock -12 1 -18 minecraft:redstone_block
+8	3	-19	chain_command_block[conditional=false,facing=up]	1	0	setblock 8 1 -20 air
+8	5	-31	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 7
+8	5	-30	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 24
+8	5	-29	command_block[conditional=false,facing=up]	0	1	bossbar set minecraft:map color white
+8	6	-31	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<7 캔디랜드 Candyland>""}"
+8	6	-30	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<24 신영테크 Shin Tech>""}"
+8	6	-29	chain_command_block[conditional=false,facing=up]	1	0	time set noon
+9	-1	34	repeating_command_block[conditional=false,facing=up]	0	0	execute as @a[x=9,y=1,z=34,dy=1,gamemode=!spectator] at @s run function gunz:changejob
+9	1	-31	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""11111111""]}"
+9	1	-30	chain_command_block[conditional=false,facing=west]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""11111111111111111111111""]}"
+9	1	-29	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Time""]}"
+9	1	16	repeating_command_block[conditional=false,facing=up]	1	0	scoreboard objectives add maxhp dummy
+9	2	16	chain_command_block[conditional=false,facing=up]	1	0	execute as @a at @s store result score @s maxhp run attribute @s minecraft:generic.max_health get 1
+9	5	-31	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 8
+9	5	-30	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 23
+9	5	-29	command_block[conditional=false,facing=up]	0	0	bossbar set minecraft:map color white
+9	6	-31	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<8 부르크 Burg>""}"
+9	6	-30	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<23 대교 Bridge>""}"
+9	6	-29	chain_command_block[conditional=false,facing=up]	1	0	time set noon
+10	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_blue
+10	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 5
+10	1	-31	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""111111111""]}"
+10	1	-30	chain_command_block[conditional=false,facing=west]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""1111111111111111111111""]}"
+10	1	-29	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Time""]}"
+10	1	-24	command_block[conditional=false,facing=up]	0	0	fill 2 4 -31 16 4 -30 air
+10	1	-19	command_block[conditional=false,facing=up]	0	0	function gunz:boss_start
+10	2	-24	chain_command_block[conditional=false,facing=up]	1	0	execute as @e[tag=Map] at @s if score @s Map = Map Map run setblock ~ ~2 ~ minecraft:redstone_block replace
+10	2	-19	chain_command_block[conditional=false,facing=up]	1	0	setblock -14 1 -18 minecraft:redstone_block
+10	3	-19	chain_command_block[conditional=false,facing=up]	1	0	setblock 10 1 -20 air
+10	5	-31	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 9
+10	5	-30	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 22
+10	5	-29	command_block[conditional=false,facing=up]	0	0	bossbar set minecraft:map color white
+10	6	-31	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<9 니만 Nyman>""}"
+10	6	-30	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<22 서브제로 Subzero>""}"
+10	6	-29	chain_command_block[conditional=false,facing=up]	1	0	time set noon
+11	1	-31	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""1111111111""]}"
+11	1	-30	chain_command_block[conditional=false,facing=west]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""111111111111111111111""]}"
+11	1	-29	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Time""]}"
+11	1	16	repeating_command_block[conditional=false,facing=up]	0	0	scoreboard objectives add Rgn_s dummy
+11	2	16	chain_command_block[conditional=false,facing=up]	1	0	execute as @a at @s run scoreboard players operation @s Rgn_s = @s Rgn
+11	3	16	chain_command_block[conditional=false,facing=up]	1	0	scoreboard players set 20 Rgn_s 20
+11	4	16	chain_command_block[conditional=false,facing=up]	1	0	execute as @a at @s run scoreboard players operation @s Rgn_s /= 20 Rgn_s
+11	5	-31	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 10
+11	5	-30	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 21
+11	5	-29	command_block[conditional=false,facing=up]	0	0	bossbar set minecraft:map color white
+11	5	16	chain_command_block[conditional=false,facing=up]	1	0	"execute as @a[scores={Rgn=0},team=!Boss] at @s run title @s actionbar [{""text"":""❤ "",""color"":""#FF0000""},{""score"":{""name"":""@s"",""objective"":""HP""},""color"":""#FF0000""},{""text"":""/"",""color"":""#FF0000""},{""score"":{""name"":""@s"",""objective"":""maxhp""},""color"":""#FF0000""}]"
+11	6	-31	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<10 이지스 Aegis>""}"
+11	6	-30	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<21 The Skeld>""}"
+11	6	-29	chain_command_block[conditional=false,facing=up]	1	0	time set day
+11	6	16	chain_command_block[conditional=false,facing=up]	1	0	"execute as @a[scores={Rgn=1..},team=!Boss] at @s run title @s actionbar [{""text"":""❤ "",""color"":""#FF0000""},{""score"":{""name"":""@s"",""objective"":""HP""},""color"":""#FF0000""},{""text"":""/"",""color"":""#FF0000""},{""score"":{""name"":""@s"",""objective"":""maxhp""},""color"":""#FF0000""},{""text"":"" ⏳ "",""color"":""#444444""},{""score"":{""name"":""@s"",""objective"":""Rgn_s""},""color"":""#444444""}]"
+11	7	16	chain_command_block[conditional=false,facing=up]	1	0	"execute as @a[team=Boss] at @s run title @s actionbar [{""text"":""❤ "",""color"":""light_purple""},{""score"":{""name"":""boss"",""objective"":""bosshp""},""color"":""light_purple""},{""text"":""/"",""color"":""light_purple""},{""score"":{""name"":""max2"",""objective"":""bosshp""},""color"":""light_purple""}]"
+12	-1	39	repeating_command_block[conditional=false,facing=up]	0	0	execute as @e[x=12,y=1,z=39,dx=0,dy=2,dz=0,scores={Respawn_s=0},gamemode=!spectator] at @s run function gunz:battle_blue
+12	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_blue
+12	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 6
+12	1	-31	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""11111111111""]}"
+12	1	-30	chain_command_block[conditional=false,facing=west]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""11111111111111111111""]}"
+12	1	-29	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Time""]}"
+12	1	-19	command_block[conditional=false,facing=south]	0	0	function gunz:game_reset
+12	5	-31	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 11
+12	5	-30	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 20
+12	5	-29	command_block[conditional=false,facing=up]	0	0	bossbar set minecraft:map color white
+12	6	-31	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<11 정글짐 Jungle Gym>""}"
+12	6	-30	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<20 물류창고 Warehouse>""}"
+12	6	-29	chain_command_block[conditional=false,facing=up]	1	0	time set day
+12	23	-153	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..25] minecraft:glowing 1 0
+13	1	-31	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""111111111111""]}"
+13	1	-30	chain_command_block[conditional=false,facing=west]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""2111111111111111111""]}"
+13	1	-29	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Time""]}"
+13	5	-31	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 12
+13	5	-30	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 19
+13	5	-29	command_block[conditional=false,facing=up]	0	0	bossbar set minecraft:map color white
+13	6	-31	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<12 미드타운 Midtown>""}"
+13	6	-30	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<19 리틀타운 Littletown>""}"
+13	6	-29	chain_command_block[conditional=false,facing=up]	1	0	time set day
+14	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_blue
+14	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 7
+14	1	-31	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""1111111111111""]}"
+14	1	-30	chain_command_block[conditional=false,facing=west]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""111111111111111111""]}"
+14	1	-29	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Time""]}"
+14	5	-31	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 13
+14	5	-30	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 18
+14	5	-29	command_block[conditional=false,facing=up]	0	0	bossbar set minecraft:map color yellow
+14	6	-31	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<13 사회주의 연설장 Communist Hideout>""}"
+14	6	-30	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<18 스텝 Steepe>""}"
+14	6	-29	chain_command_block[conditional=false,facing=up]	1	0	time set 12500
+15	1	-31	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""11111111111111""]}"
+15	1	-30	chain_command_block[conditional=false,facing=west]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""11111111111111111""]}"
+15	1	-29	chain_command_block[conditional=false,facing=east]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Time""]}"
+15	1	-19	command_block[conditional=false,facing=up]	0	0	tp @a 0 22 0
+15	2	-19	chain_command_block[conditional=false,facing=up]	1	0	gamemode adventure @a
+15	3	-19	chain_command_block[conditional=false,facing=up]	1	0	clear @a
+15	4	-19	chain_command_block[conditional=false,facing=up]	1	0	bossbar set minecraft:map visible false
+15	5	-31	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 14
+15	5	-30	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 17
+15	5	-29	command_block[conditional=false,facing=up]	0	0	bossbar set minecraft:map color yellow
+15	5	-19	chain_command_block[conditional=false,facing=up]	1	0	bossbar set minecraft:boss visible false
+15	6	-31	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<14 댐 Dam>""}"
+15	6	-30	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<17 부르크역 Burg Station>""}"
+15	6	-29	chain_command_block[conditional=false,facing=up]	1	0	time set 12500
+15	6	-19	chain_command_block[conditional=false,facing=up]	1	0	setblock -16 1 -17 minecraft:lever[face=wall,facing=south,powered=false]
+15	7	-28	chain_command_block[conditional=false,facing=west]	1	0	execute as @a store result score @s Map run scoreboard players get Map Map
+16	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_blue
+16	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 8
+16	1	-30	chain_command_block[conditional=false,facing=west]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Map"",""1111111111111111""]}"
+16	1	-29	chain_command_block[conditional=false,facing=south]	1	0	"summon marker ~ ~0.5 ~ {NoGravity:1b,Marker:1b,Tags:[""Time""]}"
+16	1	-28	chain_command_block[conditional=false,facing=up]	1	0	scoreboard objectives remove Map
+16	1	7	repeating_command_block[conditional=false,facing=up]	1	0	execute as @e[type=minecraft:text_display,tag=tdm] at @s run tp @s 0 21.5 0 facing ^1 ^ ^10
+16	1	11	command_block[conditional=false,facing=up]	0	0	"data merge block ~ ~-1 ~ {Text1:'{""clickEvent"":{""action"":""run_command"",""value"":""scoreboard players set @s Map 3""},""text"":""3번의 무언가"",""color"":""white"",""bold"":true}',Text2:'{""clickEvent"":{""action"":""run_command"",""value"":""function gunz:battle_blue""},""text"":""워프하기"",""color"":""white"",""bold"":true}'}"
+16	1	13	chain_command_block[conditional=false,facing=up]	1	0	"data merge block 0 24 -7 {Text3:'{""clickEvent"":{""action"":""run_command"",""value"":""execute if score @s amogus_sneak matches 1.. run scoreboard players remove Map Map 1""},""text"":"""",""color"":""white"",""bold"":true}'}"
+16	1	16	repeating_command_block[conditional=false,facing=up]	1	0	"data modify block -1 23 -7 front_text.messages[3] set value '[{""clickEvent"":{""action"":""run_command"",""value"":""execute if score @s[team=Blue] amogus_sneak matches 1.. run scoreboard players remove Blue Teamlife 1""},""text"":""R:"",""color"":""red"",""bold"":true},{""score"":{""name"":""Red"",""objective"":""Teamlife""},""color"":""red"",""bold"":true},{""text"":"" B:"",""color"":""blue"",""bold"":true},{""score"":{""name"":""Blue"",""objective"":""Teamlife""},""color"":""blue"",""bold"":true}]'"
+16	2	-28	chain_command_block[conditional=false,facing=up]	1	0	scoreboard objectives add Map dummy
+16	2	7	chain_command_block[conditional=false,facing=up]	1	0	execute as @e[type=minecraft:text_display,tag=tdm] at @s run particle minecraft:electric_spark ^-2 ^ ^ 0 0 0 0 1
+16	3	-28	chain_command_block[conditional=false,facing=up]	1	0	fill 2 4 -31 16 4 -29 air destroy
+16	3	7	chain_command_block[conditional=false,facing=up]	1	0	execute as @e[type=minecraft:text_display,tag=tdm] at @s run particle minecraft:electric_spark ^2 ^ ^ 0 0 0 0 1
+16	4	-28	chain_command_block[conditional=false,facing=up]	1	0	execute as @e[tag=Time,limit=1,sort=random] at @s run setblock ~ ~2 ~ minecraft:redstone_block replace
+16	4	16	chain_command_block[conditional=false,facing=up]	1	0	"data modify block 0 23 -7 front_text.messages[3] set value '[{""clickEvent"":{""action"":""run_command"",""value"":""execute if score @s[team=Blue] amogus_sneak matches 1.. run scoreboard players remove Hunter Teamlife 1""},""text"":""B:"",""color"":""light_purple"",""bold"":true},{""score"":{""name"":""boss"",""objective"":""bosshp""},""color"":""light_purple"",""bold"":true},{""text"":"" H:"",""color"":""yellow"",""bold"":true},{""score"":{""name"":""Hunter"",""objective"":""Teamlife""},""color"":""yellow"",""bold"":true}]'"
+16	5	-31	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 15
+16	5	-30	command_block[conditional=false,facing=up]	0	0	scoreboard players set Map Map 16
+16	5	-29	command_block[conditional=false,facing=up]	0	0	bossbar set minecraft:map color blue
+16	5	-28	chain_command_block[conditional=false,facing=up]	1	0	execute as @e[tag=Sky,limit=1,sort=random] at @s run setblock ~ ~2 ~ minecraft:redstone_block replace
+16	5	16	chain_command_block[conditional=false,facing=up]	1	0	"execute if score Game GameTime_s matches ..9 run data modify block 1 23 -7 front_text.messages[3] set value '[{""score"":{""name"":""Game"",""objective"":""GameTime_m""},""color"":""white"",""bold"":true},{""text"":"":0"",""color"":""white"",""bold"":true},{""score"":{""name"":""Game"",""objective"":""GameTime_s""},""color"":""white"",""bold"":true}]'"
+16	6	-30	chain_command_block[conditional=false,facing=up]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<16 SCP>""}"
+16	6	-29	chain_command_block[conditional=false,facing=up]	1	0	time set midnight
+16	6	-28	chain_command_block[conditional=false,facing=up]	1	0	execute as @e[tag=Map,limit=1,sort=random] at @s run setblock ~ ~2 ~ minecraft:redstone_block replace
+16	6	-26	chain_command_block[conditional=false,facing=west]	1	0	"bossbar set minecraft:map name {""bold"":""true"",""text"":""<산림 Woods>""}"
+16	6	16	chain_command_block[conditional=false,facing=up]	1	0	"execute unless score Game GameTime_s matches ..9 run data modify block 1 23 -7 front_text.messages[3] set value '[{""score"":{""name"":""Game"",""objective"":""GameTime_m""},""color"":""white"",""bold"":true},{""text"":"":"",""color"":""white"",""bold"":true},{""score"":{""name"":""Game"",""objective"":""GameTime_s""},""color"":""white"",""bold"":true}]'"
+16	7	-28	chain_command_block[conditional=false,facing=west]	1	0	bossbar set minecraft:map max 30
+16	7	16	chain_command_block[conditional=false,facing=north]	1	0	"data modify block 0 24 -7 front_text.messages[0] set value '[{""text"":""< "",""color"":""white"",""bold"":true},{""score"":{""name"":""Map"",""objective"":""Map""},""color"":""white"",""bold"":true},{""text"":"" >"",""color"":""white"",""bold"":true}]'"
+20	23	-141	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..25] minecraft:glowing 1 0
+22	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_blue
+22	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 1
+24	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_blue
+24	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 2
+25	-1	39	repeating_command_block[conditional=false,facing=up]	0	0	execute as @a[x=25,y=1,z=39,dx=0,dy=0,dz=0,scores={Respawn_s=0},gamemode=!spectator] at @s run tp @s 29 1 34 facing 29 1 33
+26	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_blue
+26	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 3
+28	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_blue
+28	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 4
+29	-1	34	repeating_command_block[conditional=false,facing=up]	0	0	execute as @a[x=29,y=1,z=34,dy=1,gamemode=!spectator] at @s run function gunz:changejob
+30	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_blue
+30	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 5
+32	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_blue
+32	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 6
+33	-1	39	repeating_command_block[conditional=false,facing=up]	0	0	execute as @e[x=33,y=1,z=39,dx=0,dy=2,dz=0,scores={Respawn_s=0},gamemode=!spectator] at @s run function gunz:battle_blue
+34	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_blue
+34	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 7
+36	0	18	command_block[conditional=false,facing=up]	0	0	function gunz:battle_blue
+36	0	23	repeating_command_block[conditional=false,facing=up]	0	0	tag @a[distance=..2,gamemode=!spectator] add 8
+37	26	-378	repeating_command_block[conditional=false,facing=up]	1	0	scoreboard players add @a[team=Boss,distance=..20] boss_taken 30
+37	27	-378	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..20] minecraft:glowing 1 0
+79	24	-506	repeating_command_block[conditional=false,facing=up]	1	0	scoreboard players add @a[team=Boss,distance=..26] boss_taken 30
+79	25	-506	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..26] minecraft:glowing 1 0
+100	26	-417	chain_command_block[conditional=false,facing=down]	1	0	playsound minecraft:item.spyglass.use master @a ~ ~ ~ 1 0.7
+100	27	-417	command_block[conditional=false,facing=down]	0	0	execute as @a[x=100,dx=1,y=29,dy=1,z=-417] at @s run effect give @s minecraft:levitation 4 9
+100	64	-414	chain_command_block[conditional=false,facing=south]	1	0	execute as @a[x=100,dx=1,y=63,dy=0.1,z=-416] at @s run effect give @s minecraft:levitation 4 245
+100	64	-413	chain_command_block[conditional=false,facing=south]	1	0	playsound minecraft:item.spyglass.use master @a ~ ~ ~ 1 0.7
+100	65	-414	command_block[conditional=false,facing=down]	0	0	execute as @a[x=100,dx=1,y=64,dy=0.1,z=-416] at @s run tp @s 100 62 -416
+104	42	-375	repeating_command_block[conditional=false,facing=up]	1	0	scoreboard players add @a[team=Boss,distance=..26] boss_taken 30
+104	43	-375	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..26] minecraft:glowing 1 0
+109	26	-433	chain_command_block[conditional=false,facing=down]	1	0	playsound minecraft:item.spyglass.use master @a ~ ~ ~ 1 0.7
+109	27	-433	command_block[conditional=false,facing=down]	0	0	execute as @a[x=109,dx=1,y=29,dy=1,z=-433] at @s run effect give @s minecraft:levitation 4 9
+109	64	-437	chain_command_block[conditional=false,facing=north]	1	0	playsound minecraft:item.spyglass.use master @a ~ ~ ~ 1 0.7
+109	64	-436	chain_command_block[conditional=false,facing=north]	1	0	execute as @a[x=109,dx=1,y=63,dy=0.1,z=-435,dz=1] at @s run effect give @s minecraft:levitation 4 245
+109	65	-436	command_block[conditional=false,facing=down]	0	0	execute as @a[x=109,dx=1,y=64,dy=0.1,z=-435,dz=1] at @s run tp @s 109 62 -434
+115	19	-173	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..25] minecraft:glowing 1 0
+120	32	343	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..35] minecraft:glowing 1 0 true
+129	19	-173	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..20] minecraft:glowing 1 0 true
+158	22	-187	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[distance=..2.2] minecraft:levitation 1 8
+158	29	-195	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[distance=..2.2] minecraft:levitation 1 10
+165	22	757	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..30] minecraft:glowing 1 0 true
+168	24	161	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..25] minecraft:glowing 1 0 true
+171	25	-563	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..26] minecraft:glowing 1 0
+174	25	31	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..20] minecraft:glowing 1 0 true
+174	43	-477	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..26] minecraft:glowing 1 0
+190	32	505	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..35] minecraft:glowing 1 0 true
+193	30	-139	repeating_command_block[conditional=false,facing=up]	1	0	scoreboard players add @a[team=Boss,distance=..20] boss_taken 30
+193	31	-139	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..20] minecraft:glowing 1 0 true
+228	20	-31	repeating_command_block[conditional=false,facing=up]	1	0	scoreboard players add @a[team=Boss,distance=..20] boss_taken 30
+228	21	-31	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..20] minecraft:glowing 1 0 true
+243	23	703	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..30] minecraft:glowing 1 0 true
+247	24	-46	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..22] minecraft:glowing 1 0
+307	21	112	repeating_command_block[conditional=false,facing=up]	1	0	scoreboard players add @a[team=Boss,distance=..30] boss_taken 30
+307	22	29	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..25] minecraft:glowing 1 0
+307	22	112	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..30] minecraft:glowing 1 0
+347	17	242	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..40] minecraft:glowing 1 0
+352	22	39	repeating_command_block[conditional=false,facing=up]	1	0	scoreboard players add @a[team=Boss,distance=..24] boss_taken 30
+352	23	39	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..24] minecraft:glowing 1 0
+392	23	-46	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Blue,distance=..20] minecraft:glowing 1 0
+409	21	920	command_block[conditional=false,facing=east]	0	0	execute at @a[distance=..4] run tp @p ~4 ~27 ~4 180 ~
+411	58	941	command_block[conditional=false,facing=south]	0	0	execute at @a[distance=..4] run tp @p ~3 ~-37 ~2 -90 0
+414	18	934	command_block[conditional=false,facing=up]	0	0	playsound minecraft:human_trap master @a ~ ~ ~ 1 1 1
+414	48	929	command_block[conditional=false,facing=south]	0	0	execute at @a[distance=..4] run tp @p ~-4 ~-27 ~-4 0 ~
+440	15	350	repeating_command_block[conditional=false,facing=up]	1	0	execute as @a[x=440,dx=1,y=17,z=350,dz=1] at @s run effect give @s minecraft:levitation 1 13
+457	17	360	repeating_command_block[conditional=false,facing=up]	1	0	effect give @a[team=Red,distance=..28] minecraft:glowing 1 0
+463	31	286	repeating_command_block[conditional=false,facing=up]	1	0	execute as @a[x=466,dx=1,y=29,dy=1,z=300,dz=1] at @s run effect give @s minecraft:levitation 1 8

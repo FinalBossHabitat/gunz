@@ -7,7 +7,7 @@ target=root/f'Gunz-{version}.zip'
 with zipfile.ZipFile(root/'dist/plugins/Gunz.jar') as plugin:
     assert plugin.read('plugin.yml')==(root/'src/main/resources/plugin.yml').read_bytes()
 with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
-    for folder in ('src','client','datapack','inputs','tools','tests','dist'):
+    for folder in ('src','client','datapack','inputs','tools','tests','docs','dist'):
         for f in sorted((root/folder).rglob('*')):
             if f.is_file() and '__pycache__' not in f.parts:
                 z.write(f,'Gunz/'+str(f.relative_to(root)))

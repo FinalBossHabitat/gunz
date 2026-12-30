@@ -1,5 +1,9 @@
 # Gunz 상세 작업 절차
 
+## TDM 원본 대조
+
+[격리 서버와 원본 인덱스](docs/original/REFERENCE.md)를 따른다. 원본 변경이 없으면 tools/verify.sh가 저장된 표를 사용한다.
+
 ## 프로젝트와 실행 환경
 
 - 이 디렉터리가 현재 개발본이다. 상위 프로젝트의 `Asset/TDM/Gunz`는 이전 사본이며 `Asset/TDM/{TDM-master,BR-main,TDM_41A,BR_5B}`는 원본 자료다. 상대 경로와 명령은 이 파일이 있는 디렉터리를 기준으로 한다.
