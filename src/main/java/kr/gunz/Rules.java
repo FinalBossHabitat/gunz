@@ -1,0 +1,201 @@
+package kr.gunz;
+
+final class Rules {
+    enum Mode {
+        TDM, LIVES, TIMED, BOSS, BR;
+        static Mode fromSlot(int slot) {
+            return switch(slot) {
+                case 10,13 -> TDM;
+                case 11 -> LIVES;
+                case 12 -> TIMED;
+                case 14 -> BOSS;
+                case 16 -> BR;
+                default -> null;
+            };
+        }
+    }
+    static final int RESPAWN_TICKS=100;
+    final Mode mode;
+    final int initialLives;
+    boolean redTeam(int index) {return mode==Mode.BOSS?index==0:index%2==0;}
+    boolean countsForTeam(boolean dead) {return !dead || mode!=Mode.BR;}
+    int respawnSeconds(long now,long reviveAt) {return Math.max(0,(int)((reviveAt-now+19)/20));}
+    int red, blue, seconds;
+    Rules(Mode mode) { this(mode,2); }
+    Rules(Mode mode,int players) {
+        this.mode = mode;
+        if (mode==Mode.LIVES) red=blue=20;
+        initialLives=Math.max(3,players-1);
+        if (mode==Mode.BOSS) {red=1;blue=initialLives;}
+    }
+    void recordDeath(boolean redDied) {
+        if (mode==Mode.LIVES || mode==Mode.BOSS) {
+            if (redDied) red--; else blue--;
+        } else {
+            if (redDied) blue++; else red++;
+        }
+    }
+    String objective() {
+        return switch(mode) {
+            case TDM -> "20점 선취 · 5분";
+            case LIVES -> "팀 생명 20 · 생명 소진 시 패배";
+            case TIMED -> "시간제 · 5분간 최다 처치";
+            case BOSS -> "보스 1명 · 헌터 공유 생명 "+initialLives;
+            case BR -> "상자를 보고 F로 무기 교체";
+        };
+    }
+    int radius() { return Math.max(2, 800 - Math.max(0,seconds-45)*798/510); }
+    String end(int reds, int blues) {
+        if (mode == Mode.BR) {
+            if (reds + blues <= 1) return reds + blues == 0 ? "무승부" : "생존";
+            return seconds >= 600 ? "무승부" : null;
+        }
+        if (mode==Mode.BOSS) {
+            if (red<=0 || reds==0) return "헌터";
+            if (blue<=0 || blues==0) return "보스";
+            return null;
+        }
+        if (reds == 0 || blues == 0) return reds == blues ? "무승부" : reds > 0 ? "RED" : "BLUE";
+        if (mode==Mode.LIVES) {
+            if (red>0 && blue>0) return null;
+        } else if (seconds<300 && (mode==Mode.TIMED || (red<20 && blue<20))) return null;
+        return red == blue ? "무승부" : red > blue ? "RED" : "BLUE";
+    }
+    enum Kit {
+        ASSAULT("돌격병","assaultman",20,.15,"hk416","hk233","scar_h","clockwork","twilight","sdmg"),
+        SNIPER("저격수","sniper",16,.15,"m200","sks","railgun","fusileger","skeleton","wither_skeleton"),
+        HEAVY("중화기병","heavygunner",28,.12,"m249","pkp","megashark","minishark"),
+        GRENADIER("척탄병","grenadier",24,.135,"m79","sidewinder"),
+        FRONTIER("산탄병","shotgun",20,.15,"benelli","spas_12","usas_12"),
+        AGENT("요원","agent",16,.165,"k7","ump_45","vector"),
+        MEDIC("의무병","medic",18,.165,"med_s","med_h"),
+        ASSASSIN("암살자","assassin",18,.18,"anticcrossbow"),
+        PISTOL("BR","",20,.1,"p226");
+        final String title,role;
+        final int health;
+        final double speed;
+        final String[] guns;
+        Kit(String title,String role,int health,double speed,String... guns) {
+            this.title=title;this.role=role;this.health=health;this.speed=speed;this.guns=guns;
+        }
+        String weapon() { return weapon(0); }
+        String weapon(int i) {return (this==PISTOL?"br/":"tdm/")+guns[Math.floorMod(i,guns.length)];}
+        String helmet(boolean red) {return helmet(red,false);}
+        String helmet(boolean red,boolean bossMode) {
+            if (this==PISTOL) return null;
+            return "tdm/"+(bossMode?(red?"boss_":"hunter_"):(red?"red_":"blue_"))+role;
+        }
+        int hp(boolean boss) {return boss?100:health;}
+        double pace(boolean boss) {return speed*(boss?1.15:1);}
+    }
+    static final java.util.List<String> SIDEARMS=java.util.List.of("tdm/p226","tdm/p30l","tdm/rsh_127","tdm/vz45");
+    static String sidearm(int index,String primary) {
+        int i=Math.floorMod(index,SIDEARMS.size());
+        return SIDEARMS.get(i).equals(primary)?SIDEARMS.get((i+1)%SIDEARMS.size()):SIDEARMS.get(i);
+    }
+    record Profile(String model,double zoom,int delay,int size,int reload,int interval) {
+        static Profile parse(String line) {
+            String[] f=line.split(",");
+            return new Profile(f[0],Double.parseDouble(f[1]),Integer.parseInt(f[2]),Integer.parseInt(f[3]),
+                Integer.parseInt(f[4]),Integer.parseInt(f[5]));
+        }
+    }
+    static float viewSpeed(float base,double zoom) {
+        // Vanilla FOV factor = (1 + movement / walkSpeed) / 2.
+        if (zoom==2) return 10000f;
+        return (float)(base/(2/zoom-1));
+    }
+    static class Loadout {
+        final Gun[] weapons=new Gun[2];
+        Gun gun;
+        int selected;
+        void reset(Gun primary,Gun sidearm) {
+            weapons[0]=primary; weapons[1]=sidearm;
+            selected=0; gun=primary;
+        }
+        void select(int slot,long tick) {
+            if (gun!=null) gun.stow();
+            selected=slot;
+            gun=slot>=0 && slot<weapons.length?weapons[slot]:null;
+            if (gun!=null) gun.next=Math.max(gun.next,tick+gun.spec.equip());
+        }
+        Gun drop() {
+            if (gun==null) return null;
+            var old=gun; old.stow();
+            weapons[selected]=gun=null;
+            return old;
+        }
+        int pickup(Gun item,long tick) {
+            int slot=selected>=0 && selected<2 && gun==null?selected:weapons[0]==null?0:weapons[1]==null?1:-1;
+            if (slot>=0) {
+                weapons[slot]=item;
+                if (slot==selected) select(slot,tick);
+            }
+            return slot;
+        }
+    }
+    static final class Gun {
+        final Profile profile;
+        final Arsenal.Spec spec;
+        int burstLeft;
+        long burstAt, triggerStart=-1;
+        int fired;
+        void stow() {cancelInput(); aiming=false; finish=0;}
+        void release() { triggerStart=-1; fired=0; }
+        void cancelInput() { release(); burstLeft=0; }
+        boolean begin(long tick) {
+            if (!shoot(tick)) return false;
+            triggerStart=tick; fired=1;
+            burstLeft=spec.burst()-1; burstAt=tick+spec.gap();
+            return true;
+        }
+        boolean continued(long tick,boolean held) {
+            if (!held) release();
+            if (finish!=0 || rounds==0) { cancelInput(); return false; }
+            if (burstLeft>0 && tick>=burstAt) {
+                burstLeft--; burstAt=tick+spec.gap();
+            } else if (triggerStart>=0 && spec.automatic()>0 &&
+                (tick-triggerStart)*spec.automatic()>=20L*fired) fired++;
+            else return false;
+            rounds--; next=tick+profile.interval();
+            return true;
+        }
+        boolean aiming;
+        long nextToggle;
+        String weapon() { return profile.model(); }
+        String display() {
+            return spec.variant(weapon(),aiming,finish!=0);
+        }
+        boolean toggle(long tick) {
+            if (profile.zoom()<=1 || tick<nextToggle || finish!=0) return false;
+            nextToggle=tick+4;
+            aiming=!aiming;
+            if (aiming) next=Math.max(next,tick+profile.delay());
+            return true;
+        }
+        final Kit kit;
+        final int capacity;
+        int rounds;
+        long next, finish;
+        Gun(Kit kit,Profile profile,Arsenal.Spec spec) {
+            this.spec=spec;
+            this.kit=kit; this.profile=profile;
+            capacity=rounds=profile.size();
+        }
+        void update(long tick) {
+            if (finish != 0 && tick >= finish) {
+                rounds=Math.min(capacity,rounds+spec.perLoad());
+                finish=rounds==capacity?0:tick+profile.reload();
+            }
+        }
+        boolean reload(long tick) {
+            if (rounds == capacity || finish != 0) return false;
+            cancelInput(); aiming=false; finish = tick + profile.reload(); return true;
+        }
+        boolean shoot(long tick) {
+            if (finish != 0 || tick < next || rounds == 0) return false;
+            rounds--; next = tick + profile.interval();
+            return true;
+        }
+    }
+}

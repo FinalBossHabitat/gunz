@@ -1,0 +1,642 @@
+{
+  "sounds": {
+    "tdm.crossbow_shoot": {
+      "sounds": [
+        "gunz:tdm/custom3/crossbow_shoot"
+      ]
+    },
+    "tdm.crossbow_reload": {
+      "sounds": [
+        "gunz:tdm/custom3/crossbow_reload"
+      ]
+    },
+    "tdm.reload.start.light": {
+      "sounds": [
+        "gunz:tdm/reload/eject_mag_light"
+      ]
+    },
+    "tdm.scope.in": {
+      "sounds": [
+        "gunz:tdm/scope/start_scope"
+      ]
+    },
+    "tdm.scope.out": {
+      "sounds": [
+        "gunz:tdm/scope/end_scope"
+      ]
+    },
+    "tdm.sni3": {
+      "sounds": [
+        "gunz:tdm/custom/sni3"
+      ]
+    },
+    "tdm.dmr1": {
+      "sounds": [
+        "gunz:tdm/custom/dmr1"
+      ]
+    },
+    "tdm.dmr2": {
+      "sounds": [
+        "gunz:tdm/custom/dmr2"
+      ]
+    },
+    "tdm.reverb9": {
+      "sounds": [
+        "gunz:tdm/custom2/reverb9"
+      ]
+    },
+    "tdm.reverb8": {
+      "sounds": [
+        "gunz:tdm/custom2/reverb8"
+      ]
+    },
+    "tdm.reload.start.shotgun": {
+      "sounds": [
+        "gunz:tdm/reload/insert_shotgun_shells"
+      ]
+    },
+    "tdm.shot2": {
+      "sounds": [
+        "gunz:tdm/custom/shot2"
+      ]
+    },
+    "tdm.reverb3": {
+      "sounds": [
+        "gunz:tdm/custom/reverb3"
+      ]
+    },
+    "tdm.reverb10": {
+      "sounds": [
+        "gunz:tdm/custom2/reverb10"
+      ]
+    },
+    "tdm.reload.start.normal": {
+      "sounds": [
+        "gunz:tdm/reload/eject_mag_normal"
+      ]
+    },
+    "tdm.reload.end.normal": {
+      "sounds": [
+        "gunz:tdm/reload/insert_mag_normal"
+      ]
+    },
+    "tdm.dmr5": {
+      "sounds": [
+        "gunz:tdm/custom/dmr5"
+      ]
+    },
+    "tdm.shot1": {
+      "sounds": [
+        "gunz:tdm/custom/shot1"
+      ]
+    },
+    "tdm.reverb7": {
+      "sounds": [
+        "gunz:tdm/custom2/reverb7"
+      ]
+    },
+    "tdm.gun4": {
+      "sounds": [
+        "gunz:tdm/custom/gun4"
+      ]
+    },
+    "tdm.gun5": {
+      "sounds": [
+        "gunz:tdm/custom/gun5"
+      ]
+    },
+    "tdm.sil1": {
+      "sounds": [
+        "gunz:tdm/custom2/sil1"
+      ]
+    },
+    "tdm.sil2": {
+      "sounds": [
+        "gunz:tdm/custom2/sil2"
+      ]
+    },
+    "tdm.sni7": {
+      "sounds": [
+        "gunz:tdm/custom/sni7"
+      ]
+    },
+    "tdm.shot3": {
+      "sounds": [
+        "gunz:tdm/custom/shot3"
+      ]
+    },
+    "tdm.reload.start.heavy": {
+      "sounds": [
+        "gunz:tdm/reload/eject_mag_minigun"
+      ]
+    },
+    "tdm.reload.end.heavy": {
+      "sounds": [
+        "gunz:tdm/reload/insert_mag_minigun"
+      ]
+    },
+    "tdm.m79": {
+      "sounds": [
+        "gunz:tdm/custom2/m79"
+      ]
+    },
+    "tdm.sp2": {
+      "sounds": [
+        "gunz:tdm/custom/sp2"
+      ]
+    },
+    "tdm.explosion.frag": {
+      "sounds": [
+        "gunz:tdm/explosion/frag"
+      ]
+    },
+    "tdm.reverb4": {
+      "sounds": [
+        "gunz:tdm/custom2/reverb4"
+      ]
+    },
+    "tdm.laser2": {
+      "sounds": [
+        "gunz:tdm/custom2/laser2"
+      ]
+    },
+    "tdm.reload.end.light": {
+      "sounds": [
+        "gunz:tdm/reload/insert_mag_light"
+      ]
+    },
+    "tdm.laser1": {
+      "sounds": [
+        "gunz:tdm/custom2/laser1"
+      ]
+    },
+    "tdm.gun1": {
+      "sounds": [
+        "gunz:tdm/custom/gun1"
+      ]
+    },
+    "tdm.dmr6": {
+      "sounds": [
+        "gunz:tdm/custom/dmr6"
+      ]
+    },
+    "tdm.gun3": {
+      "sounds": [
+        "gunz:tdm/custom/gun3"
+      ]
+    },
+    "tdm.pistol3": {
+      "sounds": [
+        "gunz:tdm/custom/pistol3"
+      ]
+    },
+    "tdm.gun2": {
+      "sounds": [
+        "gunz:tdm/custom/gun2"
+      ]
+    },
+    "tdm.sni5": {
+      "sounds": [
+        "gunz:tdm/custom/sni5"
+      ]
+    },
+    "tdm.sni4": {
+      "sounds": [
+        "gunz:tdm/custom/sni4"
+      ]
+    },
+    "tdm.gun8": {
+      "sounds": [
+        "gunz:tdm/custom/gun8"
+      ]
+    },
+    "tdm.fx.rocket": {
+      "sounds": [
+        "gunz:tdm/custom2/rocket_whip"
+      ]
+    },
+    "tdm.dmr4": {
+      "sounds": [
+        "gunz:tdm/custom/dmr4"
+      ]
+    },
+    "tdm.gun7": {
+      "sounds": [
+        "gunz:tdm/custom/gun7"
+      ]
+    },
+    "tdm.cannon": {
+      "sounds": [
+        "gunz:tdm/custom/cannon"
+      ]
+    },
+    "tdm.rocket": {
+      "sounds": [
+        "gunz:tdm/custom/rocket"
+      ]
+    },
+    "tdm.sni6": {
+      "sounds": [
+        "gunz:tdm/custom/sni6"
+      ]
+    },
+    "tdm.sni1": {
+      "sounds": [
+        "gunz:tdm/custom/sni1"
+      ]
+    },
+    "tdm.pistol1": {
+      "sounds": [
+        "gunz:tdm/custom/pistol1"
+      ]
+    },
+    "br.p226": {
+      "sounds": [
+        "gunz:br/custom/p226"
+      ]
+    },
+    "br.p226_far": {
+      "sounds": [
+        "gunz:br/custom/p226_far"
+      ]
+    },
+    "br.m1911": {
+      "sounds": [
+        "gunz:br/custom/m1911"
+      ]
+    },
+    "br.m1911_far": {
+      "sounds": [
+        "gunz:br/custom/m1911_far"
+      ]
+    },
+    "br.44mag": {
+      "sounds": [
+        "gunz:br/custom/44mag"
+      ]
+    },
+    "br.44mag_far": {
+      "sounds": [
+        "gunz:br/custom/44mag_far"
+      ]
+    },
+    "br.g18": {
+      "sounds": [
+        "gunz:br/custom/g18"
+      ]
+    },
+    "br.g18_far": {
+      "sounds": [
+        "gunz:br/custom/g18_far"
+      ]
+    },
+    "br.spas-12": {
+      "sounds": [
+        "gunz:br/custom/spas-12"
+      ]
+    },
+    "br.striker": {
+      "sounds": [
+        "gunz:br/custom/striker"
+      ]
+    },
+    "br.spas-12_far": {
+      "sounds": [
+        "gunz:br/custom/spas-12_far"
+      ]
+    },
+    "br.launch": {
+      "sounds": [
+        "gunz:br/custom/launch"
+      ]
+    },
+    "br.groza-4": {
+      "sounds": [
+        "gunz:br/custom/groza-4"
+      ]
+    },
+    "br.ump-45": {
+      "sounds": [
+        "gunz:br/custom/ump-45"
+      ]
+    },
+    "br.ump-45_far": {
+      "sounds": [
+        "gunz:br/custom/ump-45_far"
+      ]
+    },
+    "br.vector": {
+      "sounds": [
+        "gunz:br/custom/vector"
+      ]
+    },
+    "br.vector_far": {
+      "sounds": [
+        "gunz:br/custom/vector_far"
+      ]
+    },
+    "br.g36c": {
+      "sounds": [
+        "gunz:br/custom/g36c"
+      ]
+    },
+    "br.g36c_far": {
+      "sounds": [
+        "gunz:br/custom/g36c_far"
+      ]
+    },
+    "br.wt": {
+      "sounds": [
+        "gunz:br/custom/wt"
+      ]
+    },
+    "br.smaw": {
+      "sounds": [
+        "gunz:br/custom/smaw"
+      ]
+    },
+    "br.rorsch": {
+      "sounds": [
+        "gunz:br/custom/rorsch"
+      ]
+    },
+    "br.n3": {
+      "sounds": [
+        "gunz:br/custom/n3"
+      ]
+    },
+    "br.gl40": {
+      "sounds": [
+        "gunz:br/custom/gl40"
+      ]
+    },
+    "br.bow": {
+      "sounds": [
+        "gunz:br/custom/bow"
+      ]
+    },
+    "br.n1": {
+      "sounds": [
+        "gunz:br/custom/n1"
+      ]
+    },
+    "br.n2": {
+      "sounds": [
+        "gunz:br/custom/n2"
+      ]
+    },
+    "br.scar-h": {
+      "sounds": [
+        "gunz:br/custom/scar-h"
+      ]
+    },
+    "br.shark": {
+      "sounds": [
+        "gunz:br/custom/shark"
+      ]
+    },
+    "br.m200": {
+      "sounds": [
+        "gunz:br/custom/m200"
+      ]
+    },
+    "br.scar-h_far": {
+      "sounds": [
+        "gunz:br/custom/scar-h_far"
+      ]
+    },
+    "br.m249_far": {
+      "sounds": [
+        "gunz:br/custom/m249_far"
+      ]
+    },
+    "br.pkp": {
+      "sounds": [
+        "gunz:br/custom/pkp"
+      ]
+    },
+    "br.m249": {
+      "sounds": [
+        "gunz:br/custom/m249"
+      ]
+    },
+    "br.p30l": {
+      "sounds": [
+        "gunz:br/custom/p30l"
+      ]
+    },
+    "br.p30l_far": {
+      "sounds": [
+        "gunz:br/custom/p30l_far"
+      ]
+    },
+    "br.hk416": {
+      "sounds": [
+        "gunz:br/custom/hk416"
+      ]
+    },
+    "br.hk416_far": {
+      "sounds": [
+        "gunz:br/custom/hk416_far"
+      ]
+    },
+    "br.rpk": {
+      "sounds": [
+        "gunz:br/custom/rpk"
+      ]
+    },
+    "br.rpk_far": {
+      "sounds": [
+        "gunz:br/custom/rpk_far"
+      ]
+    },
+    "br.mare": {
+      "sounds": [
+        "gunz:br/custom/mare"
+      ]
+    },
+    "br.item_91": {
+      "sounds": [
+        "gunz:br/custom/item_91"
+      ]
+    },
+    "br.mk11": {
+      "sounds": [
+        "gunz:br/custom/mk11"
+      ]
+    },
+    "br.usas-12": {
+      "sounds": [
+        "gunz:br/custom/usas-12"
+      ]
+    },
+    "br.usas-12_far": {
+      "sounds": [
+        "gunz:br/custom/usas-12_far"
+      ]
+    },
+    "br.striker_far": {
+      "sounds": [
+        "gunz:br/custom/striker_far"
+      ]
+    },
+    "br.ulr": {
+      "sounds": [
+        "gunz:br/custom/ulr"
+      ]
+    },
+    "br.ulr_far": {
+      "sounds": [
+        "gunz:br/custom/ulr_far"
+      ]
+    },
+    "br.m200_far": {
+      "sounds": [
+        "gunz:br/custom/m200_far"
+      ]
+    },
+    "br.mare_far": {
+      "sounds": [
+        "gunz:br/custom/mare_far"
+      ]
+    },
+    "br.pkp_far": {
+      "sounds": [
+        "gunz:br/custom/pkp_far"
+      ]
+    },
+    "br.shark_far": {
+      "sounds": [
+        "gunz:br/custom/shark_far"
+      ]
+    },
+    "br.item_36_close": {
+      "sounds": [
+        "gunz:br/custom/item_36_close"
+      ]
+    },
+    "br.item_36": {
+      "sounds": [
+        "gunz:br/custom/item_36"
+      ]
+    },
+    "tdm.grenade_pin": {
+      "sounds": [
+        "gunz:tdm/custom2/grenade_pin"
+      ]
+    },
+    "tdm.grenade_drop1": {
+      "sounds": [
+        "gunz:tdm/custom2/grenade_drop"
+      ]
+    }
+  },
+  "audio": {
+    "tdm/custom3/crossbow_shoot": "TDM_41A/assets/minecraft/sounds/custom3/crossbow_shoot.ogg",
+    "tdm/custom3/crossbow_reload": "TDM_41A/assets/minecraft/sounds/custom3/crossbow_reload.ogg",
+    "tdm/reload/eject_mag_light": "TDM_41A/assets/minecraft/sounds/reload/eject_mag_light.ogg",
+    "tdm/scope/start_scope": "TDM_41A/assets/minecraft/sounds/scope/start_scope.ogg",
+    "tdm/scope/end_scope": "TDM_41A/assets/minecraft/sounds/scope/end_scope.ogg",
+    "tdm/custom/sni3": "TDM_41A/assets/minecraft/sounds/custom/sni3.ogg",
+    "tdm/custom/dmr1": "TDM_41A/assets/minecraft/sounds/custom/dmr1.ogg",
+    "tdm/custom/dmr2": "TDM_41A/assets/minecraft/sounds/custom/dmr2.ogg",
+    "tdm/custom2/reverb9": "TDM_41A/assets/minecraft/sounds/custom2/reverb9.ogg",
+    "tdm/custom2/reverb8": "TDM_41A/assets/minecraft/sounds/custom2/reverb8.ogg",
+    "tdm/reload/insert_shotgun_shells": "TDM_41A/assets/minecraft/sounds/reload/insert_shotgun_shells.ogg",
+    "tdm/custom/shot2": "TDM_41A/assets/minecraft/sounds/custom/shot2.ogg",
+    "tdm/custom/reverb3": "TDM_41A/assets/minecraft/sounds/custom/reverb3.ogg",
+    "tdm/custom2/reverb10": "TDM_41A/assets/minecraft/sounds/custom2/reverb10.ogg",
+    "tdm/reload/eject_mag_normal": "TDM_41A/assets/minecraft/sounds/reload/eject_mag_normal.ogg",
+    "tdm/reload/insert_mag_normal": "TDM_41A/assets/minecraft/sounds/reload/insert_mag_normal.ogg",
+    "tdm/custom/dmr5": "TDM_41A/assets/minecraft/sounds/custom/dmr5.ogg",
+    "tdm/custom/shot1": "TDM_41A/assets/minecraft/sounds/custom/shot1.ogg",
+    "tdm/custom2/reverb7": "TDM_41A/assets/minecraft/sounds/custom2/reverb7.ogg",
+    "tdm/custom/gun4": "TDM_41A/assets/minecraft/sounds/custom/gun4.ogg",
+    "tdm/custom/gun5": "TDM_41A/assets/minecraft/sounds/custom/gun5.ogg",
+    "tdm/custom2/sil1": "TDM_41A/assets/minecraft/sounds/custom2/sil1.ogg",
+    "tdm/custom2/sil2": "TDM_41A/assets/minecraft/sounds/custom2/sil2.ogg",
+    "tdm/custom/sni7": "TDM_41A/assets/minecraft/sounds/custom/sni7.ogg",
+    "tdm/custom/shot3": "TDM_41A/assets/minecraft/sounds/custom/shot3.ogg",
+    "tdm/reload/eject_mag_minigun": "TDM_41A/assets/minecraft/sounds/reload/eject_mag_minigun.ogg",
+    "tdm/reload/insert_mag_minigun": "TDM_41A/assets/minecraft/sounds/reload/insert_mag_minigun.ogg",
+    "tdm/custom2/m79": "TDM_41A/assets/minecraft/sounds/custom2/m79.ogg",
+    "tdm/custom/sp2": "TDM_41A/assets/minecraft/sounds/custom/sp2.ogg",
+    "tdm/explosion/frag": "TDM_41A/assets/minecraft/sounds/explosion/frag.ogg",
+    "tdm/custom2/reverb4": "TDM_41A/assets/minecraft/sounds/custom2/reverb4.ogg",
+    "tdm/custom2/laser2": "TDM_41A/assets/minecraft/sounds/custom2/laser2.ogg",
+    "tdm/reload/insert_mag_light": "TDM_41A/assets/minecraft/sounds/reload/insert_mag_light.ogg",
+    "tdm/custom2/laser1": "TDM_41A/assets/minecraft/sounds/custom2/laser1.ogg",
+    "tdm/custom/gun1": "TDM_41A/assets/minecraft/sounds/custom/gun1.ogg",
+    "tdm/custom/dmr6": "TDM_41A/assets/minecraft/sounds/custom/dmr6.ogg",
+    "tdm/custom/gun3": "TDM_41A/assets/minecraft/sounds/custom/gun3.ogg",
+    "tdm/custom/pistol3": "TDM_41A/assets/minecraft/sounds/custom/pistol3.ogg",
+    "tdm/custom/gun2": "TDM_41A/assets/minecraft/sounds/custom/gun2.ogg",
+    "tdm/custom/sni5": "TDM_41A/assets/minecraft/sounds/custom/sni5.ogg",
+    "tdm/custom/sni4": "TDM_41A/assets/minecraft/sounds/custom/sni4.ogg",
+    "tdm/custom/gun8": "TDM_41A/assets/minecraft/sounds/custom/gun8.ogg",
+    "tdm/custom2/rocket_whip": "TDM_41A/assets/minecraft/sounds/custom2/rocket_whip.ogg",
+    "tdm/custom/dmr4": "TDM_41A/assets/minecraft/sounds/custom/dmr4.ogg",
+    "tdm/custom/gun7": "TDM_41A/assets/minecraft/sounds/custom/gun7.ogg",
+    "tdm/custom/cannon": "TDM_41A/assets/minecraft/sounds/custom/cannon.ogg",
+    "tdm/custom/rocket": "TDM_41A/assets/minecraft/sounds/custom/rocket.ogg",
+    "tdm/custom/sni6": "TDM_41A/assets/minecraft/sounds/custom/sni6.ogg",
+    "tdm/custom/sni1": "TDM_41A/assets/minecraft/sounds/custom/sni1.ogg",
+    "tdm/custom/pistol1": "TDM_41A/assets/minecraft/sounds/custom/pistol1.ogg",
+    "br/custom/p226": "BR_5B/assets/minecraft/sounds/custom/p226.ogg",
+    "br/custom/p226_far": "BR_5B/assets/minecraft/sounds/custom/p226_far.ogg",
+    "br/custom/m1911": "BR_5B/assets/minecraft/sounds/custom/m1911.ogg",
+    "br/custom/m1911_far": "BR_5B/assets/minecraft/sounds/custom/m1911_far.ogg",
+    "br/custom/44mag": "BR_5B/assets/minecraft/sounds/custom/44mag.ogg",
+    "br/custom/44mag_far": "BR_5B/assets/minecraft/sounds/custom/44mag_far.ogg",
+    "br/custom/g18": "BR_5B/assets/minecraft/sounds/custom/g18.ogg",
+    "br/custom/g18_far": "BR_5B/assets/minecraft/sounds/custom/g18_far.ogg",
+    "br/custom/spas-12": "BR_5B/assets/minecraft/sounds/custom/spas-12.ogg",
+    "br/custom/striker": "BR_5B/assets/minecraft/sounds/custom/striker.ogg",
+    "br/custom/spas-12_far": "BR_5B/assets/minecraft/sounds/custom/spas-12_far.ogg",
+    "br/custom/launch": "BR_5B/assets/minecraft/sounds/custom/launch.ogg",
+    "br/custom/groza-4": "BR_5B/assets/minecraft/sounds/custom/groza-4.ogg",
+    "br/custom/ump-45": "BR_5B/assets/minecraft/sounds/custom/ump-45.ogg",
+    "br/custom/ump-45_far": "BR_5B/assets/minecraft/sounds/custom/ump-45_far.ogg",
+    "br/custom/vector": "BR_5B/assets/minecraft/sounds/custom/vector.ogg",
+    "br/custom/vector_far": "BR_5B/assets/minecraft/sounds/custom/vector_far.ogg",
+    "br/custom/g36c": "BR_5B/assets/minecraft/sounds/custom/g36c.ogg",
+    "br/custom/g36c_far": "BR_5B/assets/minecraft/sounds/custom/g36c_far.ogg",
+    "br/custom/wt": "BR_5B/assets/minecraft/sounds/custom/wt.ogg",
+    "br/custom/smaw": "BR_5B/assets/minecraft/sounds/custom/smaw.ogg",
+    "br/custom/rorsch": "BR_5B/assets/minecraft/sounds/custom/rorsch.ogg",
+    "br/custom/n3": "BR_5B/assets/minecraft/sounds/custom/n3.ogg",
+    "br/custom/gl40": "BR_5B/assets/minecraft/sounds/custom/gl40.ogg",
+    "br/custom/bow": "BR_5B/assets/minecraft/sounds/custom/bow.ogg",
+    "br/custom/n1": "BR_5B/assets/minecraft/sounds/custom/n1.ogg",
+    "br/custom/n2": "BR_5B/assets/minecraft/sounds/custom/n2.ogg",
+    "br/custom/scar-h": "BR_5B/assets/minecraft/sounds/custom/scar-h.ogg",
+    "br/custom/shark": "BR_5B/assets/minecraft/sounds/custom/shark.ogg",
+    "br/custom/m200": "BR_5B/assets/minecraft/sounds/custom/m200.ogg",
+    "br/custom/scar-h_far": "BR_5B/assets/minecraft/sounds/custom/scar-h_far.ogg",
+    "br/custom/m249_far": "BR_5B/assets/minecraft/sounds/custom/m249_far.ogg",
+    "br/custom/pkp": "BR_5B/assets/minecraft/sounds/custom/pkp.ogg",
+    "br/custom/m249": "BR_5B/assets/minecraft/sounds/custom/m249.ogg",
+    "br/custom/p30l": "BR_5B/assets/minecraft/sounds/custom/p30l.ogg",
+    "br/custom/p30l_far": "BR_5B/assets/minecraft/sounds/custom/p30l_far.ogg",
+    "br/custom/hk416": "BR_5B/assets/minecraft/sounds/custom/hk416.ogg",
+    "br/custom/hk416_far": "BR_5B/assets/minecraft/sounds/custom/hk416_far.ogg",
+    "br/custom/rpk": "BR_5B/assets/minecraft/sounds/custom/rpk.ogg",
+    "br/custom/rpk_far": "BR_5B/assets/minecraft/sounds/custom/rpk_far.ogg",
+    "br/custom/mare": "BR_5B/assets/minecraft/sounds/custom/mare.ogg",
+    "br/custom/item_91": "BR_5B/assets/minecraft/sounds/custom/item_91.ogg",
+    "br/custom/mk11": "BR_5B/assets/minecraft/sounds/custom/mk11.ogg",
+    "br/custom/usas-12": "BR_5B/assets/minecraft/sounds/custom/usas-12.ogg",
+    "br/custom/usas-12_far": "BR_5B/assets/minecraft/sounds/custom/usas-12_far.ogg",
+    "br/custom/striker_far": "BR_5B/assets/minecraft/sounds/custom/striker_far.ogg",
+    "br/custom/ulr": "BR_5B/assets/minecraft/sounds/custom/ulr.ogg",
+    "br/custom/ulr_far": "BR_5B/assets/minecraft/sounds/custom/ulr_far.ogg",
+    "br/custom/m200_far": "BR_5B/assets/minecraft/sounds/custom/m200_far.ogg",
+    "br/custom/mare_far": "BR_5B/assets/minecraft/sounds/custom/mare_far.ogg",
+    "br/custom/pkp_far": "BR_5B/assets/minecraft/sounds/custom/pkp_far.ogg",
+    "br/custom/shark_far": "BR_5B/assets/minecraft/sounds/custom/shark_far.ogg",
+    "br/custom/item_36_close": "BR_5B/assets/minecraft/sounds/custom/item_36_close.ogg",
+    "br/custom/item_36": "BR_5B/assets/minecraft/sounds/custom/item_36.ogg",
+    "tdm/custom2/grenade_pin": "TDM_41A/assets/minecraft/sounds/custom2/grenade_pin.ogg",
+    "tdm/custom2/grenade_drop": "TDM_41A/assets/minecraft/sounds/custom2/grenade_drop.ogg"
+  }
+}

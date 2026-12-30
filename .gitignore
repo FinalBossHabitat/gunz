@@ -1,0 +1,16 @@
+/test-server/
+/dist/
+/build/
+/.gradle/
+/.idea/
+/.vscode/
+*.jar
+*.zip
+*.class
+*.log
+*.pyc
+__pycache__/
+.env
+.env.*
+*.pem
+*.key

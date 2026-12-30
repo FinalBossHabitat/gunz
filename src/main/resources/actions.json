@@ -1,0 +1,116 @@
+{
+  "baton": {
+    "fire": [
+      {
+        "key": "minecraft:entity.player.attack.sweep",
+        "volume": 1.0,
+        "pitch": 0.7,
+        "delay": 0,
+        "noise": 0.05
+      }
+    ],
+    "impact": [],
+    "bounce": [],
+    "interval": 11,
+    "speed": 1000,
+    "gravity": 0,
+    "fuse": 0,
+    "radius": 0,
+    "damage": 55,
+    "limit": 1.8,
+    "density": 1.2,
+    "drag": 1,
+    "lifetime": 1,
+    "pellets": 1,
+    "drop": [
+      [
+        2.0,
+        -0.0
+      ],
+      [
+        3.0,
+        -20.0
+      ]
+    ],
+    "blind": 20,
+    "slow": 20
+  },
+  "grenade": {
+    "fire": [
+      {
+        "key": "gunz:tdm.grenade_pin",
+        "volume": 1.0,
+        "pitch": 0.5,
+        "delay": 0,
+        "noise": 0.05
+      },
+      {
+        "key": "minecraft:entity.snowball.throw",
+        "volume": 1.0,
+        "pitch": 0.6,
+        "delay": 0,
+        "noise": 0.05
+      }
+    ],
+    "impact": [
+      {
+        "key": "gunz:tdm.explosion.frag",
+        "volume": 3.0,
+        "pitch": 1.7,
+        "delay": 0,
+        "noise": 0.05
+      },
+      {
+        "key": "gunz:tdm.explosion.frag",
+        "volume": 6.0,
+        "pitch": 1.3,
+        "delay": 0,
+        "noise": 0.05
+      },
+      {
+        "key": "gunz:tdm.reverb4",
+        "volume": 9.0,
+        "pitch": 1.5,
+        "delay": 0,
+        "noise": 0.05
+      },
+      {
+        "key": "gunz:tdm.reverb4",
+        "volume": 12.0,
+        "pitch": 1.3,
+        "delay": 0,
+        "noise": 0.05
+      }
+    ],
+    "bounce": [
+      {
+        "key": "gunz:tdm.grenade_drop1",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "delay": 0,
+        "noise": 0.0
+      },
+      {
+        "key": "gunz:tdm.grenade_drop1",
+        "volume": 1.0,
+        "pitch": 1.1,
+        "delay": 0,
+        "noise": 0.05
+      }
+    ],
+    "interval": 120,
+    "speed": 32,
+    "gravity": 10,
+    "fuse": 40,
+    "radius": 9,
+    "damage": 180,
+    "limit": 0,
+    "density": 0.1,
+    "drag": 1,
+    "lifetime": 1,
+    "pellets": 1,
+    "drop": [],
+    "blind": 20,
+    "slow": 20
+  }
+}
