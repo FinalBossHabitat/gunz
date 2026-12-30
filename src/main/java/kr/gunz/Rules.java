@@ -16,17 +16,28 @@ final class Rules {
     }
     static final int RESPAWN_TICKS=100;
     final Mode mode;
-    final int initialLives;
+    static final int TEAM_LIVES=15, HUNTER_LIVES=30, BOSS_MAX=10_000;
+    static final int HP_SCALE=5;
+    // Keep fractional damage between pellets. Only the displayed score is rounded.
+    private double bossPoints;
+    int bossScore() {return (int)Math.ceil(bossPoints-1e-8);}
+    double bossHealth() {return bossPoints/HP_SCALE;}
+    int damagePerTicket() {return blue>0?bossScore()/blue:0;}
+    boolean damageBoss(double damage) {
+        if (mode!=Mode.BOSS) throw new IllegalStateException("No boss");
+        bossPoints=Math.max(0,bossPoints-damage*HP_SCALE);
+        if (bossPoints<1e-8) bossPoints=0;
+        return bossPoints==0;
+    }
+    int finalSeconds() {return mode==Mode.TIMED && seconds>=290 && seconds<300 ? 300-seconds : 0;}
     boolean redTeam(int index) {return mode==Mode.BOSS?index==0:index%2==0;}
     boolean countsForTeam(boolean dead) {return !dead || mode!=Mode.BR;}
     int respawnSeconds(long now,long reviveAt) {return Math.max(0,(int)((reviveAt-now+19)/20));}
     int red, blue, seconds;
-    Rules(Mode mode) { this(mode,2); }
-    Rules(Mode mode,int players) {
+    Rules(Mode mode) {
         this.mode = mode;
-        if (mode==Mode.LIVES) red=blue=20;
-        initialLives=Math.max(3,players-1);
-        if (mode==Mode.BOSS) {red=1;blue=initialLives;}
+        if (mode==Mode.LIVES) red=blue=TEAM_LIVES;
+        if (mode==Mode.BOSS) {red=1;blue=HUNTER_LIVES;bossPoints=BOSS_MAX;}
     }
     void recordDeath(boolean redDied) {
         if (mode==Mode.LIVES || mode==Mode.BOSS) {
@@ -38,9 +49,9 @@ final class Rules {
     String objective() {
         return switch(mode) {
             case TDM -> "20점 선취 · 5분";
-            case LIVES -> "팀 생명 20 · 생명 소진 시 패배";
+            case LIVES -> "팀 생명 "+TEAM_LIVES+" · 생명 소진 시 패배";
             case TIMED -> "시간제 · 5분간 최다 처치";
-            case BOSS -> "보스 1명 · 헌터 공유 생명 "+initialLives;
+            case BOSS -> "보스 체력 "+BOSS_MAX+" · 헌터 공유 생명 "+HUNTER_LIVES;
             case BR -> "상자를 보고 F로 무기 교체";
         };
     }
@@ -51,7 +62,7 @@ final class Rules {
             return seconds >= 600 ? "무승부" : null;
         }
         if (mode==Mode.BOSS) {
-            if (red<=0 || reds==0) return "헌터";
+            if (bossPoints<=0 || red<=0 || reds==0) return "헌터";
             if (blue<=0 || blues==0) return "보스";
             return null;
         }
@@ -85,6 +96,7 @@ final class Rules {
             if (this==PISTOL) return null;
             return "tdm/"+(bossMode?(red?"boss_":"hunter_"):(red?"red_":"blue_"))+role;
         }
+        int jumpAmplifier() {return this==ASSASSIN?1:0;}
         int hp(boolean boss) {return boss?100:health;}
         double pace(boolean boss) {return speed*(boss?1.15:1);}
     }

@@ -16,7 +16,7 @@ final class Combat {
     static Strike resolve(Rules.Gun gun, Zone zone, boolean ally,double distance,double scale) {
         var s=gun.spec;
         if (ally) return new Strike(-s.healing(),0,0,s.absorption(),s.absorptionTicks());
-        double amount=s.scaledDamage(distance)*scale*(zone==Zone.HEAD?1.5:1)/5;
+        double amount=s.scaledDamage(distance)*scale*(zone==Zone.HEAD?1.5:1)/Rules.HP_SCALE;
         return new Strike(amount,zone==Zone.HEAD?s.blind():0,zone==Zone.FEET?s.slow():0,0,0);
     }
     // Original potion.mcfunction sums every damage threshold reached in one tick.
@@ -27,7 +27,7 @@ final class Combat {
         void hit(double damage) { pending+=damage; }
         void reset() { pending=0;ticks=0; }
         boolean canRecover() {
-            int originalHP=(int)Math.round(pending*5);
+            int originalHP=(int)Math.round(pending*Rules.HP_SCALE);
             for (int i=0;i<THRESHOLDS.length && originalHP>=THRESHOLDS[i];i++) ticks+=20+i*8;
             pending=0;
             if (ticks==0) return true;

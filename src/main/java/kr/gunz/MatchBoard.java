@@ -24,13 +24,13 @@ final class MatchBoard {
         t.setOption(Team.Option.COLLISION_RULE,Team.OptionStatus.NEVER);
         return t;
     }
-    void enter(Player p,boolean isRed) {
+    void enter(Player p,boolean isRed,int health) {
         (isRed?red:blue).addEntry(p.getName());
         p.setScoreboard(board);
-        update(p,0,false);
+        update(p,0,health);
     }
-    void update(Player p,int score,boolean dead) {
-        hp.getScore(p.getName()).setScore(dead?0:(int)Math.ceil(p.getHealth()));
+    void update(Player p,int score,int health) {
+        hp.getScore(p.getName()).setScore(health);
         kills.getScore(p.getName()).setScore(score);
     }
     void leave(Player p,Scoreboard previous) {

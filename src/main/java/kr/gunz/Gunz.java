@@ -456,7 +456,7 @@ public final class Gunz extends JavaPlugin implements Listener {
             redBase=hub.team(arenaId,true); blueBase=hub.team(arenaId,false);
             if (!safe(redBase) || !safe(blueBase)) { s.sendMessage("TDM #"+arenaId+" 스폰 지형 확인 필요"); return; }
         }
-        roundTicks=0; game=new Rules(mode,players.size());
+        roundTicks=0; game=new Rules(mode);
         if (!practice && !br()) board=new MatchBoard(bossMode());
         for (int i=0;i<players.size();i++) {
             Player p=players.get(i); Member m=members.get(p);
@@ -469,7 +469,7 @@ public final class Gunz extends JavaPlugin implements Listener {
             }
             if (!spawn(p,m,br()?spawns.get(i):m.red?redBase:blueBase)) { stop("이동 실패"); return; }
             if (board!=null) {
-                board.enter(p,m.red);
+                board.enter(p,m.red,displayHealth(p,m));
                 p.sendMessage("전장 #"+arenaId+" · "+(bossMode()?(m.red?"보스":"헌터"):(m.red?"RED":"BLUE"))+
                     " · "+m.kit.title+" · "+m.gun.weapon().substring(4).toUpperCase(Locale.ROOT));
             }
@@ -484,7 +484,7 @@ public final class Gunz extends JavaPlugin implements Listener {
         }
         Rules round=game;
         if (bossMode()) {
-            bossBar=BossBar.bossBar(Component.text("보스 · "+players.getFirst().getName()),1f,BossBar.Color.PURPLE,BossBar.Overlay.PROGRESS);
+            bossBar=BossBar.bossBar(bossTitle(players.getFirst()),1f,BossBar.Color.PURPLE,BossBar.Overlay.PROGRESS);
             players.forEach(p->p.showBossBar(bossBar));
         }
         fn(br()?"br/start":bossMode()?"tdm/boss":"tdm/start");
@@ -583,6 +583,7 @@ public final class Gunz extends JavaPlugin implements Listener {
         m.shield=tick+50;
         if (!practice && !br()) {
             attributes(p,m,true);
+            refreshJump(p,m);
             if (bossMode() && m.red) p.setGlowing(true);
         }
         p.setHealth(p.getMaxHealth()); p.setFoodLevel(20); p.setFallDistance(0);
@@ -628,7 +629,8 @@ public final class Gunz extends JavaPlugin implements Listener {
     private void stop(String result) {
         if (game!=null && !practice) {
             fn("end");
-            if (!br()) result+=" · "+(bossMode()?"보스 / 헌터":"RED / BLUE")+" "+game.red+" : "+game.blue;
+            if (bossMode()) result+=" · 보스 체력 "+game.bossScore()+" · 헌터 생명 "+game.blue;
+            else if (!br()) result+=" · RED / BLUE "+game.red+" : "+game.blue;
         }
         announce(result);
         if (game!=null && !practice) {
@@ -663,25 +665,56 @@ public final class Gunz extends JavaPlugin implements Listener {
         m.armor.hp=0;
         m.applied.forEach((type,end)->{
             var effect=p.getPotionEffect(type);
-            if (effect!=null && effect.getAmplifier()==0 && end>=tick && effect.getDuration()<=end-tick+2)
+            int level=type==PotionEffectType.JUMP_BOOST?m.kit.jumpAmplifier():0;
+            if (effect!=null && !effect.isInfinite() && effect.getAmplifier()==level && end>=tick && effect.getDuration()<=end-tick+2)
                 p.removePotionEffect(type);
         });
         m.applied.clear();
+    }
+    private void refreshJump(Player p,Member m) {
+        var type=PotionEffectType.JUMP_BOOST;
+        int level=m.kit.jumpAmplifier();
+        var active=p.getPotionEffect(type);
+        // Leave other plugins' jump effects alone. A short duration also bounds crash residue.
+        if (active!=null && (!m.applied.containsKey(type) || active.isInfinite() ||
+            active.getAmplifier()!=level || active.getDuration()>m.applied.get(type)-tick+2)) {
+            m.applied.remove(type);
+            return;
+        }
+        if (p.addPotionEffect(new PotionEffect(type,100,level,false,false,false))) m.applied.put(type,tick+100);
     }
     private void afflict(Player p,Member m,PotionEffectType type,int ticks) {
         if (ticks<=0 || (p.hasPotionEffect(type) && !m.applied.containsKey(type))) return;
         if (p.addPotionEffect(new PotionEffect(type,ticks,0,false,false,true))) m.applied.put(type,tick+ticks);
     }
+    private int displayHealth(Player p,Member m) {
+        if (m.dead) return 0;
+        return bossMode() && m.red ? game.bossScore() : (int)Math.ceil(p.getHealth());
+    }
+    private Component bossTitle(Player boss) {
+        return Component.text("보스 · "+boss.getName()+" · "+game.bossScore()+" / "+Rules.BOSS_MAX);
+    }
     private void hit(Player p,double amount,Player shooter) {
         Member m=members.get(p);
-        if (m.dead || tick<m.shield) return;
+        if (m==null || m.dead || tick<m.shield || amount<=0) return;
+        boolean boss=bossMode() && m.red;
         var attacker=members.get(shooter);
-        if (attacker!=null && shooter!=p) attacker.dealt+=Math.min(amount,p.getHealth()+m.armor.remaining(tick));
+        if (attacker!=null && shooter!=p) attacker.dealt+=Math.min(amount,(boss?game.bossHealth():p.getHealth())+m.armor.remaining(tick));
         amount=m.armor.absorb(amount,tick);
         if (amount<=0) return;
-        if (!br() && !practice && !(bossMode() && m.red)) m.injury.hit(amount);
-        if (p.getHealth()>amount) {
-            p.setHealth(p.getHealth()-amount);
+        boolean lethal;
+        if (boss) {
+            lethal=game.damageBoss(amount);
+            if (bossBar!=null) {
+                bossBar.name(bossTitle(p));
+                bossBar.progress((float)game.bossScore()/Rules.BOSS_MAX);
+            }
+        } else {
+            if (!br() && !practice) m.injury.hit(amount);
+            lethal=amount>=p.getHealth();
+            if (!lethal) p.setHealth(p.getHealth()-amount);
+        }
+        if (!lethal) {
             p.playSound(p.getLocation(),"entity.player.hurt",1,1); return;
         }
         unzoom(p,m);
@@ -718,10 +751,9 @@ public final class Gunz extends JavaPlugin implements Listener {
         }
         if (!br() && !practice) for (var e:members.entrySet()) {
             Player p=e.getKey();Member m=e.getValue();
-            if (board!=null && tick%5==0) board.update(p,m.kills,m.dead);
-            if (bossMode() && m.red && bossBar!=null)
-                bossBar.progress((float)Math.clamp(p.getHealth()/p.getMaxHealth(),0,1));
+            if (board!=null && tick%5==0) board.update(p,m.kills,displayHealth(p,m));
             if (!m.dead) {
+                if (tick%60==0) refreshJump(p,m);
                 if (!(bossMode() && m.red) && m.injury.canRecover() && p.getHealth()<p.getMaxHealth())
                     p.setHealth(Math.min(p.getMaxHealth(),p.getHealth()+.2));
                 continue;
@@ -740,6 +772,11 @@ public final class Gunz extends JavaPlugin implements Listener {
         }
         if (++roundTicks%20==0) {
             game.seconds++;
+            int remaining=game.finalSeconds();
+            if (remaining>0) for (Player player:members.keySet()) {
+                player.playSound(player.getLocation(),"block.note_block.pling",1,1);
+                if (remaining<=3) player.playSound(player.getLocation(),"block.note_block.snare",1,1);
+            }
             if (br()) for (Player p:new ArrayList<>(members.keySet())) {
                 Member m=members.get(p); if (m.dead) continue;
                 Location l=p.getLocation();
@@ -773,7 +810,7 @@ public final class Gunz extends JavaPlugin implements Listener {
             if (p.getInventory().getHeldItemSlot()==m.selected && m.gun.continued(tick,p.hasActiveItem())) fire(p,m);
             if (tick%4!=0) continue;
             String hud=practice?"§e훈련 §f"+hits+" / "+shots+"발 · "+(shots==0?0:100*hits/shots)+"%"+(range==null?"":range.hud(tick)):br()?(p.getScoreboardTags().contains("gz_out")?"§c위험 ":"")+"BR · 반경 "+game.radius()+"m · 중심 "+center.getBlockX()+", "+center.getBlockZ()+" · "+(600-game.seconds)+"초":
-                bossMode()?(m.red?"§d보스":"§b헌터")+" §f· 헌터 생명 "+game.blue:
+                bossMode()?(m.red?"§d보스":"§b헌터")+" §f· 헌터 생명 "+game.blue+" · D/T "+game.damagePerTicket():
                 (m.red?"§cRED":"§9BLUE")+" §f"+game.red+" : "+game.blue+(game.mode==Rules.Mode.LIVES?" · 남은 생명":" · "+(300-game.seconds)+"초");
             if (!practice && !br()) hud+=" · "+m.kills+"킬 "+m.deaths+"데스";
             if (br() && !m.gun.aiming) hud+=supplies.hint(p.getX(),p.getY(),p.getZ());
