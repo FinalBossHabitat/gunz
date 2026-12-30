@@ -23,6 +23,31 @@ with open('gunz_flat/session.lock','rb') as f:
         raise SystemExit(1)
 LOCK
 fi
+# A staged plugin is installed only after the previous Paper instance releases its world.
+if [ -f .gunz-pending/Gunz.jar ]; then
+    python3 - <<'UPDATE'
+from pathlib import Path
+import fcntl,shutil,subprocess,zipfile
+pending=Path('.gunz-pending/Gunz.jar')
+live=Path('plugins/Gunz.jar')
+backup=pending.with_name('previous.jar')
+with open('gunz_flat/session.lock','rb') as lock:
+    fcntl.lockf(lock,fcntl.LOCK_SH | fcntl.LOCK_NB)
+    with zipfile.ZipFile(pending) as archive:
+        if archive.testzip() or 'kr/gunz/Gunz.class' not in archive.namelist():
+            raise SystemExit('Gunz 업데이트 파일 오류')
+    if live.read_bytes()!=pending.read_bytes():
+        if live.read_bytes()!=backup.read_bytes():
+            raise SystemExit('Gunz.jar 변경 감지. .gunz-pending의 이전 버전을 확인하세요.')
+        tmp=live.with_suffix('.installing')
+        shutil.copy2(pending,tmp)
+        subprocess.run(['cmp',pending,tmp],check=True)
+        tmp.replace(live)
+    subprocess.run(['cmp',pending,live],check=True)
+    pending.unlink()
+    print('Gunz 플러그인 업데이트 완료')
+UPDATE
+fi
 valid_java() {
     [ -x "$1" ] && "$1" --list-modules 2>/dev/null | grep -q '^jdk.security.auth@25\.'
 }

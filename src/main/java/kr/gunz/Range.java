@@ -49,23 +49,24 @@ final class Range implements AutoCloseable {
     String hud(long tick) { return (active()?drill.summary(tick):" §6처치 "+kills)+(tick<until?" §f"+last:""); }
     void report(Dummy d,Combat.Zone zone,double amount,double meters,long tick) {
         if (d.hp<=0) {kills++;if (active()) drill.kills++;}
-        String extra=d.hp<=0?" §c처치":d.ally?" §b회복":d.blind>tick?" §8실명":d.slow>tick?" §9둔화":"";
+        String extra=d.hp<=0?" §c처치":d.ally?" §b회복":d.marked>tick?" §e표식":d.blind>tick?" §8실명":d.slow>tick?" §9둔화":"";
         last=String.format(Locale.ROOT,"%s %.1f · %.0fm%s",zone.label,Math.abs(amount),meters,extra);
         until=tick+35;
     }
     double impact(Location start,Vector dir,double step,Rules.Gun gun,double traveled,double padding,
-                   boolean explosive,long tick,Player player,Set<Dummy> healed) {
+                   boolean explosive,long tick,Player player,Set<Dummy> healed,Set<Dummy> passed) {
         Dummy nearest=null;
         Vector point=null;
         double distance=step;
         for (var d:targets) {
-            if (d.hp<=0 || d.world!=start.getWorld()) continue;
+            if (d.hp<=0 || passed.contains(d) || d.world!=start.getWorld()) continue;
             var hit=d.bounds().expand(padding).rayTrace(start.toVector(),dir,distance);
             if (hit!=null) {
                 nearest=d;point=hit.getHitPosition();distance=point.distance(start.toVector());
             }
         }
         if (nearest==null) return -1;
+        passed.add(nearest);
         start.setX(point.getX());start.setY(point.getY());start.setZ(point.getZ());
         if (!explosive && (!nearest.ally || healed.add(nearest))) nearest.strike(gun,Combat.Zone.at(point.getY()-81,1.62),traveled+distance,1,tick);
         player.spawnParticle(Particle.CRIT,start,6,.08,.08,.08,.02);
@@ -95,7 +96,7 @@ final class Range implements AutoCloseable {
         final Combat.Shield armor=new Combat.Shield();
         TextDisplay label;
         double x,hp,phase;
-        long blind,slow,resetAt,fireAt;
+        long blind,slow,marked,resetAt,fireAt;
         Vector mark;
         void attack(long tick) {
             if (hp<=0 || blind>tick || trainee.getWorld()!=world) {
@@ -149,13 +150,15 @@ final class Range implements AutoCloseable {
         }
         BoundingBox bounds() { return new BoundingBox(x-.31,81,z-.24,x+.31,82.83,z+.24); }
         void reset() {
-            hp=ally?5:20;mark=null;blind=slow=resetAt=0;armor.hp=0;update(0);
+            hp=ally?5:20;mark=null;marked=blind=slow=resetAt=0;armor.hp=0;update(0);
         }
         void update(long tick) {
             String title=ally?"§b아군":moving?"§c이동":"§c고정";
             String status=hp<=0?"§7재배치":String.format(Locale.ROOT,"§f%.1f / 20",hp);
             if (armor.remaining(tick)>0) status+=" §6+"+(int)armor.hp;
             if (mark!=null && hp>0 && blind<=tick) status+=" §c⚠";
+            for (Display part:parts) if (part!=label && part.isGlowing()!=(marked>tick)) part.setGlowing(marked>tick);
+            if (marked>tick) status+=" §e표식";
             if (blind>tick) status+=" §7실명";
             if (slow>tick) status+=" §9둔화";
             label.setText(title+"  "+status);
@@ -164,7 +167,7 @@ final class Range implements AutoCloseable {
             if (resetAt>0 && tick>=resetAt) {
                 reset();if (active()) fireAt=tick+drill.delay()+drill.warning();
             }
-            if (tick==blind || tick==slow || tick==armor.expires) update(tick);
+            if (tick==marked || tick==blind || tick==slow || tick==armor.expires) update(tick);
             if (moving && hp>0) {
                 phase+=tick<slow?.021:.043;
                 double next=base+3.15*Math.sin(phase);
@@ -174,7 +177,8 @@ final class Range implements AutoCloseable {
         }
         void strike(Rules.Gun gun,Combat.Zone zone,double meters,double scale,long tick) {
             var effect=Combat.resolve(gun,zone,ally,meters,scale);
-            if (effect.amount()==0 || hp<=0) return;
+            if ((effect.amount()==0 && effect.glow()==0) || hp<=0) return;
+            if (effect.glow()>0) marked=tick+effect.glow();
             if (effect.blind()>0) blind=tick+effect.blind();
             if (effect.slow()>0) slow=tick+effect.slow();
             armor.grant(effect,tick);

@@ -52,11 +52,26 @@ with tempfile.TemporaryDirectory() as tmp:
     lock.write_bytes(b'world')
     def launch():
         return subprocess.run(['sh','start.sh'],cwd=root,text=True,capture_output=True,timeout=5)
+    import zipfile
+    pending=root/'.gunz-pending/Gunz.jar'
+    plugin=root/'plugins/Gunz.jar'
+    plugin.parent.mkdir()
+    pending.parent.mkdir()
+    plugin.write_bytes(b'old')
+    pending.with_name('previous.jar').write_bytes(b'old')
+    with zipfile.ZipFile(pending,'w') as z:
+        z.writestr('kr/gunz/Gunz.class',b'test')
+    new=pending.read_bytes()
     with lock.open('r+b') as handle:
         fcntl.lockf(handle,fcntl.LOCK_EX)
         result=launch()
         assert result.returncode and 'localhost' in result.stderr and 'launched' not in result.stdout
+    assert pending.exists() and plugin.read_bytes()==b'old'
+    plugin.write_bytes(b'other')
+    assert launch().returncode and plugin.read_bytes()==b'other'
+    plugin.write_bytes(b'old')
     assert lock.read_bytes()==b'world' and 'launched' in launch().stdout
+    assert not pending.exists() and plugin.read_bytes()==new
     if shutil.which('flock'):
         with (root/'.gunz-start.lock').open('a') as handle:
             fcntl.flock(handle,fcntl.LOCK_EX)

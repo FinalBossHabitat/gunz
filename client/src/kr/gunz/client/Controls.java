@@ -69,13 +69,25 @@ public final class Controls {
     static float retainedYaw(float view,float lag,float factor) {
         return view-factor*(float)Math.IEEEremainder(view-lag,360f);
     }
+    private static final Motion motion=new Motion();
+    private static String displayed="";
+    public static net.minecraft.client.resources.model.cuboid.ItemTransform animate(
+            net.minecraft.client.resources.model.cuboid.ItemTransform pose,
+            net.minecraft.client.renderer.item.ItemStackRenderState state) {
+        if (state!=motion.hand) return pose;
+        var player=Minecraft.getInstance().player;
+        if (player==null) return pose;
+        return motion.frame(pose,displayed,player.onGround()?player.getDeltaMovement().horizontalDistance():0,System.nanoTime());
+    }
     static boolean hip(String id) {
         return id.startsWith("gunz:tdm/") && !id.endsWith("_aim") && !id.endsWith("_reload");
     }
     public static void stabilize(FirstPersonHandsAndItemsRenderState state) {
-        if (state.mainHandItem==null) return;
+        if (state.mainHandItem==null) {motion.clear();return;}
         var id=model(state.mainHandItem);
-        if (!isGun(id)) return;
+        if (!isGun(id)) {motion.clear();return;}
+        motion.hand=state.mainHandRenderState;
+        displayed=id;
         // WeaponMechanics Cancel.Arm_Swing_Animation. Affect only the rendered main hand.
         if (hip(id)) {
             if (state.attackHand==net.minecraft.world.InteractionHand.MAIN_HAND) state.attackHand=null;
@@ -84,9 +96,13 @@ public final class Controls {
             state.yBob=state.viewYRot;
             return;
         }
-        float factor=id.endsWith("_aim")?0:.25f;
+        float factor=id.endsWith("_aim")?.045f:.25f;
         state.xBob=state.viewXRot-factor*(state.viewXRot-state.xBob);
         state.yBob=retainedYaw(state.viewYRot,state.yBob,factor);
+        if (id.endsWith("_aim")) {
+            state.yBob=state.viewYRot+Math.clamp(state.yBob-state.viewYRot,-.75f,.75f);
+            state.xBob=state.viewXRot+Math.clamp(state.xBob-state.viewXRot,-.75f,.75f);
+        }
     }
     public static double movement(AbstractClientPlayer player,double speed) {
         return player==Minecraft.getInstance().player && aiming()?.1:speed;

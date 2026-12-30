@@ -44,6 +44,7 @@ public final class Gunz extends JavaPlugin implements Listener {
     private Rules.Settings settings=Rules.Settings.DEFAULT;
     private int countdown;
     private boolean practice;
+    private Opponent bot;
     private int shots,hits;
     private Range range;
     private Supplies supplies;
@@ -100,7 +101,8 @@ public final class Gunz extends JavaPlugin implements Listener {
         var m=members.get(p);
         // The FPS module fixes movement at .1 while scoped. Vanilla sees the role's real pace.
         boolean classSpeed=m!=null && game!=null && !practice && !br() && !(zoom>1 && fps.contains(p.getUniqueId()));
-        float base=classSpeed?(float)m.kit.pace(bossMode() && m.red):0;
+        double basePace=classSpeed?m.kit.pace(bossMode() && m.red):.1;
+        float base=m==null?0:(float)(basePace*(zoom>1 && fps.contains(p.getUniqueId())?1:1-Handling.penalty(m.weight)));
         try { ZoomView.send(p,zoom,base); }
         catch (ReflectiveOperationException | LinkageError e) {
             if (!warnedZoom) {
@@ -191,6 +193,7 @@ public final class Gunz extends JavaPlugin implements Listener {
     private void select(Player p,boolean maps,int slot,boolean right) {
         if (!p.isOnline()) return;
         p.closeInventory();
+        if (slot==29 && !maps) {solo(p,Rules.Mode.TDM);return;}
         if (!maps && (slot==Rules.Settings.RESET || slot>=Rules.Settings.LIVES && slot<=Rules.Settings.HUNTERS)) {
             if (!p.hasPermission("gunz.admin")) return;
             if (game!=null || !members.isEmpty()) {
@@ -240,7 +243,12 @@ public final class Gunz extends JavaPlugin implements Listener {
         p.setGameMode(GameMode.SPECTATOR);
         p.teleport(dest); p.sendMessage("둘러보기 · /gunz leave 로 로비 복귀");
     }
-    private void queue(Player p,Rules.Mode mode,boolean solo) {
+    private void solo(Player p,Rules.Mode mode) {
+        if (game!=null || !members.isEmpty()) {p.sendMessage("먼저 /gunz leave 로 복귀하세요.");return;}
+        queue(p,mode,false,true);
+    }
+    private void queue(Player p,Rules.Mode mode,boolean solo) {queue(p,mode,solo,false);}
+    private void queue(Player p,Rules.Mode mode,boolean solo,boolean withBot) {
         if (game!=null || members.containsKey(p) || members.size()>=16 ||
                 (!members.isEmpty() && (solo || waiting!=mode))) {
             p.sendMessage("진행 중인 경기 또는 대기열이 있습니다. /gunz status"); return;
@@ -256,7 +264,9 @@ public final class Gunz extends JavaPlugin implements Listener {
         m.secondary=secondaries.getOrDefault(p.getUniqueId(),0);
         m.variant=variants.getOrDefault(p.getUniqueId(),0);
         members.put(p,m);
-        if (solo) { start(p,mode); if (game==null) leave(p); return; }
+        if (withBot) bot=new Opponent(this,p,gun(Rules.Kit.ASSAULT),gear(Material.PAPER,"tdm/hk416"),
+            gear(Material.BLUE_WOOL,Rules.Kit.ASSAULT.helmet(false)));
+        if (solo || withBot) { start(p,mode); if (game==null) leave(p); return; }
         if (TeamLobby.enabled(mode)) {
             var world=Hub.world("tdm");
             if (world==null || !p.teleport(new Location(world,.5,22,.5,180,0))) {
@@ -290,7 +300,8 @@ public final class Gunz extends JavaPlugin implements Listener {
         final Map<PotionEffectType,Long> applied=new HashMap<>();
         Rules.Kit kit=Rules.Kit.ASSAULT;
         boolean upgraded;
-        int variant,secondary,kills,deaths;
+        int variant,secondary,kills,deaths,weight;
+        final Map<PotionEffectType,Integer> levels=new HashMap<>();
         final org.bukkit.scoreboard.Scoreboard previousBoard;
         double dealt;
         TeamRoom room;
@@ -358,6 +369,7 @@ public final class Gunz extends JavaPlugin implements Listener {
             for (var k:Rules.Kit.values()) if (k!=Rules.Kit.PISTOL && k.name().equalsIgnoreCase(args[1]))
                 return Arrays.stream(k.guns).filter(g->g.startsWith(args[2])).toList();
         }
+        if (args.length==2 && args[0].equalsIgnoreCase("bot")) return List.of("tdm","lives","timed");
         if (args.length==2 && args[0].equalsIgnoreCase("join"))
             return List.of("tdm","lives","timed","boss","br").stream().filter(k->k.startsWith(args[1])).toList();
         if (args.length==2 && args[0].equalsIgnoreCase("weapon")) {
@@ -365,7 +377,7 @@ public final class Gunz extends JavaPlugin implements Listener {
             return profiles.keySet().stream().map(k->k.replace("tdm/",""))
                 .filter(k->k.startsWith(prefix)).toList();
         }
-        if (args.length==1) return List.of("menu","practice","drill","weapon","keys","grenade","melee","stats","join","class","status","leave","reload")
+        if (args.length==1) return List.of("menu","practice","bot","drill","weapon","keys","grenade","melee","stats","join","class","status","leave","reload")
             .stream().filter(k->k.startsWith(args[0].toLowerCase(Locale.ROOT))).toList();
         return List.of();
     }
@@ -426,6 +438,12 @@ public final class Gunz extends JavaPlugin implements Listener {
             }
             return true;
         }
+        if (p!=null && cmd.equals("bot")) {
+            String option=a.length<2?"tdm":a[1].toLowerCase(Locale.ROOT);
+            if (a.length>2 || !List.of("tdm","timed","lives").contains(option)) p.sendMessage("/gunz bot [tdm|timed|lives]");
+            else solo(p,Rules.Mode.valueOf(option.toUpperCase(Locale.ROOT)));
+            return true;
+        }
         if (p!=null && cmd.equals("practice")) { queue(p,Rules.Mode.TDM,true); return true; }
         if (installing) { s.sendMessage("전장 설치 진행 중"); return true; }
         if (cmd.equals("status")) {
@@ -482,7 +500,7 @@ public final class Gunz extends JavaPlugin implements Listener {
     }
     private void start(CommandSender s, Rules.Mode mode) {
         List<Player> players=new ArrayList<>(members.keySet());
-        if (players.size()<(practice?1:2) || players.stream().anyMatch(p -> !empty(p) || p.isDead())) {
+        if (players.size()<(practice || bot!=null?1:2) || players.stream().anyMatch(p -> !empty(p) || p.isDead())) {
             s.sendMessage("빈 인벤토리의 참가자가 2명 이상 필요합니다."); return;
         }
         boolean teamLobby=TeamLobby.enabled(mode) && players.size()>1;
@@ -550,6 +568,10 @@ public final class Gunz extends JavaPlugin implements Listener {
         }
         playTimeWarning();
         Rules round=game;
+        if (bot!=null) {
+            if (!stepBot()) return;
+            announce("§bBLUE BOT §f· ! 표시 후 사격합니다. 옆으로 이동해 피하세요.");
+        }
         if (bossMode()) {
             bossBar=BossBar.bossBar(bossTitle(players.getFirst()),1f,BossBar.Color.PURPLE,BossBar.Overlay.PROGRESS);
             players.forEach(p->p.showBossBar(bossBar));
@@ -634,6 +656,16 @@ public final class Gunz extends JavaPlugin implements Listener {
         }
     }
     private static final NamespacedKey CLASS_STAT=new NamespacedKey("gunz","class_stat");
+    private static final NamespacedKey WEIGHT=new NamespacedKey("gunz","weapon_weight");
+    private void weight(Player p,Member m,int next) {
+        if (m.weight==next) return;
+        var attribute=p.getAttribute(Attribute.MOVEMENT_SPEED);
+        if (attribute.getModifier(WEIGHT)!=null) attribute.removeModifier(WEIGHT);
+        m.weight=next;
+        if (next>1) attribute.addTransientModifier(new AttributeModifier(WEIGHT,-Handling.penalty(next),
+            AttributeModifier.Operation.MULTIPLY_SCALAR_1));
+        syncFov(p,m.gun!=null && m.gun.aiming?m.gun.profile.zoom():1);
+    }
     private void attributes(Player p,Member m,boolean apply) {
         for (var type:List.of(Attribute.MAX_HEALTH,Attribute.MOVEMENT_SPEED)) {
             var attr=Objects.requireNonNull(p.getAttribute(type));
@@ -681,8 +713,10 @@ public final class Gunz extends JavaPlugin implements Listener {
         if (bossBar!=null) p.hideBossBar(bossBar);
         if (board!=null) board.leave(p,m.previousBoard);
         if (bossMode() && m.red) p.setGlowing(m.previousGlow);
+        weight(p,m,0);
         attributes(p,m,false);
         if (members.isEmpty()) {
+            if (bot!=null) {bot.remove();bot=null;}
             clearDrops();
             clearThrows();
             waiting=null; countdown=0;
@@ -721,16 +755,18 @@ public final class Gunz extends JavaPlugin implements Listener {
         game=null;bossBar=null;board=null;
     }
     private List<String> standings() {
-        return members.entrySet().stream().filter(e->!e.getValue().spectator).sorted(Comparator.<Map.Entry<Player,Member>>comparingInt(e->e.getValue().kills)
+        var lines=new ArrayList<>(members.entrySet().stream().filter(e->!e.getValue().spectator).sorted(Comparator.<Map.Entry<Player,Member>>comparingInt(e->e.getValue().kills)
             .thenComparingDouble(e->e.getValue().dealt).reversed()).map(e->{
                 var m=e.getValue();
                 String team=br()?"":bossMode()?(m.red?"§d보스 ":"§b헌터 "):(m.red?"§cRED ":"§9BLUE ");
                 return team+e.getKey().getName()+" §f"+m.kills+"킬 "+m.deaths+"데스 · 피해 "+Math.round(m.dealt);
-            }).toList();
+            }).toList());
+        if (bot!=null) lines.add("§9BLUE BOT §f"+bot.kills+"킬 "+bot.deaths+"데스 · 피해 "+Math.round(bot.dealt));
+        return lines;
     }
     private void check() {
         if (game==null || practice) return;
-        int r=0,b=0; String last="";
+        int r=0,b=bot==null?0:1; String last="";
         for (var e:members.entrySet()) if (!e.getValue().spectator && game.countsForTeam(e.getValue().dead)) {
             if (e.getValue().red) r++; else b++;
             last=e.getKey().getName();
@@ -742,11 +778,11 @@ public final class Gunz extends JavaPlugin implements Listener {
         m.armor.hp=0;
         m.applied.forEach((type,end)->{
             var effect=p.getPotionEffect(type);
-            int level=type==PotionEffectType.JUMP_BOOST?m.kit.jumpAmplifier():0;
+            int level=type==PotionEffectType.JUMP_BOOST?m.kit.jumpAmplifier():m.levels.getOrDefault(type,0);
             if (effect!=null && !effect.isInfinite() && effect.getAmplifier()==level && end>=tick && effect.getDuration()<=end-tick+2)
                 p.removePotionEffect(type);
         });
-        m.applied.clear();
+        m.applied.clear();m.levels.clear();
     }
     private void refreshJump(Player p,Member m) {
         var type=PotionEffectType.JUMP_BOOST;
@@ -761,8 +797,13 @@ public final class Gunz extends JavaPlugin implements Listener {
         if (p.addPotionEffect(new PotionEffect(type,100,level,false,false,false))) m.applied.put(type,tick+100);
     }
     private void afflict(Player p,Member m,PotionEffectType type,int ticks) {
+        afflict(p,m,type,ticks,0);
+    }
+    private void afflict(Player p,Member m,PotionEffectType type,int ticks,int level) {
         if (ticks<=0 || (p.hasPotionEffect(type) && !m.applied.containsKey(type))) return;
-        if (p.addPotionEffect(new PotionEffect(type,ticks,0,false,false,true))) m.applied.put(type,tick+ticks);
+        if (p.addPotionEffect(new PotionEffect(type,ticks,level,false,false,true))) {
+            m.applied.put(type,tick+ticks);m.levels.put(type,level);
+        }
     }
     private int displayHealth(Player p,Member m) {
         if (m.dead) return 0;
@@ -795,6 +836,7 @@ public final class Gunz extends JavaPlugin implements Listener {
             p.playSound(p.getLocation(),"entity.player.hurt",1,1); return;
         }
         unzoom(p,m);
+        weight(p,m,0);
         m.deaths++;
         if (attacker!=null && shooter!=p) attacker.kills++;
         if (br()) {
@@ -802,13 +844,41 @@ public final class Gunz extends JavaPlugin implements Listener {
             announce(p.getName()+" 탈락");
         } else {
             game.recordDeath(m.red);
-            announce((shooter==null?"전장":shooter.getName())+" §7→ §f"+p.getName());
+            announce((shooter==null?(bot==null?"전장":"BOT"):shooter.getName())+" §7→ §f"+p.getName());
             m.dead=true;
             check();
             if (game!=null && members.get(p)==m) enterRoom(p,m,false);
             return;
         }
         check();
+    }
+    private boolean stepBot() {
+        var enemy=bot;
+        var p=enemy.player;
+        var m=members.get(p);
+        try {
+            double damage=enemy.step(tick,m.dead,blueBase);
+            if (damage>0 && tick>=m.shield) {
+                enemy.dealt+=Math.min(damage,p.getHealth()+m.armor.remaining(tick));
+                if (damage>=p.getHealth()+m.armor.remaining(tick)) enemy.kills++;
+                hit(p,damage,null);
+            }
+        } catch (RuntimeException ex) {
+            getLogger().log(java.util.logging.Level.WARNING,"BOT",ex);
+            stop("봇 이동 실패 · 다른 전장을 선택하세요.");
+        }
+        return game!=null;
+    }
+    private void hitBot(Player p,Member m,Rules.Gun gun,Combat.Zone zone,double distance,double scale) {
+        if (bot==null || bot.body==null) return;
+        var strike=Combat.resolve(gun,zone,false,distance,scale);
+        m.dealt+=Math.min(bot.hp,strike.amount());
+        if (bot.hurt(strike,tick)) {
+            m.kills++;
+            game.recordDeath(false);
+            announce(p.getName()+" §7→ §bBOT");
+            check();
+        }
     }
     private boolean enterRoom(Player p,Member m,boolean first) {
         m.dead=true;
@@ -920,6 +990,7 @@ public final class Gunz extends JavaPlugin implements Listener {
             }
             return;
         }
+        if (bot!=null && !stepBot()) return;
         if (!br() && !practice) for (var e:members.entrySet()) {
             Player p=e.getKey();Member m=e.getValue();
             if (m.spectator) continue;
@@ -959,6 +1030,7 @@ public final class Gunz extends JavaPlugin implements Listener {
 
         for (var e:members.entrySet()) {
             Player p=e.getKey(); Member m=e.getValue(); if (m.dead) continue;
+            weight(p,m,m.gun==null?0:m.gun.weight);
             if (m.gun==null) {
                 if (tick%10==0) p.sendActionBar("§7빈손 · 1 주무기 / 2 보조무기"+(practice?" · /gunz weapon":""));
                 continue;
@@ -972,6 +1044,7 @@ public final class Gunz extends JavaPlugin implements Listener {
                 bossMode()?(m.red?"§d보스":"§b헌터")+" §f· 헌터 생명 "+game.blue+" · D/T "+game.damagePerTicket():
                 game.mode==Rules.Mode.TIMED?game.timedHud():
                 (m.red?"§cRED":"§9BLUE")+" §f"+game.red+" : "+game.blue+(game.mode==Rules.Mode.LIVES?" · 남은 생명":" · "+game.remainingSeconds()+"초");
+            if (bot!=null) hud+=bot.body==null?" · BOT "+game.respawnSeconds(tick,bot.respawn)+"초":" · BOT "+(int)Math.ceil(bot.hp)+"♥";
             if (!practice && !br()) hud+=" · "+m.kills+"킬 "+m.deaths+"데스";
             if (br() && !m.gun.aiming) hud+=supplies.hint(p.getX(),p.getY(),p.getZ());
             if (m.injury.ticks>0) hud+=" §c부상 "+((m.injury.ticks+19)/20)+"s";
@@ -1085,6 +1158,8 @@ public final class Gunz extends JavaPlugin implements Listener {
     private void fire(Player p,Member m) {
         var gun=m.gun; var spec=gun.spec;
         Location eye=p.getEyeLocation(); m.shield=0;
+        if (gun.weapon().equals("br/gatlinglight")) afflict(p,m,PotionEffectType.SLOWNESS,30,3);
+        if (gun.weapon().equals("br/megashark")) afflict(p,m,PotionEffectType.SLOWNESS,6,1);
         play(p,gun,spec.fire(),false);
         if (gun.rounds>0) play(p,gun,spec.cycle(),false);
         int pose=stance(p);
@@ -1180,6 +1255,13 @@ public final class Gunz extends JavaPlugin implements Listener {
         if (range!=null) range.blast(loc,gun,traveled,tick);
         soundAt(loc,spec.impact());
         loc.getWorld().spawnParticle(Particle.EXPLOSION_EMITTER,loc,1);
+        if (bot!=null && bot.body!=null && bot.body.getWorld()==loc.getWorld()) {
+            var delta=bot.body.getLocation().add(0,1,0).toVector().subtract(loc.toVector());
+            double dist=delta.length();
+            if (dist<spec.radius() && (dist<.01 || loc.getWorld().rayTraceBlocks(loc,delta.normalize(),dist,
+                FluidCollisionMode.NEVER,true)==null)) hitBot(p,m,gun,Combat.Zone.BLAST,traveled,1-dist/spec.radius());
+            if (game==null) return;
+        }
         // Visual and player damage only. Never destroy arena blocks.
         for (Player q:List.copyOf(members.keySet())) {
             Member victim=members.get(q);
@@ -1190,7 +1272,9 @@ public final class Gunz extends JavaPlugin implements Listener {
             double scale=1-distance/spec.radius();
             if (scale<=0 || (distance>.01 && loc.getWorld().rayTraceBlocks(loc,target,distance,
                     FluidCollisionMode.NEVER,true)!=null)) continue;
-            hit(q,Combat.resolve(gun,Combat.Zone.BLAST,false,traveled,scale).amount(),p);
+            var effect=Combat.resolve(gun,Combat.Zone.BLAST,false,traveled,scale);
+            if (tick>=victim.shield && effect.slow()>0) afflict(q,victim,PotionEffectType.SLOWNESS,effect.slow(),1);
+            hit(q,effect.amount(),p);
         }
     }
     private static final class Shot {
@@ -1207,34 +1291,51 @@ public final class Gunz extends JavaPlugin implements Listener {
         final Member owner;
         final Location loc;
         final org.bukkit.util.Vector velocity;
-        int life;
+        int life,contacts;
+        final Combat.Flight flight;
+        final Set<UUID> passed=new HashSet<>();
+        final Set<Range.Dummy> targets=new HashSet<>();
         double traveled;
         Bullet(Shot shot,Location loc,org.bukkit.util.Vector velocity) {
+            flight=Combat.Flight.of(shot.gun.weapon());
             this.shot=shot; this.owner=members.get(shot.shooter); this.loc=loc; this.velocity=velocity;
         }
         boolean advance() {
             var p=shot.shooter; var m=members.get(p); var gun=shot.gun; var spec=gun.spec;
             if (m==null || m!=owner || m.dead || game==null || life++>=spec.lifetime() ||
                     !loc.getWorld().isChunkLoaded(loc.getBlockX()>>4,loc.getBlockZ()>>4)) return false;
-            double step=Math.min(spec.limit()-traveled,velocity.length());
-            if (step<0.001) return false;
+            double remaining=1;
+            while (remaining>1e-6) {
+                double speed=velocity.length();
+                double step=Math.min(spec.limit()-traveled,speed*remaining);
+                if (step<.001) return false;
+                double before=traveled;
+                int previous=contacts;
+                if (!segment(step)) return false;
+                if (contacts==previous) break;
+                if (game==null || members.get(p)!=owner || !loc.getWorld().isChunkLoaded(loc.getBlockX()>>4,loc.getBlockZ()>>4)) return false;
+                remaining-=Math.max(.001,traveled-before)/speed;
+            }
+            velocity.multiply(spec.drag());
+            velocity.setY(velocity.getY()-spec.gravity()/400.0);
+            return traveled<spec.limit();
+        }
+        private boolean segment(double step) {
+            var p=shot.shooter;var m=owner;var gun=shot.gun;var spec=gun.spec;
             var dir=velocity.clone().normalize();
             RayTraceResult ray=loc.getWorld().rayTrace(loc,dir,step,FluidCollisionMode.NEVER,true,
-                spec.density()/2,e -> e instanceof Player q && q!=p && members.containsKey(q) && !members.get(q).dead);
+                spec.density()/2,e -> !passed.contains(e.getUniqueId()) &&
+                ((bot!=null && bot.owns(e)) || (e instanceof Player q && q!=p && members.containsKey(q) && !members.get(q).dead)));
             if (ray!=null) step=ray.getHitPosition().distance(loc.toVector());
             boolean explosive=spec.radius()>0 && life>=spec.arming();
             double targetHit=range==null?-1:range.impact(loc,dir,step,gun,traveled,spec.density()/2,
-                explosive,tick,p,shot.healedTargets);
+                explosive,tick,p,shot.healedTargets,targets);
             boolean dummy=targetHit>=0;
             if (!dummy) loc.add(dir.multiply(step));
             traveled+=dummy?targetHit:step;
             if (loc.getWorld().equals(p.getWorld()) && (spec.pellets()==1 || life==1))
                 loc.getWorld().spawnParticle(Particle.CRIT,loc,1,0,0,0,0);
-            if (!dummy && ray==null) {
-                velocity.multiply(spec.drag());
-                velocity.setY(velocity.getY()-spec.gravity()/400.0);
-                return traveled<spec.limit();
-            }
+            if (!dummy && ray==null) return traveled<spec.limit();
             if (practice && (dummy || (ray.getHitBlock()!=null && ray.getHitBlock().getType()==Material.TARGET)) && !shot.scored) {
                 shot.scored=true; hits++;
                 p.playSound(p.getLocation(),"block.note_block.pling",1,1.6f);
@@ -1244,15 +1345,20 @@ public final class Gunz extends JavaPlugin implements Listener {
                 explode(p,m,gun,loc,traveled);
                 return false;
             }
+            if (!dummy && bot!=null && bot.owns(ray.getHitEntity())) {
+                hitBot(p,m,gun,Combat.Zone.at(loc.getY()-bot.body.getY(),bot.body.getEyeHeight()),traveled,1);
+            }
             if (!dummy && ray.getHitEntity() instanceof Player q) {
                 var victim=members.get(q);
                 var zone=Combat.Zone.at(loc.getY()-q.getY(),q.getEyeHeight());
                 boolean ally=!br() && m.red==victim.red;
                 var effect=Combat.resolve(gun,zone,ally,traveled,1);
-                if (effect.amount()>0 && tick>=victim.shield) {
+                if ((effect.amount()>0 || effect.glow()>0) && tick>=victim.shield) {
                     p.playSound(p.getLocation(),"entity.arrow.hit_player",1,zone==Combat.Zone.HEAD?2:1.6f);
                     afflict(q,victim,PotionEffectType.BLINDNESS,effect.blind());
-                    afflict(q,victim,PotionEffectType.SLOWNESS,effect.slow());
+                    afflict(q,victim,PotionEffectType.SLOWNESS,effect.slow(),gun.weapon().equals("br/taser")?2:
+                        gun.weapon().equals("br/anticcrossbow")?1:0);
+                    afflict(q,victim,PotionEffectType.GLOWING,effect.glow());
                     hit(q,effect.amount(),p);
                 } else if (effect.amount()<0 && shot.healed.add(q)) {
                     victim.armor.grant(effect,tick);
@@ -1260,7 +1366,33 @@ public final class Gunz extends JavaPlugin implements Listener {
                     q.playSound(q.getLocation(),"entity.experience_orb.pickup",0.5f,1.2f);
                 }
             }
-            return false;
+            if (game==null || flight==Combat.Flight.NORMAL) return false;
+            boolean entity=dummy || ray.getHitEntity()!=null;
+            var block=entity?null:ray.getHitBlock();
+            boolean glass=block!=null && block.getType().name().contains("GLASS");
+            if (!flight.allows(contacts,entity,glass)) return false;
+            contacts++;
+            if (entity && !dummy) passed.add(ray.getHitEntity().getUniqueId());
+            if (flight==Combat.Flight.RICOCHET) {
+                var face=dummy?null:ray.getHitBlockFace();
+                if (face==null) velocity.multiply(-1);
+                else {
+                    var normal=face.getDirection();
+                    velocity.subtract(normal.multiply(2*velocity.dot(normal)));
+                }
+                loc.getWorld().spawnParticle(Particle.ELECTRIC_SPARK,loc,5,.03,.03,.03,.02);
+            } else if (glass) {
+                // Trace back from outside this block to its far face, never skip the next wall.
+                var unit=velocity.clone().normalize();
+                var exit=org.bukkit.util.BoundingBox.of(block).rayTrace(loc.toVector().add(unit.clone().multiply(2)),
+                    unit.clone().multiply(-1),2.01);
+                if (exit==null) return false;
+                var skip=exit.getHitPosition().subtract(loc.toVector());
+                loc.add(skip);traveled+=skip.length();
+            }
+            velocity.multiply(flight.retention);
+            loc.add(velocity.clone().normalize().multiply(.001));
+            return traveled<spec.limit();
         }
     }
     @EventHandler public void interactEntity(PlayerInteractEntityEvent e) {

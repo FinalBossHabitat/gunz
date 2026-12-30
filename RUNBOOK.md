@@ -45,7 +45,7 @@ TDM 표지판·TreasureChest 목록과 블록 팩을 다시 추출할 때는 `py
 
 ## 클라이언트와 경기 검증
 
-- `bash tools/client.sh`로 client 소스에서 dist/Gunz-FPS.jar를 만들고 실제 클라이언트의 다섯 메서드 변환을 검증한다. 26.4.1 전용 선택형 클라이언트 JVM 인수로 사용한다. 서버에 복사하지 않는다. 배포 ZIP에 client 디렉터리를 포함한다.
+- `bash tools/client.sh`로 client 소스에서 dist/Gunz-FPS.jar를 만들고 실제 클라이언트의 여섯 메서드 변환을 검증한다. 26.4.1 전용 선택형 클라이언트 JVM 인수로 사용한다. 서버에 복사하지 않는다. 배포 ZIP에 client 디렉터리를 포함한다.
 - 원본 재추출은 import_weapons.py, import_loot.py 순서로 한다. 384개 BR 상자와 무기 33종은 tests/worlds.py가 실제 월드와 대조한다. 훈련 종료 시 표시 엔티티가 제거되는지, 다음 경기에서 상자를 다시 쓸 수 있는지 실기 검증한다.
 
 - 0.6.1부터 Q는 버리기 전용이다. FPS 모듈은 R 장전, G 수류탄, V 근접 공격을 사용한다. `python3 tests/fps.py`는 임시 런처 프로필로 설치를 검증한다. 사용자 런처 설정을 테스트에 사용하지 않는다. 배포 시 `python3 tools/release.py`를 실행한다.
@@ -54,3 +54,7 @@ TDM 표지판·TreasureChest 목록과 블록 팩을 다시 추출할 때는 `py
 
 - 무기 설정 99개, 모델 249개, 효과음 106개를 확인한다. 병과 변경 시 Rules.Kit, 로비 메뉴, tdm/kit 함수, KitPackTest의 병과와 팀별 헬멧을 함께 검사한다.
 - P226 두 설정에서 조준 단발 후 2틱 유지와 시점 복귀를 확인한다. 보스전과 팀전은 두 클라이언트로 재출격, 이탈, 경기 종료 후 속성 및 점수판 복원을 별도 검증한다.
+
+## 실행 중인 서버 업데이트
+
+월드가 잠겨 있으면 plugins를 교체하지 않는다. 플러그인만 변경된 경우 test-server/.gunz-pending/previous.jar에 기존 JAR을 복사한 뒤 .gunz-pending/Gunz.jar에 검증한 새 JAR을 준비할 수 있다. tools/start.sh는 다음 시작 시 월드 잠금과 기존 버전을 확인하고 새 파일을 cmp로 대조한 뒤 적용한다. 이미 바뀐 플러그인은 덮어쓰지 않는다. tests/installer.py에서 잠금과 교체를 검증한다.

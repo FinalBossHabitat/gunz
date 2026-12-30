@@ -12,13 +12,57 @@ final class Combat {
             return height<eye*.29?FEET:BODY;
         }
     }
-    record Strike(double amount,int blind,int slow,int absorption,int duration) {}
+    static final class BotFire {
+        enum Action { WAIT, AIM, FIRE }
+        int rounds;
+        long ready;
+        boolean locked;
+        void reset(long now,int size) {rounds=size;ready=now+36;locked=false;}
+        void interrupt(long now) {locked=false;ready=Math.max(ready,now+10);}
+        Action step(long now,boolean clear,int capacity,int reload) {
+            if (!clear) {interrupt(now);return Action.WAIT;}
+            if (now<ready) return Action.WAIT;
+            if (!locked) {
+                locked=true;ready=now+9;
+                return Action.AIM;
+            }
+            locked=false;ready=now+10;
+            if (--rounds==0) {ready=now+reload;rounds=capacity;}
+            return Action.FIRE;
+        }
+    }
+    enum Flight {
+        NORMAL(0,1), SNIPER(3,.975), RAIL(100,1), MEDIC(64,1), RICOCHET(10,.5);
+        final int limit;
+        final double retention;
+        Flight(int limit,double retention) {this.limit=limit;this.retention=retention;}
+        static Flight of(String id) {
+            return switch(id) {
+                case "tdm/m200","tdm/skeleton" -> SNIPER;
+                case "tdm/railgun" -> RAIL;
+                case "tdm/med_h","tdm/med_s" -> MEDIC;
+                case "tdm/twilight" -> RICOCHET;
+                default -> NORMAL;
+            };
+        }
+        boolean allows(int used,boolean entity,boolean glass) {
+            return used<limit && (this==RICOCHET || (entity?this!=MEDIC:glass));
+        }
+    }
+    record Strike(double amount,int blind,int slow,int absorption,int duration,int glow) {}
     static Strike resolve(Rules.Gun gun, Zone zone, boolean ally,double distance,double scale) {
         var s=gun.spec;
-        if (ally) return new Strike(-s.healing(),0,0,s.absorption(),s.absorptionTicks());
+        if (ally) return new Strike(-s.healing(),0,0,s.absorption(),s.absorptionTicks(),0);
         double base=zone==Zone.BLAST && s.blastDamage()!=null?s.blastDamage():s.scaledDamage(distance);
         double amount=base*scale*(zone==Zone.HEAD?1.5:1)/Rules.HP_SCALE;
-        return new Strike(amount,zone==Zone.HEAD?s.blind():0,zone==Zone.FEET?s.slow():0,0,0);
+        int blind=zone==Zone.HEAD?s.blind():0,slow=zone==Zone.FEET?s.slow():0,glow=0;
+        switch(gun.weapon()) {
+            case "br/marker" -> glow=50;
+            case "br/railgun" -> blind=60;
+            case "br/taser" -> {blind=20;slow=30;}
+            case "br/anticcrossbow" -> slow=60;
+        }
+        return new Strike(amount,blind,slow,0,0,glow);
     }
     // Original potion.mcfunction sums every damage threshold reached in one tick.
     static final class Injury {

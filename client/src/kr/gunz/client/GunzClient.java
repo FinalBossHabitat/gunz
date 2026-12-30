@@ -11,6 +11,7 @@ import static java.lang.constant.ConstantDescs.*;
 public final class GunzClient implements ClassFileTransformer {
     static final String ROOT="net/minecraft/client/";
     static final Map<String,String> TARGETS=Map.of(
+        ROOT+"renderer/item/ItemStackRenderState$LayerRenderState","applyTransform",
         ROOT+"Minecraft","handleKeybinds",
         ROOT+"KeyboardHandler","keyPress",
         ROOT+"renderer/GameRenderer","bobView",
@@ -42,6 +43,14 @@ public final class GunzClient implements ClassFileTransformer {
                 edits++;
             }
             public void accept(CodeBuilder b,CodeElement e) {
+                if (method.equals("applyTransform") && e instanceof FieldInstruction f &&
+                        f.opcode()==Opcode.GETFIELD && f.name().equalsString("itemTransform")) {
+                    var transform=client("resources/model/cuboid/ItemTransform");
+                    var state=client("renderer/item/ItemStackRenderState");
+                    b.with(e).aload(0).getfield(ClassDesc.ofInternalName(name),"this$0",state)
+                        .invokestatic(HOOK,"animate",MethodTypeDesc.of(transform,transform,state));
+                    edits++;return;
+                }
                 if (attack && e instanceof Instruction) {
                     if (!(e instanceof InvokeInstruction call) ||
                         !(call.name().equalsString("consumeClick") || call.name().equalsString("isDown")))

@@ -5,7 +5,7 @@ api-version: '1.20'
 commands:
   gunz:
     description: Gunz lobby and matches
-    usage: /gunz join | leave | status | stats | practice | drill | keys | melee | grenade | weapon | class | map | reload | set | start | stop
+    usage: /gunz join | leave | status | stats | practice | bot | drill | keys | melee | grenade | weapon | class | map | reload | set | start | stop
 permissions:
   gunz.admin:
     default: op

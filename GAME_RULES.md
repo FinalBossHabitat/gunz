@@ -23,10 +23,10 @@
 
 | 항목 | 원본 근거 | Gunz 0.9.0 |
 |---|---|---|
-| 참가와 시작 | TDM은 대기실과 발판, BR은 game_ready와 anygamestart 사용 | 한 모드에 2~16명, 10초 카운트다운. 한 번에 한 경기. 혼자 하는 사격 훈련은 별도 |
+| 참가와 시작 | TDM은 대기실과 발판, BR은 game_ready와 anygamestart 사용 | 한 모드에 2~16명, 10초 카운트다운. 한 번에 한 경기. 1인 봇전과 사격 훈련은 별도 |
 | 체력과 피해 | TDM jobcharacter의 기본 돌격병 체력 100. BR은 각 YAML의 Projectile_Damage와 추가 보정 사용 | TDM 일반 체력은 1/5. 두 모드의 기본 총탄 피해도 1/5로 계산한다. BR 수치 환산은 Gunz의 선택이다 |
 | 부위 | TDM Damage.Head 및 Feet에 상태 효과, BR Headshot에 무기별 추가 피해 | 눈높이보다 0.22블록 낮은 곳부터 머리, 눈높이의 29% 미만은 발, 나머지는 몸통. 머리 피해 1.5배 |
-| 탄도 | TDM Dropoff는 거리별 증감, BR Damage_Based_On_Flight_Time은 비행 시간 기준 | TDM 거리 보정 반영. BR 개별 시간 보정은 미이식. 명중 시 발사체 종료 |
+| 탄도 | TDM Dropoff는 거리별 증감, BR Damage_Based_On_Flight_Time은 비행 시간 기준 | TDM 거리 보정 반영. BR 개별 시간 보정은 미이식. 무기별 관통·도탄은 WEAPONS.md 참조 |
 | 팀 판정 | TDM Red/Blue 또는 Boss/Hunter, BR Red/Blue/Green/Solo | 팀전 직격은 아군 피해 없이 치료만 허용한다. BR은 개인전이다 |
 | 폭발 | 원본에 직접 피해, 폭발 피해나 배율, 폭발 반경이 따로 존재 | 반경 안에서 거리별 감소와 블록 차폐를 계산한다. 지형은 보존한다 |
 | 피격과 보호 | TDM potion, MED-S 설정과 BR energy는 서로 다른 체계 | TDM 선택실과 부활실은 출격 전까지 보호한다. 전장에 출격한 직후 보호 50틱. 사격하면 해제한다. 보호막을 먼저 소진하고 남은 피해를 체력에서 차감한다 |

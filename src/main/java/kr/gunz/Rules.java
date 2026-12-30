@@ -234,13 +234,13 @@ final class Rules {
             return true;
         }
         final Kit kit;
-        final int capacity;
+        final int capacity,weight;
         int rounds;
         long next, finish;
         Gun(Kit kit,Profile profile,Arsenal.Spec spec) {
             this.spec=spec;
             this.kit=kit; this.profile=profile;
-            capacity=rounds=profile.size();
+            capacity=rounds=profile.size();weight=Handling.weight(profile.model());
         }
         void update(long tick) {
             if (finish != 0 && tick >= finish) {

@@ -164,6 +164,7 @@ final class Hub {
                 meta.setLore(List.of("§f"+mode+" · 탄창 "+profile.size()+"발",
                     "§7"+(profile.zoom()>1?profile.zoom()+"배 조준":"조준 없음")+" · "+
                     (spec.perLoad()<profile.size()?spec.perLoad()+"발씩 ":"")+"장전 "+profile.reload()/20.0+"초",
+                    "§e무게 "+Handling.weight(id)+" / 5 · "+Handling.aimMillis(Handling.weight(id))+"ms",
                     "§7/gunz weapon "+id));
                 item.setItemMeta(meta);
                 view.setItem(i%SIZE,item);
@@ -245,6 +246,7 @@ final class Hub {
             var meta=sidearm.getItemMeta();
             meta.setItemModel(new NamespacedKey("gunz",pistol));sidearm.setItemMeta(meta);
             panel.view.setItem(26,sidearm);
+            panel.add(29,DIAMOND_CHESTPLATE,"§b1인 TDM · BOT","전장 "+arena+" · 1 대 1 / 20점 또는 5분");
             if (editable && p.hasPermission("gunz.admin")) {
                 panel.add(Rules.Settings.RESET,COMPARATOR,"§eTDM 기본값 복원","다음 경기부터 모든 TDM 설정 초기화");
                 panel.add(Rules.Settings.LIVES,RED_DYE,"§c팀별 생명 · "+settings.lives(),"생명제 · 좌클릭 +1 / 우클릭 -1");
