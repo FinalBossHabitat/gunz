@@ -16,7 +16,7 @@ final class Arsenal {
                 double drag, int lifetime, double limit, double density,
                 double spread, double[] spreadScale, double[] vertical, double[] horizontal,
                 double[] recoilScale, int recover, int perLoad, double damage, double[][] drop,
-                double radius, Cue[] impact, int arming, int equip, Cue[] acquire,
+                Double blastDamage, double radius, Cue[] impact, int arming, int equip, Cue[] acquire,
                 int blind,int slow,int healing,int absorption,int absorptionTicks,
                 String aimModel, String reloadModel) {
         double scaledDamage(double distance) {

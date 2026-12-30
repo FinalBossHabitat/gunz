@@ -1431,6 +1431,7 @@
   "tdm/m79": {
     "blind": 20,
     "slow": 20,
+    "blastDamage": 100,
     "radius": 5.5,
     "impact": [
       {
@@ -3549,6 +3550,7 @@
   "tdm/sidewinder": {
     "blind": 20,
     "slow": 20,
+    "blastDamage": 115,
     "radius": 6,
     "impact": [
       {
@@ -4762,6 +4764,7 @@
   "tdm/wither_skeleton": {
     "blind": 20,
     "slow": 20,
+    "blastDamage": 40,
     "radius": 0,
     "impact": [],
     "arming": 0,

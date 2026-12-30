@@ -15,6 +15,13 @@ public class CombatTest {
             var p=Rules.Profile.parse(row);
             guns.put(p.model(),new Rules.Gun(Rules.Kit.ASSAULT,p,arsenal.get(p.model())));
         }
+        var rocket=guns.get("tdm/sidewinder");
+        near(Combat.resolve(rocket,Combat.Zone.BODY,false,0,1).amount(),36);
+        near(Combat.resolve(rocket,Combat.Zone.BLAST,false,0,1).amount(),23);
+        near(Combat.resolve(rocket,Combat.Zone.BLAST,false,80,.5).amount(),11.5);
+        near(Combat.resolve(rocket,Combat.Zone.BLAST,true,0,1).amount(),0);
+        near(Combat.resolve(guns.get("tdm/m79"),Combat.Zone.BLAST,false,0,1).amount(),20);
+        check(guns.get("tdm/wither_skeleton").spec.radius()==0);
         var injury=new Combat.Injury();
         injury.hit(2);injury.hit(2);
         for (int i=0;i<84;i++) check(!injury.canRecover());

@@ -116,6 +116,8 @@ for path,group in data.items():
         damage=c.get('Damage',{})
         blast=c.get('Explosion',{})
         effects={}
+        if 'Base_Explosion_Damage' in damage:
+            effects['blastDamage']=damage['Base_Explosion_Damage']
         for region in ('Head','Feet',''):
             for line in (damage.get(region,{}) if region else damage).get('Mechanics',[]):
                 match=re.search(r'Potion\{potion=(\w+),\s*level=(\d+),\s*time=(\d+)',line)
