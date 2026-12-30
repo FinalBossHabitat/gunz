@@ -37,3 +37,20 @@ for line in (res/'loot.csv').read_text().splitlines():
     weapons.update(pool)
 assert len(chests)==384 and len(weapons)==33
 print('384 BR weapon chests verified on disk, 33 weapon IDs')
+
+# Original TDM selection, quick return and deployment gates, including boss rooms.
+region=world/'tdm/region'
+for sign in (-1,1):
+    for start in (2,22):
+        for lane in range(start,start+16,2):
+            x=sign*lane
+            for z in (18,23):
+                assert block(region,x,2,z).startswith('polished_blackstone_pressure_plate'),(x,z)
+                assert block(region,x,3,z)=='air',(x,z)
+            entrance='bedrock' if x in (-30,-28,-26,-24) else 'air'
+            assert block(region,x,1,25)==block(region,x,2,25)==entrance,x
+    for x,z in [(8,50),(9,34),(29,50),(29,34)]:
+        assert block(region,x*sign,2,z)==block(region,x*sign,3,z)=='air',(x*sign,z)
+for x in (-29,-12,-4,4,12,25,33):
+    assert block(region,x,1,39).startswith('stone_pressure_plate'),x
+print('TDM team rooms, 32 class lanes and 7 respawn gates OK')

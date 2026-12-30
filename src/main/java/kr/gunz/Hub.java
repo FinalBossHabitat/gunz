@@ -182,7 +182,14 @@ final class Hub {
     static final class Panel implements InventoryHolder {
         final Inventory view;
         final boolean maps;
+        final TeamRoom room;
+        Panel(TeamRoom room) {
+            this.maps=false;
+            this.room=room;
+            view=Bukkit.createInventory(this,18,Component.text("보호 구역 · 병과 선택"));
+        }
         Panel(boolean maps) {
+            room=null;
             this.maps=maps;
             view=Bukkit.createInventory(this,maps?45:36, Component.text(maps?"GUNZ   /   TDM 전장 선택":"GUNZ   /   작전 선택"));
         }
@@ -193,6 +200,19 @@ final class Hub {
             meta.setDisplayName(title); meta.setLore(List.of("§7"+detail));
             item.setItemMeta(meta); view.setItem(slot,item);
         }
+    }
+    void room(Player p,Rules.Kit kit,int variant,int secondary,TeamRoom room) {
+        Panel panel=new Panel(room);
+        for (var role:Rules.Kit.values()) {
+            if (role==Rules.Kit.PISTOL) continue;
+            String weapon=role.weapon(role==kit?variant:0).substring(4).toUpperCase(Locale.ROOT);
+            panel.add(role.ordinal(),role==kit?LIME_CONCRETE:WHITE_CONCRETE,
+                "§f"+role.title+" · "+weapon,"X "+room.laneX(role.ordinal())+
+                " · 좌클릭 선택 / 우클릭 주무기 변경");
+        }
+        panel.add(8,PAPER,"§e보조무기 · "+Rules.sidearm(secondary,kit.weapon(variant)).substring(4),"클릭으로 교체");
+        panel.add(13,DIAMOND_SWORD,"§a출격 · "+kit.title,"대기가 끝나면 클릭 · ESC로 보호 구역에 머무르기");
+        p.openInventory(panel.view);
     }
     void menu(Player p,boolean list,Rules.Kit kit,int variant,int secondary,int arena,Rules.Settings settings,boolean editable) {
         Panel panel=new Panel(list);

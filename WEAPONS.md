@@ -1,6 +1,6 @@
 # 무기별 원본 효과와 이식 차이
 
-[규칙 색인](GAME_RULES.md) · Gunz 0.7.0 · [탄창·발사·장전·배율·모델 수치 99종](WEAPONS.csv) · [현재 프로필](src/main/resources/weapons.json)
+[규칙 색인](GAME_RULES.md) · Gunz 0.8.1 · [탄창·발사·장전·배율·모델 수치 99종](WEAPONS.csv) · [현재 프로필](src/main/resources/weapons.json)
 
 표는 원본 YAML에서 읽은 값이다. 기본 피해는 환산 전 발사체 하나 기준이며 최종 피해와 다르다. 실제 전투 계산은 [공통 규칙](GAME_RULES.md)을 따른다. 파일명은 각 플러그인의 weapons 폴더 아래에서 찾는다. [가져오기 코드](tools/import_weapons.py)가 하위 폴더를 생략해 저장한다.
 
@@ -42,7 +42,7 @@
 | vz45 | 26 | 20 / 20 | 12 -0, 45 -10, 80 -30 | — | Vz45.yml |
 | wither_skeleton | 120 | 20 / 20 | 0 -30, 6 -0, 20 -0, 240 -40 | 폭발 40 반경 0 | WitherSkeleton.yml |
 
-MED-S는 HEAL 2와 ABSORPTION 5, MED-H는 HEAL 1이다. 현재 아군에게 즉시 회복하며 보호막은 최대 1,200틱이다. P226 두 버전의 반동은 Gunz에서 강화했고 발사 후 2틱 유지한다. [Combat.java](src/main/java/kr/gunz/Combat.java)의 Recoil과 CombatTest가 기준이다.
+MED-S는 HEAL 2와 ABSORPTION 5, MED-H는 HEAL 1이다. 현재 아군에게 즉시 회복하며 보호막은 최대 1,200틱이다. TDM P226은 원본 수직 1.02 또는 0.51에 정지 90%, 조준 시 추가 70%를 적용하고 6틱 동안 복귀한다. BR P226은 강화 반동과 2틱 유지를 사용한다. [Combat.java](src/main/java/kr/gunz/Combat.java)의 Recoil과 CombatTest가 기준이다.
 
 ### 99종 밖의 장비
 

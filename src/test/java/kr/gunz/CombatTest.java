@@ -41,16 +41,21 @@ public class CombatTest {
             var s=arsenal.get(model);
             for(double v:s.vertical()) {
                 double y=Combat.Recoil.lift(model,v,s.factor(s.recoilScale(),2,true));
-                check(y>.95 && y<2);
-                r.add(.2,y,s.recover(),2);
-                near(r.poll().pitch(),0);near(r.poll().pitch(),0);
+                int hold=Combat.Recoil.pistol(model)?2:0;
+                if (model.startsWith("tdm/")) {
+                    near(y,v*.9*.7);
+                    near(Combat.Recoil.lift(model,v,s.factor(s.recoilScale(),2,false)),v*.9);
+                    check(hold==0 && s.recover()==6);
+                } else check(y>.95 && y<2 && hold==2);
+                r.add(.2,y,s.recover(),hold);
+                for (int t=0;t<hold;t++) near(r.poll().pitch(),0);
                 double residual=.2;
                 for (int i=0;i<s.recover();i++) {var impulse=r.poll();y+=impulse.pitch();residual+=impulse.yaw();}
                 near(y,0);near(residual,0);check(r.poll()==null);
             }
         }
         near(Combat.Recoil.lift("tdm/hk416",1.4,.6),.84);
-        System.out.println("P226 scoped lift, two-tick hold and complete recovery OK");
+        System.out.println("TDM P226 source recoil, BR hold and complete recovery OK");
         var rifle=guns.get("tdm/hk416");
         var pair=new Rules.Loadout();
         var pistol=guns.get("tdm/p226");

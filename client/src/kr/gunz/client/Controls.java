@@ -37,7 +37,7 @@ public final class Controls {
         var connection=Minecraft.getInstance().player.connection;
         if (connection!=null && reported.get()!=connection) {
             reported=new java.lang.ref.WeakReference<>(connection);
-            connection.sendCommand("gunz fps 061");
+            connection.sendCommand("gunz fps 081");
         }
         return options.keyAttack;
     }
@@ -64,11 +64,21 @@ public final class Controls {
     static float retainedYaw(float view,float lag,float factor) {
         return view-factor*(float)Math.IEEEremainder(view-lag,360f);
     }
+    static boolean hip(String id) {
+        return id.startsWith("gunz:tdm/") && !id.endsWith("_aim") && !id.endsWith("_reload");
+    }
     public static void stabilize(FirstPersonHandsAndItemsRenderState state) {
         if (state.mainHandItem==null) return;
         var id=model(state.mainHandItem);
         if (!isGun(id)) return;
-        // Keep a little hip sway, wrapping yaw when crossing the +/-180 degree seam.
+        // WeaponMechanics Cancel.Arm_Swing_Animation. Affect only the rendered main hand.
+        if (hip(id)) {
+            if (state.attackHand==net.minecraft.world.InteractionHand.MAIN_HAND) state.attackHand=null;
+            state.mainHandSwapScale=0;
+            state.xBob=state.viewXRot;
+            state.yBob=state.viewYRot;
+            return;
+        }
         float factor=id.endsWith("_aim")?0:.25f;
         state.xBob=state.viewXRot-factor*(state.viewXRot-state.xBob);
         state.yBob=retainedYaw(state.viewYRot,state.yBob,factor);

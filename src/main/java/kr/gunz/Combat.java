@@ -51,9 +51,9 @@ final class Combat {
     static final class Recoil {
         record Step(double yaw,double pitch) {}
         private final ArrayDeque<Step> pending=new ArrayDeque<>();
-        static boolean pistol(String id) {return id.equals("tdm/p226") || id.equals("br/p226");}
+        static boolean pistol(String id) {return id.equals("br/p226");}
         static double lift(String id,double sample,double scale) {
-            // Retain the source stance modifiers; provide a distinct single-shot impulse.
+            // Only BR uses the custom pistol impulse. TDM samples the source recoil table.
             return (pistol(id)?Math.clamp(sample*2,1.55,2.1):sample)*scale;
         }
         void add(double yaw,double pitch,int ticks) {add(yaw,pitch,ticks,0);}

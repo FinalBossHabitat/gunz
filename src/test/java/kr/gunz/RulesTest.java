@@ -2,6 +2,32 @@ package kr.gunz;
 public class RulesTest {
     static void check(boolean valid) { if (!valid) throw new AssertionError(); }
     public static void main(String[] args) {
+        for (boolean red:new boolean[]{true,false}) for (boolean boss:new boolean[]{true,false}) {
+            var room=new TeamRoom(red,boss,100);
+            check(room.entryX()==(red?-1:1)*(boss?29:9));
+            check(room.respawnX()==(red?-1:1)*(boss?29:8));
+            check(room.gate(room.changeX(),1,39,99)==TeamRoom.Gate.NONE);
+            check(room.gate(room.changeX(),1,39,100)==TeamRoom.Gate.CHANGE);
+            if (!boss || !red) {
+                check(room.gate(room.repeatX(),1,39,99)==TeamRoom.Gate.NONE);
+                check(room.gate(room.repeatX(),1,39,101)==TeamRoom.Gate.REPEAT);
+            }
+            for (int i=0;i<8;i++) {
+                int x=room.laneX(i);
+                check(room.lane(x)==i && room.lane(-x)==-1);
+                check(room.gate(x,2,18,99)==TeamRoom.Gate.NONE);
+                check(room.gate(x,2,18,100)==TeamRoom.Gate.DEPLOY);
+                check(room.gate(x,2,23,5000)==TeamRoom.Gate.NONE);
+                check(room.gate(room.entryX(),1,34,5000)==TeamRoom.Gate.NONE);
+                check(room.gate(x,1,25,100)==(boss && red && i>=3 && i<=6?TeamRoom.Gate.NONE:TeamRoom.Gate.SELECT));
+            }
+        }
+        var goal=new BotRoute.Cell(8,1,0);
+        var route=BotRoute.find(new BotRoute.Cell(0,1,0),goal,
+            (x,y,z)->y==1 && (x!=3 || z==2));
+        check(route.getLast().equals(goal) && route.contains(new BotRoute.Cell(3,1,2)));
+        check(BotRoute.find(new BotRoute.Cell(0,1,0),goal,(x,y,z)->false).isEmpty());
+        System.out.println("TDM protected rooms, timed gates, bot route around cover OK");
         var defaults=Rules.Settings.DEFAULT;
         var custom=defaults.adjust(Rules.Settings.LIVES,true).adjust(Rules.Settings.TIME,false)
             .adjust(Rules.Settings.BOSS,false).adjust(Rules.Settings.HUNTERS,true);
