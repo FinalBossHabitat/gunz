@@ -11,7 +11,7 @@ with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
         for f in sorted((root/folder).rglob('*')):
             if f.is_file() and '__pycache__' not in f.parts:
                 z.write(f,'Gunz/'+str(f.relative_to(root)))
-    for f in ['AGENTS.md','RUNBOOK.md','README.md','ROADMAP.md','WEAPONS.csv','build.gradle.kts','settings.gradle.kts']:
+    for f in ['AGENTS.md','RUNBOOK.md','README.md','ROADMAP.md','GAME_RULES.md','TDM.md','BR.md','MAPS.md','WEAPONS.md','WEAPONS.csv','build.gradle.kts','settings.gradle.kts']:
         z.write(root/f,'Gunz/'+f)
 with zipfile.ZipFile(target) as z:
     assert z.testzip() is None
