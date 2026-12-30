@@ -2,6 +2,38 @@ package kr.gunz;
 public class RulesTest {
     static void check(boolean valid) { if (!valid) throw new AssertionError(); }
     public static void main(String[] args) {
+        var defaults=Rules.Settings.DEFAULT;
+        var custom=defaults.adjust(Rules.Settings.LIVES,true).adjust(Rules.Settings.TIME,false)
+            .adjust(Rules.Settings.BOSS,false).adjust(Rules.Settings.HUNTERS,true);
+        check(custom.equals(new Rules.Settings(14,310,11000,29)));
+        check(custom.adjust(Rules.Settings.RESET,false).equals(defaults));
+        check(custom.timeLabel().equals("5분10초"));
+        var low=new Rules.Settings(1,10,1000,1);
+        var high=new Rules.Settings(99,3600,30000,99);
+        for (int slot=32;slot<=35;slot++) {
+            check(low.adjust(slot,true).equals(low) && high.adjust(slot,false).equals(high));
+            check(defaults.adjust(slot,true).adjust(slot,false).equals(defaults));
+        }
+        var sudden=new Rules(Rules.Mode.LIVES,low);
+        sudden.recordDeath(false);
+        check("RED".equals(sudden.end(1,1)) && sudden.objective().contains("생명 1 "));
+        var next=new Rules(Rules.Mode.LIVES,low);
+        check(next.red==1 && next.blue==1 && next.end(1,1)==null);
+        var shortBoss=new Rules(Rules.Mode.BOSS,low);
+        check(shortBoss.damagePerTicket()==1000 && shortBoss.damageBoss(200));
+        check("헌터".equals(shortBoss.end(1,1)));
+        var nextBoss=new Rules(Rules.Mode.BOSS,low);
+        nextBoss.recordDeath(false);
+        check("보스".equals(nextBoss.end(1,1)) && nextBoss.bossScore()==1000);
+        check(new Rules(Rules.Mode.TIMED,low).finalSeconds()==10);
+        var overtime=new Rules(Rules.Mode.TIMED,custom);
+        overtime.seconds=300;
+        check(overtime.finalSeconds()==10 && overtime.end(1,1)==null);
+        overtime.seconds=310;
+        check(overtime.finalSeconds()==0 && "무승부".equals(overtime.end(1,1)));
+        var mixed=new Rules(Rules.Mode.TDM,low);
+        mixed.seconds=10;
+        check(mixed.remainingSeconds()==290 && mixed.end(1,1)==null);
         var t = new Rules(Rules.Mode.TDM);
         check(t.end(1,1)==null); check(t.end(0,1).equals("BLUE"));
         t.red=20; check(t.end(2,2).equals("RED"));

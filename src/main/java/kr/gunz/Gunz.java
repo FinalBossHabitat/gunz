@@ -40,6 +40,7 @@ public final class Gunz extends JavaPlugin implements Listener {
     private final Map<UUID,Integer> selections=new HashMap<>();
     private Rules.Mode waiting;
     private int arenaId=1;
+    private Rules.Settings settings=Rules.Settings.DEFAULT;
     private int countdown;
     private boolean practice;
     private int shots,hits;
@@ -178,11 +179,22 @@ public final class Gunz extends JavaPlugin implements Listener {
     }
     private void menu(Player p,boolean maps) {
         hub.menu(p,maps,choices.getOrDefault(p.getUniqueId(),Rules.Kit.ASSAULT),
-            variants.getOrDefault(p.getUniqueId(),0),secondaries.getOrDefault(p.getUniqueId(),0),selections.getOrDefault(p.getUniqueId(),1));
+            variants.getOrDefault(p.getUniqueId(),0),secondaries.getOrDefault(p.getUniqueId(),0),selections.getOrDefault(p.getUniqueId(),1),
+            settings,game==null && members.isEmpty());
     }
     private void select(Player p,boolean maps,int slot,boolean right) {
         if (!p.isOnline()) return;
         p.closeInventory();
+        if (!maps && (slot==Rules.Settings.RESET || slot>=Rules.Settings.LIVES && slot<=Rules.Settings.HUNTERS)) {
+            if (!p.hasPermission("gunz.admin")) return;
+            if (game!=null || !members.isEmpty()) {
+                p.sendMessage("대기열과 경기가 모두 비어 있을 때만 설정을 바꿀 수 있습니다.");
+                return;
+            }
+            settings=settings.adjust(slot,right);
+            menu(p,false);
+            return;
+        }
         if (slot==31 && !maps) { leave(p); check(); lobby(p); return; }
         if (!maps && slot==26 && !members.containsKey(p)) {
             secondaries.put(p.getUniqueId(),(secondaries.getOrDefault(p.getUniqueId(),0)+1)%Rules.SIDEARMS.size());
@@ -456,7 +468,7 @@ public final class Gunz extends JavaPlugin implements Listener {
             redBase=hub.team(arenaId,true); blueBase=hub.team(arenaId,false);
             if (!safe(redBase) || !safe(blueBase)) { s.sendMessage("TDM #"+arenaId+" 스폰 지형 확인 필요"); return; }
         }
-        roundTicks=0; game=new Rules(mode);
+        roundTicks=0; game=new Rules(mode,settings);
         if (!practice && !br()) board=new MatchBoard(bossMode());
         for (int i=0;i<players.size();i++) {
             Player p=players.get(i); Member m=members.get(p);
@@ -482,6 +494,7 @@ public final class Gunz extends JavaPlugin implements Listener {
             announce("/gunz drill 교전 훈련 · /gunz weapon 무기 선택 · /gunz keys 조작법 · /gunz leave 복귀");
             return;
         }
+        playTimeWarning();
         Rules round=game;
         if (bossMode()) {
             bossBar=BossBar.bossBar(bossTitle(players.getFirst()),1f,BossBar.Color.PURPLE,BossBar.Overlay.PROGRESS);
@@ -692,7 +705,7 @@ public final class Gunz extends JavaPlugin implements Listener {
         return bossMode() && m.red ? game.bossScore() : (int)Math.ceil(p.getHealth());
     }
     private Component bossTitle(Player boss) {
-        return Component.text("보스 · "+boss.getName()+" · "+game.bossScore()+" / "+Rules.BOSS_MAX);
+        return Component.text("보스 · "+boss.getName()+" · "+game.bossScore()+" / "+game.settings.bossMax());
     }
     private void hit(Player p,double amount,Player shooter) {
         Member m=members.get(p);
@@ -707,7 +720,7 @@ public final class Gunz extends JavaPlugin implements Listener {
             lethal=game.damageBoss(amount);
             if (bossBar!=null) {
                 bossBar.name(bossTitle(p));
-                bossBar.progress((float)game.bossScore()/Rules.BOSS_MAX);
+                bossBar.progress((float)game.bossScore()/game.settings.bossMax());
             }
         } else {
             if (!br() && !practice) m.injury.hit(amount);
@@ -730,6 +743,13 @@ public final class Gunz extends JavaPlugin implements Listener {
             p.setGameMode(GameMode.SPECTATOR);
         }
         check();
+    }
+    private void playTimeWarning() {
+        int remaining=game.finalSeconds();
+        if (remaining>0) for (Player player:members.keySet()) {
+            player.playSound(player.getLocation(),"block.note_block.pling",1,1);
+            if (remaining<=3) player.playSound(player.getLocation(),"block.note_block.snare",1,1);
+        }
     }
     private void loop() {
         tick++;
@@ -772,11 +792,7 @@ public final class Gunz extends JavaPlugin implements Listener {
         }
         if (++roundTicks%20==0) {
             game.seconds++;
-            int remaining=game.finalSeconds();
-            if (remaining>0) for (Player player:members.keySet()) {
-                player.playSound(player.getLocation(),"block.note_block.pling",1,1);
-                if (remaining<=3) player.playSound(player.getLocation(),"block.note_block.snare",1,1);
-            }
+            playTimeWarning();
             if (br()) for (Player p:new ArrayList<>(members.keySet())) {
                 Member m=members.get(p); if (m.dead) continue;
                 Location l=p.getLocation();
@@ -811,7 +827,7 @@ public final class Gunz extends JavaPlugin implements Listener {
             if (tick%4!=0) continue;
             String hud=practice?"§e훈련 §f"+hits+" / "+shots+"발 · "+(shots==0?0:100*hits/shots)+"%"+(range==null?"":range.hud(tick)):br()?(p.getScoreboardTags().contains("gz_out")?"§c위험 ":"")+"BR · 반경 "+game.radius()+"m · 중심 "+center.getBlockX()+", "+center.getBlockZ()+" · "+(600-game.seconds)+"초":
                 bossMode()?(m.red?"§d보스":"§b헌터")+" §f· 헌터 생명 "+game.blue+" · D/T "+game.damagePerTicket():
-                (m.red?"§cRED":"§9BLUE")+" §f"+game.red+" : "+game.blue+(game.mode==Rules.Mode.LIVES?" · 남은 생명":" · "+(300-game.seconds)+"초");
+                (m.red?"§cRED":"§9BLUE")+" §f"+game.red+" : "+game.blue+(game.mode==Rules.Mode.LIVES?" · 남은 생명":" · "+game.remainingSeconds()+"초");
             if (!practice && !br()) hud+=" · "+m.kills+"킬 "+m.deaths+"데스";
             if (br() && !m.gun.aiming) hud+=supplies.hint(p.getX(),p.getY(),p.getZ());
             if (m.injury.ticks>0) hud+=" §c부상 "+((m.injury.ticks+19)/20)+"s";

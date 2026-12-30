@@ -16,7 +16,31 @@ final class Rules {
     }
     static final int RESPAWN_TICKS=100;
     final Mode mode;
-    static final int TEAM_LIVES=15, HUNTER_LIVES=30, BOSS_MAX=10_000;
+    record Settings(int lives,int duration,int bossMax,int hunters) {
+        static final Settings DEFAULT=new Settings(15,300,10_000,30);
+        static final int RESET=30, LIVES=32, TIME=33, BOSS=34, HUNTERS=35;
+        Settings {
+            lives=Math.clamp(lives,1,99);
+            duration=Math.clamp(duration,10,3600);
+            bossMax=Math.clamp(bossMax,1000,30_000);
+            hunters=Math.clamp(hunters,1,99);
+        }
+        Settings adjust(int slot,boolean decrease) {
+            int step=decrease?-1:1;
+            return switch(slot) {
+                case LIVES -> new Settings(lives+step,duration,bossMax,hunters);
+                case TIME -> new Settings(lives,duration+10*step,bossMax,hunters);
+                case BOSS -> new Settings(lives,duration,bossMax+1000*step,hunters);
+                case HUNTERS -> new Settings(lives,duration,bossMax,hunters+step);
+                case RESET -> DEFAULT;
+                default -> this;
+            };
+        }
+        String timeLabel() {
+            return (duration>=60?duration/60+"분":"")+(duration%60==0?"":duration%60+"초");
+        }
+    }
+    final Settings settings;
     static final int HP_SCALE=5;
     // Keep fractional damage between pellets. Only the displayed score is rounded.
     private double bossPoints;
@@ -29,15 +53,18 @@ final class Rules {
         if (bossPoints<1e-8) bossPoints=0;
         return bossPoints==0;
     }
-    int finalSeconds() {return mode==Mode.TIMED && seconds>=290 && seconds<300 ? 300-seconds : 0;}
+    int remainingSeconds() {return Math.max(0,(mode==Mode.TIMED?settings.duration():300)-seconds);}
+    int finalSeconds() {return mode==Mode.TIMED && remainingSeconds()<=10 ? remainingSeconds() : 0;}
     boolean redTeam(int index) {return mode==Mode.BOSS?index==0:index%2==0;}
     boolean countsForTeam(boolean dead) {return !dead || mode!=Mode.BR;}
     int respawnSeconds(long now,long reviveAt) {return Math.max(0,(int)((reviveAt-now+19)/20));}
     int red, blue, seconds;
-    Rules(Mode mode) {
+    Rules(Mode mode) {this(mode,Settings.DEFAULT);}
+    Rules(Mode mode,Settings settings) {
+        this.settings=settings;
         this.mode = mode;
-        if (mode==Mode.LIVES) red=blue=TEAM_LIVES;
-        if (mode==Mode.BOSS) {red=1;blue=HUNTER_LIVES;bossPoints=BOSS_MAX;}
+        if (mode==Mode.LIVES) red=blue=settings.lives();
+        if (mode==Mode.BOSS) {red=1;blue=settings.hunters();bossPoints=settings.bossMax();}
     }
     void recordDeath(boolean redDied) {
         if (mode==Mode.LIVES || mode==Mode.BOSS) {
@@ -49,9 +76,9 @@ final class Rules {
     String objective() {
         return switch(mode) {
             case TDM -> "20점 선취 · 5분";
-            case LIVES -> "팀 생명 "+TEAM_LIVES+" · 생명 소진 시 패배";
-            case TIMED -> "시간제 · 5분간 최다 처치";
-            case BOSS -> "보스 체력 "+BOSS_MAX+" · 헌터 공유 생명 "+HUNTER_LIVES;
+            case LIVES -> "팀 생명 "+settings.lives()+" · 생명 소진 시 패배";
+            case TIMED -> "시간제 · "+settings.timeLabel()+"간 최다 처치";
+            case BOSS -> "보스 체력 "+settings.bossMax()+" · 헌터 공유 생명 "+settings.hunters();
             case BR -> "상자를 보고 F로 무기 교체";
         };
     }
@@ -69,7 +96,7 @@ final class Rules {
         if (reds == 0 || blues == 0) return reds == blues ? "무승부" : reds > 0 ? "RED" : "BLUE";
         if (mode==Mode.LIVES) {
             if (red>0 && blue>0) return null;
-        } else if (seconds<300 && (mode==Mode.TIMED || (red<20 && blue<20))) return null;
+        } else if (remainingSeconds()>0 && (mode==Mode.TIMED || (red<20 && blue<20))) return null;
         return red == blue ? "무승부" : red > blue ? "RED" : "BLUE";
     }
     enum Kit {

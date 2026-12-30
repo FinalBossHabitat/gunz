@@ -194,18 +194,18 @@ final class Hub {
             item.setItemMeta(meta); view.setItem(slot,item);
         }
     }
-    void menu(Player p,boolean list,Rules.Kit kit,int variant,int secondary,int arena) {
+    void menu(Player p,boolean list,Rules.Kit kit,int variant,int secondary,int arena,Rules.Settings settings,boolean editable) {
         Panel panel=new Panel(list);
         if (list) {
             for (int id:maps.keySet()) panel.add(id-1,id==arena?LIME_CONCRETE:MAP,"§fTDM  /  "+id,"클릭 · 선택     우클릭 · 둘러보기");
             panel.add(40,ARROW,"§e돌아가기","작전 선택");
         } else {
             panel.add(10,RED_CONCRETE,"§c팀 데스매치","전장 "+arena+" · 2명부터 자동 시작");
-            panel.add(11,TOTEM_OF_UNDYING,"§c팀 생명제","양 팀 각 "+Rules.TEAM_LIVES+"회 · 팀 생명 소진 시 패배");
-            panel.add(12,CLOCK,"§e시간제 TDM","5분간 최다 처치");
+            panel.add(11,TOTEM_OF_UNDYING,"§c팀 생명제","양 팀 각 "+settings.lives()+"회 · 팀 생명 소진 시 패배");
+            panel.add(12,CLOCK,"§e시간제 TDM",settings.timeLabel()+"간 최다 처치");
             panel.add(13,TARGET,"§e사격 훈련","고정 · 이동 · 아군 회복 훈련");
             panel.add(16,LIGHT_BLUE_CONCRETE,"§b배틀로얄","2명부터 자동 시작 · 우클릭으로 둘러보기");
-            panel.add(14,WITHER_SKELETON_SKULL,"§d보스 vs 헌터","보스 체력 "+Rules.BOSS_MAX+" · 헌터 공유 생명 "+Rules.HUNTER_LIVES);
+            panel.add(14,WITHER_SKELETON_SKULL,"§d보스 vs 헌터","보스 체력 "+settings.bossMax()+" · 헌터 공유 생명 "+settings.hunters());
             panel.add(15,FILLED_MAP,"§6전장 "+arena,"TDM 전장 선택 및 둘러보기");
             for (var role:Rules.Kit.values()) {
                 if (role==Rules.Kit.PISTOL) continue;
@@ -225,6 +225,13 @@ final class Hub {
             var meta=sidearm.getItemMeta();
             meta.setItemModel(new NamespacedKey("gunz",pistol));sidearm.setItemMeta(meta);
             panel.view.setItem(26,sidearm);
+            if (editable && p.hasPermission("gunz.admin")) {
+                panel.add(Rules.Settings.RESET,COMPARATOR,"§eTDM 기본값 복원","다음 경기부터 모든 TDM 설정 초기화");
+                panel.add(Rules.Settings.LIVES,RED_DYE,"§c팀별 생명 · "+settings.lives(),"생명제 · 좌클릭 +1 / 우클릭 -1");
+                panel.add(Rules.Settings.TIME,REPEATER,"§e제한 시간 · "+settings.timeLabel(),"시간제 · 좌클릭 +10초 / 우클릭 -10초");
+                panel.add(Rules.Settings.BOSS,NETHER_STAR,"§d보스 체력 · "+settings.bossMax(),"좌클릭 +1000 / 우클릭 -1000");
+                panel.add(Rules.Settings.HUNTERS,GOLDEN_APPLE,"§b헌터 생명 · "+settings.hunters(),"좌클릭 +1 / 우클릭 -1");
+            }
             panel.add(31,BARRIER,"§c로비 복귀","대기 취소 / 훈련 종료");
         }
         p.openInventory(panel.view);
