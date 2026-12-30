@@ -30,6 +30,7 @@ public final class Gunz extends JavaPlugin implements Listener {
     private final Map<Player,Member> members = new LinkedHashMap<>();
     boolean installing;
     private Hub hub;
+    private TdmFixtures fixtures;
     private final Map<UUID,Rules.Kit> choices=new HashMap<>();
     private final Map<UUID,Integer> variants=new HashMap<>();
     private BossBar bossBar;
@@ -306,12 +307,17 @@ public final class Gunz extends JavaPlugin implements Listener {
         } catch (java.io.IOException ex) { throw new java.io.UncheckedIOException(ex); }
         try {functions=new Functions();}
         catch (ReflectiveOperationException e) {throw new IllegalStateException("Paper function API",e);}
+        fixtures=new TdmFixtures(getResource("tdm-fixtures.json"));
+        Bukkit.getPluginManager().registerEvents(fixtures,this);
         hub=new Hub(this);
         Bukkit.getPluginManager().registerEvents(this,this);
         Bukkit.getWorlds().forEach(this::quiet);
         Bukkit.getScheduler().runTask(this,()->{
             try {
-                hub.init(); ready=true;
+                hub.init();
+                var tdm=Hub.world("tdm");
+                if (tdm!=null) for (var chunk:tdm.getLoadedChunks()) fixtures.restore(chunk);
+                ready=true;
                 getLogger().info("로비 준비 완료 · TDM "+hub.maps.size()+"개 / BR "+(hub.drops.size()-1)+"개 스폰");
             } catch (Exception err) { getLogger().log(java.util.logging.Level.SEVERE,"로비 생성 실패",err); }
         });
@@ -357,10 +363,10 @@ public final class Gunz extends JavaPlugin implements Listener {
         Player p=s instanceof Player player ? player : null;
         if (!ready) { s.sendMessage("로비 준비 중 · Gunz 데이터팩 확인"); return true; }
         if (p!=null && (a.length==0 || cmd.equals("menu"))) { menu(p,false); return true; }
-        if (p!=null && cmd.equals("fps") && a.length==2 && List.of("061","080","081").contains(a[1])) {
+        if (p!=null && cmd.equals("fps") && a.length==2 && List.of("061","080","081","082").contains(a[1])) {
             if (fps.add(p.getUniqueId())) {
                 showKeys(p);
-                if (a[1].equals("081")) p.sendMessage("§aGunz FPS 0.8.1 · 비조준 기본 자세");
+                if (a[1].equals("082")) p.sendMessage("§aGunz FPS 0.8.2 · R 장전 · G 수류탄 · V 근접 공격");
                 else p.sendMessage("§e기존 FPS 모듈 사용 중 · 최신 Gunz-FPS.jar로 클라이언트를 다시 시작하세요.");
                 var m=members.get(p);
                 if (m!=null && m.gun!=null && m.gun.aiming) syncFov(p,m.gun.profile.zoom());
@@ -627,7 +633,7 @@ public final class Gunz extends JavaPlugin implements Listener {
     }
     private void leave(Player p) {
         Member m=members.remove(p); if (m==null) return;
-        if (m.room!=null) p.closeInventory();
+        if (m.room!=null) {p.clearTitle();p.closeInventory();}
         unzoom(p,m);
         clearEffects(p,m);
         if (game!=null) clearGear(p);
@@ -788,10 +794,10 @@ public final class Gunz extends JavaPlugin implements Listener {
             return;
         }
         if (tick<room.readyAt()) {
-            if ((room.readyAt()-tick)%20==0 || room.readyAt()-tick==Rules.RESPAWN_TICKS-1)
-                p.sendTitle("§c재출격","§f"+game.respawnSeconds(tick,room.readyAt())+"초",0,20,1);
+            p.sendTitle("§c§lRespawn in","§f§l"+game.respawnSeconds(tick,room.readyAt()),0,10,0);
             return;
         }
+        if (tick==room.readyAt()) p.clearTitle();
         int x=pos.getBlockX();
         switch(room.gate(x,pos.getBlockY(),pos.getBlockZ(),tick)) {
             case CHANGE -> roomTeleport(p,room.entryX(),34);
@@ -972,6 +978,21 @@ public final class Gunz extends JavaPlugin implements Listener {
             return;
         }
         event.setCancelled(true);
+        if (event.getAction()==Action.RIGHT_CLICK_BLOCK && event.getHand()==EquipmentSlot.HAND &&
+                game!=null && !practice && !br() && event.getClickedBlock()!=null) {
+            var b=event.getClickedBlock();
+            var chest=fixtures.chest(b);
+            if (chest!=null && m.room!=null && chest.y()==1 && chest.z()==20 && m.room.lane(chest.x())>=0) {
+                p.openInventory(new TdmFixtures.Locker(m.room,chest).getInventory());
+                p.playSound(b.getLocation(),"block.chest.open",1,1);
+                return;
+            }
+            if (chest!=null && m.room==null && (m.gun==null || p.isSneaking()) &&
+                    b.getState(false) instanceof org.bukkit.block.Chest box) {
+                p.openInventory(box.getInventory());
+                return;
+            }
+        }
         if (game==null || m.gun==null || m.dead || event.getHand()!=EquipmentSlot.HAND ||
             p.getInventory().getHeldItemSlot()!=m.selected || p.getInventory().getItemInMainHand().getType()!=Material.PAPER) return;
         if (event.getAction()==Action.LEFT_CLICK_AIR || event.getAction()==Action.LEFT_CLICK_BLOCK) {
@@ -1211,6 +1232,14 @@ public final class Gunz extends JavaPlugin implements Listener {
         if (members.containsKey(e.getPlayer()) && game!=null) {
             e.setCancelled(true);
             if (members.get(e.getPlayer()).room!=null) {menu(e.getPlayer(),false);return;}
+            if (!practice && !br()) {
+                var p=e.getPlayer();
+                var target=p.getTargetBlockExact(4);
+                if (target!=null && fixtures.chest(target)!=null && target.getState(false) instanceof org.bukkit.block.Chest chest) {
+                    p.openInventory(chest.getInventory());
+                    return;
+                }
+            }
             if (!openSupply(e.getPlayer(),members.get(e.getPlayer())) && !fps.contains(e.getPlayer().getUniqueId())) reload(e.getPlayer());
         }
         else if (ready) { e.setCancelled(true); menu(e.getPlayer(),false); }
@@ -1259,7 +1288,20 @@ public final class Gunz extends JavaPlugin implements Listener {
         if (slot==m.selected && m.gun.rounds==0) reload(p);
     }
     @EventHandler public void click(InventoryClickEvent e) {
-        if (e.getView().getTopInventory().getHolder() instanceof Hub.Armory menu) {
+        if (e.getView().getTopInventory().getHolder() instanceof TdmFixtures.Locker locker) {
+            e.setCancelled(true);
+            if (!(e.getWhoClicked() instanceof Player p)) return;
+            var m=members.get(p);
+            String id=locker.choices.get(e.getRawSlot());
+            if (id==null || m==null || m.room!=locker.room) return;
+            int secondary=Rules.SIDEARMS.indexOf(id);
+            if (secondary>=0) {
+                m.secondary=secondary;
+                secondaries.put(p.getUniqueId(),secondary);
+                p.sendMessage("보조무기 · "+id);
+            } else choose(p,locker.kit,Arrays.asList(locker.kit.guns).indexOf(id.substring(4)));
+            p.playSound(p.getLocation(),"item.armor.equip_leather",1,1);
+        } else if (e.getView().getTopInventory().getHolder() instanceof Hub.Armory menu) {
             e.setCancelled(true);
             int slot=e.getRawSlot();
             if (slot<0 || slot>=54 || menu.view.getItem(slot)==null || !(e.getWhoClicked() instanceof Player p)) return;
@@ -1283,7 +1325,7 @@ public final class Gunz extends JavaPlugin implements Listener {
             }
         } else if (members.containsKey(e.getWhoClicked())) e.setCancelled(true);
     }
-    @EventHandler public void drag(InventoryDragEvent e) { if (e.getView().getTopInventory().getHolder() instanceof Hub.Panel || e.getView().getTopInventory().getHolder() instanceof Hub.Armory || members.containsKey(e.getWhoClicked())) e.setCancelled(true); }
+    @EventHandler public void drag(InventoryDragEvent e) { if (e.getView().getTopInventory().getHolder() instanceof TdmFixtures.Locker || e.getView().getTopInventory().getHolder() instanceof Hub.Panel || e.getView().getTopInventory().getHolder() instanceof Hub.Armory || members.containsKey(e.getWhoClicked())) e.setCancelled(true); }
     @EventHandler public void food(FoodLevelChangeEvent e) { if (members.containsKey(e.getEntity())) e.setCancelled(true); }
     @EventHandler public void vanillaHealing(EntityRegainHealthEvent e) {
         if (game!=null && !practice && !br() && members.containsKey(e.getEntity())) e.setCancelled(true);

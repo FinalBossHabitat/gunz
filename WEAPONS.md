@@ -1,6 +1,6 @@
 # 무기별 원본 효과와 이식 차이
 
-[규칙 색인](GAME_RULES.md) · Gunz 0.8.1 · [탄창·발사·장전·배율·모델 수치 99종](WEAPONS.csv) · [현재 프로필](src/main/resources/weapons.json)
+[규칙 색인](GAME_RULES.md) · Gunz 0.8.2 · [탄창·발사·장전·배율·모델 수치 99종](WEAPONS.csv) · [현재 프로필](src/main/resources/weapons.json)
 
 표는 원본 YAML에서 읽은 값이다. 기본 피해는 환산 전 발사체 하나 기준이며 최종 피해와 다르다. 실제 전투 계산은 [공통 규칙](GAME_RULES.md)을 따른다. 파일명은 각 플러그인의 weapons 폴더 아래에서 찾는다. [가져오기 코드](tools/import_weapons.py)가 하위 폴더를 생략해 저장한다.
 

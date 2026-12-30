@@ -1,0 +1,1 @@
+{"credit":"Made with Blockbench","parent":"block/block","textures":{"1":"block/gunz/blood","particle":"block/gunz/blood"},"elements":[{"from":[0,0,0],"to":[16,0.1,16],"faces":{"up":{"uv":[0,0,16,16],"texture":"#1"}}}],"display":{"gui":{"rotation":[30,15,0],"translation":[0,5,0],"scale":[0.75,0.75,0.75]},"head":{"translation":[0,-30.45,0],"scale":[1.6,1.6,1.6]}}}

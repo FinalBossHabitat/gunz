@@ -1,0 +1,1 @@
+{"variants":{"facing=east":{"model":"minecraft:item/interior/dark_oak_chair","y":90},"facing=north":{"model":"minecraft:item/interior/dark_oak_chair"},"facing=south":{"model":"minecraft:item/interior/dark_oak_chair","y":180},"facing=west":{"model":"minecraft:item/interior/dark_oak_chair","y":270}}}

@@ -1,6 +1,7 @@
 package kr.gunz.client;
 
 import net.minecraft.client.*;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState;
@@ -37,24 +38,28 @@ public final class Controls {
         var connection=Minecraft.getInstance().player.connection;
         if (connection!=null && reported.get()!=connection) {
             reported=new java.lang.ref.WeakReference<>(connection);
-            connection.sendCommand("gunz fps 081");
+            connection.sendCommand("gunz fps 082");
         }
         return options.keyAttack;
     }
     static String command(int key) {
         return switch(key) {
-            case 82 -> "gunz reload";
-            case 71 -> "gunz grenade";
-            case 86 -> "gunz melee";
+            case InputConstants.KEY_R -> "gunz reload";
+            case InputConstants.KEY_G -> "gunz grenade";
+            case InputConstants.KEY_V -> "gunz melee";
             default -> null;
         };
     }
+    static String shortcutCommand(int action,KeyEvent key) {
+        if (action!=InputConstants.PRESS || key.repeat() ||
+            (key.modifiers()&(InputConstants.MOD_ALT|InputConstants.MOD_SUPER))!=0) return null;
+        return command(key.key());
+    }
     public static void shortcut(long window,int action,KeyEvent key) {
-        if (action!=1 || (key.modifiers()&14)!=0) return;
-        String actionName=command(key.key());
+        String actionName=shortcutCommand(action,key);
         if (actionName==null) return;
         var mc=Minecraft.getInstance();
-        if (mc.gui.screen()==null && mc.isWindowActive() && window==mc.getWindow().handle() && isGun(held()))
+        if (mc.gui.screen()==null && mc.isWindowActive() && (window==0 || window==mc.getWindow().handle()) && isGun(held()))
             mc.player.connection.sendCommand(actionName);
     }
     public static boolean aiming() {

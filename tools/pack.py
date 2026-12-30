@@ -13,6 +13,9 @@ with zipfile.ZipFile(dist/'world/datapacks/Gunz.zip','w',zipfile.ZIP_DEFLATED) a
         if f.is_file(): z.write(f,f.relative_to(root/'datapack'))
 with zipfile.ZipFile(dist/'Gunz-Resources.zip','w',zipfile.ZIP_DEFLATED) as z:
     z.writestr('pack.mcmeta',dump({'pack':{'description':'Gunz • TDM + BR','min_format':[104,0],'max_format':[104,0]}}))
+    environment=source/'tdm_environment'
+    for f in sorted(environment.rglob('*')):
+        if f.is_file(): z.write(f,f.relative_to(environment))
     events=json.loads((root/'inputs/events.json').read_text())
     for dest,path in events['audio'].items():
         z.write(source/path,f'assets/gunz/sounds/{dest}.ogg')

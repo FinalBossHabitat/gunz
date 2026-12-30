@@ -1,0 +1,1 @@
+{"variants":{"facing=east":{"model":"minecraft:item/interior/refrigerator","y":90},"facing=north":{"model":"minecraft:item/interior/refrigerator"},"facing=south":{"model":"minecraft:item/interior/refrigerator","y":180},"facing=west":{"model":"minecraft:item/interior/refrigerator","y":270}}}

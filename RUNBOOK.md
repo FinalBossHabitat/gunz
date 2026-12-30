@@ -11,6 +11,8 @@
 
 전체 검사는 `bash tools/verify.sh`로 실행한다. 아래 1~3단계와 클라이언트 검사를 수행하며 상세 출력은 `build/verify.log`에 저장한다. 서버 배포와 ZIP 생성은 별도다.
 
+TDM 표지판·TreasureChest 목록과 블록 팩을 다시 추출할 때는 `python3 tools/import_tdm.py`를 사용한다. TDM_41A의 냉장고 텍스처는 누락되어 동일 모델의 BR_5B 텍스처를 사용한다. 일반 빌드는 저장된 입력을 쓴다.
+
 1. `python3 tools/pack.py`로 데이터팩과 리소스팩을 생성한다.
 2. `bash tools/compile.sh`로 서버의 Paper API에 맞게 컴파일하고 RulesTest, KitPackTest, ScopeTest를 실행한다.
 3. `python3 tests/check.py`, `python3 tests/worlds.py`, `python3 tests/world_settings.py`, `python3 tests/installer.py`로 패키지, 실제 지형 스폰, 설정 복구, 설치 스크립트를 검사한다.
